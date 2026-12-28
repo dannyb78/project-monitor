@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "projects": [
+    {
+      "id": "chords-viewer",
+      "config": "projects/chords-viewer.json"
+    }
+  ]
+}

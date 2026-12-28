@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "chords-viewer",
+  "name": "Chords Viewer",
+  "repository": "dannyb78/accordi",
+  "branch": "main",
+  "adapter": "chords-viewer",
+  "snapshot": "projects/chords-viewer.snapshot.json",
+  "sources": [
+    {
+      "id": "status",
+      "label": "STATUS.md",
+      "path": "docs/STATUS.md"
+    },
+    {
+      "id": "road",
+      "label": "Roadmap",
+      "path": "docs/06_roadmap.md"
+    },
+    {
+      "id": "plan",
+      "label": "Piano M02",
+      "path": "docs/20_consolidamento_m02.md"
+    }
+  ]
+}
