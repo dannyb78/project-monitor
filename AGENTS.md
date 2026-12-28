@@ -1,8 +1,9 @@
 # Project Monitor — istruzioni operative
-- Repository autonomo. Non modificare dannyb78/accordi o altri repository monitorati. Accesso pubblico in sola lettura.
-- Non introdurre formati obbligatori o adempimenti documentali nei progetti sorgente.
-- GitHub è fonte ufficiale; non confondere PR aperte o integrate con accettazione. Segnalare ambiguità e divergenze.
-- Conservare cache, configurazione e diagnostica isolate per ID/repository/branch/adattatore.
-- Niente credenziali, repository privati, servizi esterni o dipendenze senza approvazione.
-- Lavorare per blocchi verificabili; modifiche e pubblicazioni sotto autorizzazione di Daniele. Test automatici prima del rilascio, collaudo reale separato.
-- Instant per coordinamento e verifiche semplici; Medium per sviluppo ordinario; High soltanto per criticità complesse.
+- Consultare README.md, STATUS.md, docs/roadmap.md, docs/decisions.md e docs/architecture.md prima di operare; verificare baseline effettiva.
+- PM00 coordina PM01 (standard), PM02 (motore), PM03 (dashboard). Daniele autorizza modifiche e pubblicazioni.
+- Repository autonomo. Accesso ai repository esterni monitorati in sola lettura. Proporre adeguamenti ai rispettivi Master; evitare adempimenti ridondanti.
+- GitHub è fonte ufficiale; distinguere stato documentato, rilevato, dedotto e ignoto. PR e test non equivalgono ad accettazione. Segnalare divergenze e preservare ultima fotografia valida.
+- Privilegiare configurazioni e contratto documentale comune; isolare cache, configurazione e diagnostica per progetto/repository/branch/adattatore.
+- Niente credenziali pubblicate, dati privati, servizi esterni o dipendenze rilevanti senza approvazione.
+- Lavorare per blocchi verificabili; consolidare risultati e checkpoint. Test automatici prima del rilascio, collaudo reale separato.
+- Usare il modello meno oneroso: Instant per coordinamento e verifiche semplici; Medium per sviluppo ordinario; High per criticità complesse; Extra High/Pro eccezionali. Preferire più prompt circoscritti quando efficiente. Ogni prompt operativo indica modello, motivazione ed escalation. Evitare chiamate, test e modalità agentiche non necessari.
