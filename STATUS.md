@@ -3,7 +3,7 @@
 - Versione applicativa: v0.4.2.
 - Baseline applicativa verificata: `e5f2549802bdc1dfe7a13c175c544e1746f3f6fb`.
 - PM00.01: istruzioni generali approvate.
-- PM00.02: consolidamento documentale in corso.
+- PM00.02: consolidamento documentale completato, accettazione da acquisire.
 - PM00.03: collaudo browser e Pages da effettuare.
 - PM01.01: definizione preliminare dello standard documentale pianificata.
 - PM00.04: adeguamento documentazione allo standard pianificato.
