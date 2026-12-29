@@ -14,10 +14,13 @@ Fonte primaria dello stato di avanzamento. Identificativi univoci nel namespace 
 | PM00.03 | Collaudo funzionale preliminare v0.4.2 | task | completed | v0.4.2 | PM00.02 | PM00 | Non determinabile | unknown | [Resoconto del collaudo](https://github.com/dannyb78/project-monitor/commit/9c6ec1bfecd21ef4bac157dfa16897d55eabfd0d) |
 | v0.5 | Standard documentale sperimentale | milestone | in_progress | — | v0.4.2 | PM01 | Non determinabile | pending | [PMDS v0.1](standards/pmds-v0.1.md) |
 | PM01.01 | Contratto documentale preliminare | task | completed | v0.5 | PM00.03 | PM01 | Non determinabile | accepted | [Rapporto A–I](piani/pm01.01.md) |
-| PM00.04 | Consolidamento sperimentale e documentazione propria | task | completed | v0.5 | PM01.01 | PM00 | Non determinabile | pending | [Standard locale](standard_documentale.md) |
-| v0.6 | Motore generalizzato e automonitoraggio | milestone | planned | — | PM00.04 | PM02 | Non determinabile | not_submitted | [Registro decisioni](decisions.md) |
-| PM02.01 | Interprete generico e automonitoraggio | task | planned | v0.6 | PM00.04 | PM02 | high | not_submitted | [Mandato](piani/pm02.01.md) |
-| PM00.05 | Collaudo multiprogetto e valutazione sperimentale | task | planned | v0.6 | PM02.01 | PM00 | Non determinabile | not_submitted | [Criteri PM02](standards/pm02-specifiche.md) |
+| PM00.04 | Consolidamento sperimentale e documentazione propria | task | completed | v0.5 | PM01.01 | PM00 | Non determinabile | accepted | [Standard locale](standard_documentale.md) |
+| v0.6 | Motore generalizzato e automonitoraggio | milestone | in_progress | — | PM00.04 | PM02 | Non determinabile | not_submitted | [Registro decisioni](decisions.md) |
+| PM02.01 | Interprete generico e automonitoraggio | task | completed | v0.6 | PM00.04 | PM02 | high | accepted_with_reservations | [Rapporto](piani/pm02.01-d.md) |
+| PM00.05 | Collaudo multiprogetto e valutazione sperimentale | task | in_progress | v0.6 | PM02.01 | PM00 | Non determinabile | pending | [Criteri PM02](standards/pm02-specifiche.md) |
+| PM02.02 | Diagnosi HTTP 403 e ottimizzazione richieste | task | planned | v0.6 | PM02.01 | PM02 | medium | not_submitted | [Rapporto](piani/pm02.01-d.md) |
+| PM02.03 | Associazione esplicita priorità e Issue | task | planned | v0.6 | PM02.01 | PM02 | medium | not_submitted | [Rapporto](piani/pm02.01-d.md) |
+| PM03.01 | Leggibilità diagnostica | task | planned | v0.6 | PM02.01 | PM03 | low | not_submitted | [Rapporto](piani/pm02.01-d.md) |
 | v0.7 | Integrazione Home Assistant | milestone | planned | — | v0.6 | PM00 | Non determinabile | not_submitted | [Registro decisioni](decisions.md) |
 | v0.8 | Audit e panoramica aggregata | milestone | planned | — | v0.6 | PM00 | Non determinabile | not_submitted | — |
 | v0.9 | Consolidamento e regressioni | milestone | planned | — | v0.8 | PM00 | Non determinabile | not_submitted | — |
@@ -26,7 +29,7 @@ Fonte primaria dello stato di avanzamento. Identificativi univoci nel namespace 
 ## Condizioni e limiti
 - Priorità alta di PM02.01 coerente con la priorità dell'automonitoraggio; non attribuire livelli alle altre attività senza decisione esplicita. Il caso privato non blocca audit e aggregazione generici.
 - PM00.03 è limitato al collaudo preliminare riferito da Daniele; nessuna verifica indipendente dei log CI né test browser dettagliati. Non equivale ad accettazione completa.
-- PM01.01 è accettata come preparazione A–I, non come ratifica definitiva del contratto. PM00.04 richiede accettazione del risultato documentale; PM02.01 ha bisogno di mandato applicativo separato. La dipendenza di v0.6 è PM00.04, non la conclusione di v0.5: la certificazione definitiva può avvenire dopo il collaudo PM00.05. Il passaggio operativo PM02.01 è subordinato a PM00.04 e all'autorizzazione, non alla certificazione definitiva di v0.5.
+- PM01.01 è accettata come preparazione A–I, non come ratifica definitiva del contratto. PM00.04 accettata nel perimetro sperimentale; PM02.01 integrata con riserve non bloccanti. La dipendenza di v0.6 è PM00.04, non la conclusione di v0.5: la certificazione definitiva può avvenire dopo il collaudo PM00.05. PM00.05 resta aperta fino al collaudo Pages; le tre riserve non bloccano tale collaudo.
 - Tracciabilità SD, catalogo di validazione e fixture da completare prima dell'accettazione definitiva. Si possono sviluppare in parallelo con il motore.
 - Adeguamenti esterni: i Master AC00/HA00 operano in parallelo previa autorizzazione locale; nessuna modifica diretta a repository esterni. Integrazione privata separata.
 - Modelli: Instant per coordinamento/documentazione/collaudo; PM02 Instant per blocchi semplici, Medium per sviluppo ordinario, High solo per criticità trasversali documentate.

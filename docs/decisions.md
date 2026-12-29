@@ -16,7 +16,11 @@ Fonte primaria per ratifiche. Le decisioni D01–D04 risultavano approvate nella
 | D08 | Adozione parallela | decision | approved | 2026-12-29 | Daniele | Predisporre mandati ai Master AC00 e HA00; adeguamenti documentali locali in parallelo, con autorizzazioni proprie. |
 | D09 | Repository privati | decision | approved | 2026-12-29 | Daniele | Integrazione privata separata, nessuna pubblicazione di dati o scrittura esterna autorizzata. |
 
+| D10 | Integrazione sperimentale PM02.01 | decision | approved | 2026-12-29 | Daniele | Autorizzato squash PR #1 head 3929fab e pubblicazione Pages; accettazione tecnica con riserve, non certificazione PMDS. |
+
 ## Evidenze e limiti
 - D01–D04: registro precedente collegato sopra; mantenute formulazioni originarie e storico Git.
 - D05–D09: raccordo PM01 del 29 dicembre 2026, verifica PM00 e accettazione esplicita di Daniele nella chat PM00; questa registrazione è evidenza documentale, non un test dell'interprete.
 - Decisioni tecniche v0.4.2 in [architettura](architecture.md).
+
+- D10: [PR #1](https://github.com/dannyb78/project-monitor/pull/1), [commit di integrazione](https://github.com/dannyb78/project-monitor/commit/99082b33db1f31ffe9bc33c030de130d1573549f), [rapporto](piani/pm02.01-d.md). Priorità e identificativi delle riserve pianificati da PM00; autorizzazioni implementative separate.

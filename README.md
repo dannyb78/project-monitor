@@ -1,5 +1,5 @@
-# Project Monitor — v0.4.2
-Portale statico di monitoraggio GitHub in sola lettura. Candidato PM02.01.C1 (non pubblicato): Chords Viewer (dannyb78/accordi) e Project Monitor (automonitoraggio di main mediante PMDS generico). Nessun cambiamento ai repository monitorati.
+# Project Monitor — v0.6 sperimentale
+Portale statico di monitoraggio GitHub in sola lettura. Configurazione integrata PM02.01: Chords Viewer (dannyb78/accordi) e Project Monitor (automonitoraggio di main mediante PMDS generico). Nessun cambiamento ai repository monitorati.
 
 ## Avvio e pubblicazione
 - Da questa cartella: python -m http.server 8000, quindi aprire http://localhost:8000/.
@@ -8,10 +8,10 @@ Portale statico di monitoraggio GitHub in sola lettura. Candidato PM02.01.C1 (no
 - Il sito è pubblico. Registrare esclusivamente repository e fonti pubblici. Non includere token, dati privati o file del repertorio.
 
 ## Aggiungere un progetto
-Inserire un file di configurazione in projects/, registrarlo in config/projects.json e implementare o riusare un adattatore autorizzato nel registro di core/bootstrap.js. Lo snapshot iniziale è facoltativo; se presente deve appartenere al repository indicato. Nel candidato, il secondo progetto reale riusa l’adattatore generico PMDS; per altri repository PMDS si aggiunge una configurazione compatibile. Le sezioni e le eccezioni storiche sono dichiarative. La selezione del progetto ricarica la pagina e sincronizza soltanto quello selezionato.
+Inserire un file di configurazione in projects/, registrarlo in config/projects.json e implementare o riusare un adattatore autorizzato nel registro di core/bootstrap.js. Lo snapshot iniziale è facoltativo; se presente deve appartenere al repository indicato. Il secondo progetto reale riusa l’adattatore generico PMDS; per altri repository PMDS si aggiunge una configurazione compatibile. Le sezioni e le eccezioni storiche sono dichiarative. La selezione del progetto ricarica la pagina e sincronizza soltanto quello selezionato.
 
 ## Stato
-La versione pubblicata di riferimento rimane v0.4.2; il candidato non implica accettazione o pubblicazione. v0.4.2 separa il portale, il lettore GitHub, la sincronizzazione, la persistenza e l'adattatore Chords Viewer. Il grafo conserva relazioni curate. La base incorporata è pubblica e il commit è indicato nell'interfaccia. Le liste Issue/PR sono acquisite separatamente. La sincronizzazione segue le fonti effettive; i ritardi documentali sono ammessi. I test sono automatici con DOM e rete simulati; un collaudo funzionale preliminare su Pages è stato riferito positivo da Daniele; verifiche browser dettagliate e log CI non sono stati rieseguiti da PM00.
+PM02.01 integrata con riserve non bloccanti; collaudo Pages della nuova versione pendente. Nessuna certificazione PMDS completa. v0.4.2 separa il portale, il lettore GitHub, la sincronizzazione, la persistenza e l'adattatore Chords Viewer. Il grafo conserva relazioni curate. La base incorporata è pubblica e il commit è indicato nell'interfaccia. Le liste Issue/PR sono acquisite separatamente. La sincronizzazione segue le fonti effettive; i ritardi documentali sono ammessi. I test sono automatici con DOM e rete simulati; un collaudo funzionale preliminare su Pages è stato riferito positivo da Daniele; verifiche browser dettagliate e log CI non sono stati rieseguiti da PM00.
 
 ## Standard documentale
 | Campo | Valore |
