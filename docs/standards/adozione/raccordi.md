@@ -1,0 +1,10 @@
+# Raccordi operativi sperimentali
+Verificare baseline e mandato; conservare gli adattatori legacy fino a collaudo.
+
+## PM01 → AC00
+Modello Instant per audit/documentazione; Medium se ristrutturazione articolata; High solo criticità integrità. Consultare contratto PMDS sperimentale autorizzato e applicazione CV in personalizzazioni.md. Baseline di ricognizione ebcf354b2225b004584859652224481b4f7eefac, produzione documentata v0.7.2; verificare stato attuale. Adeguare README, AGENTS, docs/standard_documentale.md, roadmap, STATUS, decisioni vigenti e deleghe. Conservare ID, storico, requisiti, autorizzazioni, riserve; risolvere namespace e dipendenze per fase (D61/D63 da rivalidare). Non modificare applicazione, CRD, dati o workflow. Valutare fonte Issue con PM02; non duplicare stati. Proporre piano e ottenere autorizzazione prima di scrivere. Restituire baseline, modifiche, riferimenti, audit, deroghe e verifiche residue. Mantenere adattatore fino a collaudo comparativo.
+
+## PM00 → Master di un repository privato
+Modello Instant per ricognizione e piano; Medium per mapping complessi. Consultare il contratto sperimentale, personalizzare il modello di adozione nel repository privato; ottenere autorizzazione prima di scrivere. Nessuna pubblicazione di dati privati, modifica operativa o integrazione del portale implicita.
+## Prompt universale
+Modello Instant per ricognizione e piano; Medium per adeguamenti articolati; escalation solo motivata. Adottare PMDS nella versione sperimentale autorizzata indicata da PM00. Verificare repository, baseline, fonti e istruzioni; mappare ruoli, ID, stati, decisioni, dipendenze e checkpoint; individuare lacune e proporre adeguamento minimo. Conservare storico e convenzioni utili. Personalizzare adozione.md nel repository e aggiungere richiami ChatGPT/AGENTS. Ottenere autorizzazione, aggiornare solo fonti competenti, verificare conformità e restituire commit/PR, mapping, deroghe, test, criticità e punto di ripresa. Non pubblicare dati privati; registrazione nel monitor separata. Nessun adattatore specifico salvo necessità dimostrata.

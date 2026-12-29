@@ -1,0 +1,10 @@
+# Applicazioni locali sperimentali — integrare con adozione.md
+
+## Project Monitor — docs/standard_documentale.md
+ID project-monitor, main, PM00, profilo Strutturato. README, AGENTS, STATUS, docs/roadmap.md, docs/decisions.md, docs/architecture.md. PM01 mantiene contratto, PM02 motore, PM03 UI, PM00 coordinamento. ID PMxx.nn e sottoattività, Dnn, versioni come milestone se ratificato. SD/V/FT/CA sono riferimenti normativi, non attività. Roadmap primaria, STATUS checkpoint. Delegare PM01.01 a docs/piani/pm01.01.md. Snapshot non fonte ufficiale. Nessun adattatore rigido proprio. Portale pubblico, solo fonti pubbliche autorizzate. Chiarire PM00.03: collaudo preliminare positivo riferito, accettazione completa non dimostrata. Obiettivo L2 per perimetro implementato, poi L3.
+
+## Chords Viewer — docs/standard_documentale.md
+ID chords-viewer, main, AC00, profilo Esteso. README, AGENTS, docs/STATUS.md, docs/06_roadmap.md, docs/05_decisions.md, docs/01_requirements.md, docs/02_architecture.md, docs/07_test_plan.md, docs/08_changelog.md. Piani specialistici delegati. Preservare M/I/P/RF/D e versioni; namespace per collisioni. Issue dettagli/evidenze; delega di stato da validare con PM02, senza duplicazione. Roadmap primaria per priorità. D63 bonifica precede implementazione D61, progettazione parallela; A–G ratificate, H proposta alla baseline. Verificare situazione corrente. Distinguere main, produzione, repertorio, build, dati condivisi. Adeguare fonti vigenti, preservare storico immutabile. Nessuna modifica applicativa, CRD, dati, workflow o pubblicazione implicita. Escludere repertorio e dati personali dal monitor. L1 attuale, L2 obiettivo; mantenere adattatore fino al confronto positivo.
+
+## Repository privati — perimetro separato
+Predisporre la personalizzazione nel repository privato autorizzato, senza riprodurre dati, revisioni, struttura interna o inventari nel progetto pubblico. L'adeguamento documentale è indipendente dal monitoraggio; nessuna fonte privata viene acquisita dal portale senza architettura e autorizzazione dedicate.
