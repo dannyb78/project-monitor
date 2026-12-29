@@ -11,3 +11,6 @@ Un adattatore esporta interpret(snapshot, project). Restituisce modello comune c
 - Non si interviene sugli stati a mano: ogni stato deriva dalle evidenze riconosciute. Una PR correlata non equivale a conclusione.
 - Secondo progetto reale, estrazione generalizzata, aggregazione e coordinamento inter-tab rinviati.
 - Test con sorgenti pubbliche acquisite e modello sintetico indipendente, richieste e DOM simulati; non equivalgono a collaudo nel browser.
+
+## Evoluzione autorizzata per la sperimentazione
+D05–D09 anticipano il secondo caso reale (Project Monitor nativo PMDS). La descrizione precedente è la baseline v0.4.2, non la nuova architettura implementata. PM02 dovrà definire acquisizione di fonti e deleghe, chiavi qualificate, mapping delle dimensioni indipendenti e compatibilità con il modello UI, preservando la sincronizzazione e l'adattatore Chords Viewer. Nessuna modifica applicativa in PM00.04. Accesso privato escluso dal perimetro del portale pubblico.

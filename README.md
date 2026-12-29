@@ -11,4 +11,23 @@ Portale statico di monitoraggio GitHub in sola lettura. Primo progetto registrat
 Inserire un file di configurazione in projects/, registrarlo in config/projects.json e implementare o riusare un adattatore autorizzato nel registro di core/bootstrap.js. Lo snapshot iniziale è facoltativo; se presente deve appartenere al repository indicato. Un secondo progetto reale non è ancora attivato. La selezione del progetto ricarica la pagina e sincronizza soltanto quello selezionato.
 
 ## Stato
-v0.4.2 separa il portale, il lettore GitHub, la sincronizzazione, la persistenza e l'adattatore Chords Viewer. Il grafo conserva relazioni curate. La base incorporata è pubblica e il commit è indicato nell'interfaccia. Le liste Issue/PR sono acquisite separatamente. La sincronizzazione segue le fonti effettive; i ritardi documentali sono ammessi. I test sono automatici con DOM e rete simulati; collaudo browser e Pages restano necessari.
+v0.4.2 separa il portale, il lettore GitHub, la sincronizzazione, la persistenza e l'adattatore Chords Viewer. Il grafo conserva relazioni curate. La base incorporata è pubblica e il commit è indicato nell'interfaccia. Le liste Issue/PR sono acquisite separatamente. La sincronizzazione segue le fonti effettive; i ritardi documentali sono ammessi. I test sono automatici con DOM e rete simulati; un collaudo funzionale preliminare su Pages è stato riferito positivo da Daniele; verifiche browser dettagliate e log CI non sono stati rieseguiti da PM00.
+
+## Standard documentale
+| Campo | Valore |
+|---|---|
+| Identificativo progetto | project-monitor |
+| Standard | PMDS |
+| Versione standard | 0.1 |
+| Lingua | it |
+
+Adozione sperimentale, non certificata: [contratto versionato](https://github.com/dannyb78/project-monitor/blob/751dcea6749411aebf306661d313c538315664a3/docs/standards/pmds-v0.1.md) e [istruzioni locali](docs/standard_documentale.md).
+
+## Fonti ufficiali
+| Ruolo | Documento | Namespace |
+|---|---|---|
+| Stato operativo | [STATUS](STATUS.md) | default |
+| Roadmap | [Roadmap](docs/roadmap.md) | default |
+| Decisioni | [Decisioni](docs/decisions.md) | default |
+| Istruzioni | [AGENTS](AGENTS.md) | default |
+| Architettura | [Architettura](docs/architecture.md) | default |

@@ -7,3 +7,5 @@
 - Niente credenziali pubblicate, dati privati, servizi esterni o dipendenze rilevanti senza approvazione.
 - Lavorare per blocchi verificabili; consolidare risultati e checkpoint. Test automatici prima del rilascio, collaudo reale separato.
 - Usare il modello meno oneroso: Instant per coordinamento e verifiche semplici; Medium per sviluppo ordinario; High per criticità complesse; Extra High/Pro eccezionali. Preferire più prompt circoscritti quando efficiente. Ogni prompt operativo indica modello, motivazione ed escalation. Evitare chiamate, test e modalità agentiche non necessari.
+
+- Applicare le convenzioni sperimentali in [docs/standard_documentale.md](docs/standard_documentale.md). Roadmap/delega per avanzamento, decisioni per ratifiche, STATUS per checkpoint. Non duplicare gli stati. Non dichiarare conformità prima delle verifiche. La modifica di questo repository con mandato proprio è distinta dalla sua acquisizione in sola lettura dal portale.

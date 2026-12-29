@@ -1,16 +1,22 @@
 # Registro decisioni
 
-## D01 — Progetto autonomo (approvata)
-Project Monitor è indipendente da Chords Viewer; GitHub è la fonte ufficiale. Obiettivo: monitoraggio versatile, configurabile, multiprogetto, con grafo, roadmap, stati, decisioni, evidenze e diagnostica. Organizzazione: PM00 Master, PM01 standard documentale, PM02 architettura e motore, PM03 dashboard. Daniele mantiene decisioni e autorizzazioni.
+Fonte primaria per ratifiche. Le decisioni D01–D04 risultavano approvate nella [baseline precedente](https://github.com/dannyb78/project-monitor/blob/9c6ec1bfecd21ef4bac157dfa16897d55eabfd0d/docs/decisions.md); data puntuale non esplicitata. Per esse si applica la deroga storica sperimentale, senza certificazione L2/L3.
 
-## D02 — Standard documentale (approvata)
-Contratto leggibile da persone e software, istruzioni personalizzabili per i Master, audit e adeguamento progressivo. Evitare duplicazioni e oneri esclusivi della dashboard. Accesso ai repository esterni in sola lettura.
+## Record decisioni
 
-## D03 — Automonitoraggio anticipato (approvata)
-Project Monitor sarà il secondo progetto reale monitorato, dopo Chords Viewer e prima di Home Assistant. Il contratto comune sarà sperimentato sulla documentazione propria. La registrazione effettiva resta da implementare. L'automonitoraggio è requisito operativo, non istruzione permanente.
+| ID | Titolo | Tipo | Stato | Data | Autorità | Contenuto |
+|---|---|---|---|---|---|---|
+| D01 | Progetto autonomo | decision | approved | Non determinabile | Daniele | Project Monitor indipendente, GitHub fonte ufficiale, PM00–PM03, Daniele mantiene decisioni e autorizzazioni. |
+| D02 | Standard documentale | decision | approved | Non determinabile | Daniele | Contratto leggibile da persone e software, istruzioni personalizzabili, audit e adeguamento progressivo, niente duplicazioni o scritture autonome nei repository esterni. |
+| D03 | Automonitoraggio anticipato | decision | approved | Non determinabile | Daniele | Project Monitor secondo progetto reale dopo Chords Viewer e prima di Home Assistant; requisito operativo, non istruzione permanente. |
+| D04 | Risorse | decision | approved | Non determinabile | Daniele | Modello meno oneroso, preferire più prompt circoscritti; ogni prompt indica modello, motivazione ed escalation. |
+| D05 | PMDS v0.1 sperimentale | decision | approved | 2026-12-29 | Daniele | Accettazione preparatoria PM01.01 A–I; autorizzato consolidamento e adeguamento PM00.04. Ratifica definitiva dopo verifiche e tracciabilità. |
+| D06 | Project Monitor nativo PMDS | decision | approved | 2026-12-29 | Daniele | Primo progetto nativo, interprete comune senza secondo adattatore rigido. |
+| D07 | Continuità Chords Viewer | decision | approved | 2026-12-29 | Daniele | Conservare adattatore esistente fino a confronto positivo con l'interprete generico. |
+| D08 | Adozione parallela | decision | approved | 2026-12-29 | Daniele | Predisporre mandati ai Master AC00 e HA00; adeguamenti documentali locali in parallelo, con autorizzazioni proprie. |
+| D09 | Repository privati | decision | approved | 2026-12-29 | Daniele | Integrazione privata separata, nessuna pubblicazione di dati o scrittura esterna autorizzata. |
 
-## D04 — Risorse (approvata)
-Usare il modello meno oneroso compatibile con qualità e verificabilità. Preferire più prompt circoscritti a modelli superiori quando efficiente. Ogni prompt operativo indica modello, motivazione ed escalation. Instant per coordinamento, Medium per sviluppo ordinario, High per criticità complesse; Extra High/Pro eccezionali. Limitare chiamate e test ridondanti.
-
-## Scelte attuative PM00.02
-Numerazione D01–D04 e sequenza operativa iniziale adottate per il consolidamento; contratto documentale definitivo ancora da definire. Le decisioni tecniche v0.4.2 restano in architecture.md.
+## Evidenze e limiti
+- D01–D04: registro precedente collegato sopra; mantenute formulazioni originarie e storico Git.
+- D05–D09: raccordo PM01 del 29 dicembre 2026, verifica PM00 e accettazione esplicita di Daniele nella chat PM00; questa registrazione è evidenza documentale, non un test dell'interprete.
+- Decisioni tecniche v0.4.2 in [architettura](architecture.md).
