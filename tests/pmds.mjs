@@ -55,6 +55,15 @@ const equivalent=run({'road.md':table('| A | Analisi | task | completed | — | 
 m=run({'road.md':table('| M | Milestone | milestone | planned | — | Nessuno | [Private](https://other.invalid/private.md) |',dh)});assert(!m.valid);assert(code(m,'DELEGATION_INVALID'));
 // FT07: checkpoint narrates a divergent state, never redefines roadmap record.
 m=run({'status.md':base.docs['status.md']+'\n| Nota | A non completata |'});assert.equal(m.records.get(key('A')).status,'completed');
+// CA07 terminal counts: a parent task is not counted twice; suspended stays
+// in denominator; cancelled/proposed excluded; acceptance is independent.
+m=run({'road.md':table('| M | Root | milestone | in_progress | — | Nessuno | unknown |\n| P | Parent | task | completed | M | Nessuno | accepted |\n| A | Leaf | task | completed | P | Nessuno | pending |\n| B | Suspended | task | suspended | P | Nessuno | not_required |\n| C | Cancelled | task | cancelled | P | Nessuno | unknown |','ID | Titolo | Tipo | Stato | Genitore | Dipende da | Accettazione')});
+assert(m.valid,JSON.stringify(m.diagnostics));assert.equal(m.aggregation.total,2);assert.equal(m.aggregation.completed,1);assert.equal(m.aggregation.suspended,1);assert.equal(m.aggregation.excluded,1);assert.equal(m.aggregation.acceptance.total,1);assert.equal(m.aggregation.acceptance.accepted,0);
+// FT07 primary conflict: keep both provenance claims, no chosen primary status.
+m=run({'road.md':table('| A | One | task | planned | — | Nessuno |\n| A | Two | task | completed | — | Nessuno |')});
+assert(!m.valid);assert(code(m,'PRIMARY_CONFLICT'));assert.equal(m.records.get(key('A')).status,'unknown');assert.equal(m.records.get(key('A')).conflicts.length,1);assert.equal(m.aggregation,null);
+m=run({'status.md':base.docs['status.md'].replace('2026-12-29','2026-02-31')});assert(!m.valid);assert(code(m,'CHECKPOINT_FIELDS_REQUIRED'));
+m=run({'status.md':base.docs['status.md']+'\n| Data | 2026-12-30 |'});assert(!m.valid);assert(code(m,'FIELD_TABLE_INVALID'));
 // Real public PMDS snapshot fixture at baseline (read only).
 const realCfg={projectId:'project-monitor',sections:{roadmap:'Record roadmap',decisions:'Record decisioni',status:'Checkpoint'},historicalDecisionExceptions:['D01','D02','D03','D04'].map(x=>'project-monitor:default:'+x)};
 const realFixture=JSON.parse(read('tests/fixtures/pmds-project-monitor-4348d66.json'));
@@ -62,4 +71,4 @@ const realDocs=realFixture.docs;
 m=interpretPMDS({sha:realFixture.sha,at,docs:realDocs},realCfg);
 assert(m.valid,JSON.stringify(m.diagnostics));assert.equal(m.records.size,25);assert.equal(m.records.get('project-monitor:default:PM02.01').status,'planned');assert.equal(m.diagnostics.filter(x=>x.code==='HISTORICAL_DATE_UNKNOWN').length,4);
 assert(!interpretPMDS({sha,at,docs:realDocs},{...realCfg,historicalDecisionExceptions:[]}).valid);
-console.log('PASS PMDS: FT01/02/04/06/10/12 core; FT07 precedence (partial); real baseline 16 roadmap + 9 decisions, 4 historical warnings.');
+console.log('PASS PMDS: FT01/02/04/06/10/12 core; FT07 primary conflict and checkpoint precedence; CA07 terminal counts; real baseline 16 roadmap + 9 decisions, 4 historical warnings.');

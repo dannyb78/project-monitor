@@ -1,6 +1,14 @@
 // Contract for snapshots and adapter outputs. No project-specific interpretation.
 function validateSnapshot(d,p){
  if(!d||!/^[a-f0-9]{40}$/.test(d.sha)||!Number.isFinite(Date.parse(d.at))||!p.sources.every(s=>typeof d.docs?.[s.path]==='string'&&d.docs[s.path].trim())||!['issues','prs'].every(k=>Array.isArray(d[k])&&d[k].every(x=>Number.isSafeInteger(x.number)&&x.number>0&&typeof x.title==='string')))throw Error('Formato snapshot non valido');
+ if(p.pmds){
+  const expected={projectId:p.id,repository:p.repository,branch:p.branch,adapter:p.adapter};
+  if(!Object.entries(expected).every(([k,v])=>d.identity?.[k]===v)||!d.sourceResults||typeof d.docs!=='object'||!d.docs||!Object.hasOwn(d.docs,p.pmds.indexPath??'README.md'))throw Error('Identità snapshot PMDS non valida');
+  for(const [path,result] of Object.entries(d.sourceResults)){
+   if(result?.revision!==d.sha||!['acquired','missing'].includes(result.status)||(result.status==='acquired')!==Object.hasOwn(d.docs,path))throw Error('Revisione fonte PMDS incoerente');
+  }
+  for(const [path,content] of Object.entries(d.docs))if(typeof content!=='string'||!content.trim()||d.sourceResults[path]?.status!=='acquired')throw Error('Fonte PMDS non valida');
+ }
  return d;
 }
 function validateModel(m){

@@ -15,7 +15,8 @@ const dimensions={
 };
 const types=new Set('project milestone task requirement decision risk blocker checkpoint evidence workstream session issue pull_request'.split(' '));
 const missing=v=>v===undefined||v.trim()==='';
-const sentinel=v=>missing(v)?'missing':v==='—'?'not_applicable':norm(v)==='nessuno'?'none':norm(v)==='non determinabile'||v==='unknown'?'unknown':null;
+const sentinel=v=>missing(v)?'missing':v.trim()==='—'?'not_applicable':norm(v)==='nessuno'?'none':norm(v)==='non determinabile'||norm(v)==='unknown'?'unknown':null;
+const validDate=v=>/^\d{4}-\d{2}-\d{2}$/.test(v??'')&&Number.isFinite(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v;
 const link=/^\[[^\]]+\]\(([^\s()]+)\)$/;
 const own=(o,k)=>Object.hasOwn(o,k)?o[k]:undefined;
 function diag(list,severity,code,source={},record){list.push({severity,code,path:source.path??null,line:source.line??null,revision:source.revision??null,record:record??null})}
@@ -26,22 +27,29 @@ export function resolveLocal(from,href){
   if(file)for(const p of file.split('/')){if(!p||p==='.')continue;if(p==='..'){if(!parts.length)return null;parts.pop()}else if(/^[\w.-]+$/.test(p))parts.push(p);else return null}
   const path=parts.join('/');return /\.md$/i.test(path)?{path,section:fragment||null}:null;
 }
-function fieldTable(lines){
- const t=tables(lines).find(t=>['campo','field'].includes(norm(t.header[0]))&&['valore','value'].includes(norm(t.header[1])));
- return t?Object.fromEntries(t.body.filter(r=>r.values.length===2).map(r=>[norm(r.values[0]),r.values[1]])):null;
+function fieldTable(lines, diagnostics, source, code){
+ const candidates=tables(lines).filter(t=>t.header.length===2&&['campo','field'].includes(norm(t.header[0]))&&['valore','value'].includes(norm(t.header[1])));
+ if(candidates.length!==1){diag(diagnostics,'error',code,source);return null}
+ const result=Object.create(null);
+ for(const row of candidates[0].body){
+  const k=norm(row.values[0]);
+  if(row.values.length!==2||!k||Object.hasOwn(result,k)){diag(diagnostics,'error','FIELD_TABLE_INVALID',{...source,line:row.line});continue}
+  result[k]=row.values[1];
+ }
+ return result;
 }
 export function discover(indexText,{projectId,indexPath='README.md',sections={},revision}={}){
  const diagnostics=[],src={path:indexPath,revision},lines=visibleLines(indexText);
- const identity=fieldTable(section(lines,'Standard documentale').lines);
+ const identity=fieldTable(section(lines,'Standard documentale').lines,diagnostics,src,'IDENTITY_TABLE_INVALID');
  if(!identity||norm(identity.standard??'')!=='pmds'||identity['versione standard']!=='0.1'){diag(diagnostics,'critical','VERSION_UNSUPPORTED',src);return {diagnostics,sources:[]}}
  if(identity['identificativo progetto']!==projectId||!token.test(projectId))diag(diagnostics,'error','IDENTITY_MISMATCH',src);
- const s=section(lines,'Fonti ufficiali'), table=tables(s.lines).find(t=>norm(t.header[0])==='ruolo'&&norm(t.header[1])==='documento'&&norm(t.header[2])==='namespace');
+ const s=section(lines,'Fonti ufficiali'), indices=tables(s.lines).filter(t=>t.header.length===3&&norm(t.header[0])==='ruolo'&&norm(t.header[1])==='documento'&&norm(t.header[2])==='namespace'),table=indices.length===1?indices[0]:null;
  const sources=[{path:indexPath,role:'identity',namespace:'default',section:null,required:true}];
  if(!table)diag(diagnostics,'critical','SOURCE_INDEX_MISSING',src);
  for(const row of table?.body??[]){
   const [r,doc,ns]=row.values,role=own(roles,norm(r)),href=doc?.match(link)?.[1],loc=resolveLocal(indexPath,href);
   const at={...src,line:row.line};
-  if(!role||!loc||!token.test(ns??'')){diag(diagnostics,'error','SOURCE_INVALID',at);continue}
+  if(row.values.length!==3||!role||!loc||!token.test(ns??'')){diag(diagnostics,'error','SOURCE_INVALID',at);continue}
   const source={...loc,role,namespace:ns,section:loc.section??sections[role]??null,required:['identity','roadmap','decisions','status'].includes(role)};
   if(sources.some(x=>x.role===role&&x.path===source.path&&x.namespace===ns&&x.section===source.section))diag(diagnostics,'error','SOURCE_DUPLICATE',at);else sources.push(source);
  }
@@ -78,17 +86,22 @@ export function interpretPMDS(snapshot,config){
   let lines=visibleLines(doc);
   if(source.section){const hit=section(lines,source.section);if(hit.count!==1){diag(diagnostics,'error',hit.count?'ANCHOR_AMBIGUOUS':'SECTION_MISSING',source);active.delete(key);return}lines=hit.lines}
   if(source.role==='status'){
-   const fields=fieldTable(lines);
-   if(!fields)diag(diagnostics,'error','CHECKPOINT_INVALID',source);else checkpoint.push({fields,source});
+   const fields=fieldTable(lines,diagnostics,source,'CHECKPOINT_INVALID');
+   if(fields){
+    const date=fields.data??fields.date, next=fields['prossimo punto di ripresa']??fields['next step'];
+    const baselines=Object.entries(fields).filter(([k,v])=>/^baseline(?:\s|$)/.test(k)&&!sentinel(v)).map(([type,reference])=>({type,reference}));
+    if(!validDate(date)||sentinel(next)||!baselines.length)diag(diagnostics,'error','CHECKPOINT_FIELDS_REQUIRED',source);
+    checkpoint.push({fields,source,date,next,baselines,classification:'documented',rule:'checkpoint-singleton'});
+   }
   }
   if(['roadmap','decisions','requirements','tests','interventions','sessions','releases'].includes(source.role)){
    if(!source.section){diag(diagnostics,'error','SECTION_REQUIRED',source);active.delete(key);return}
    for(const entry of extract(lines,source,diagnostics)){
-    const {fields:f,extra,source:at}=entry,id=f.id,ns=f.namespace??source.namespace,type=f.type;
+    const {fields:f,extra,source:at}=entry,id=f.id,ns=f.namespace??source.namespace,type=norm(f.type??'');
     if(!token.test(id??'')||!token.test(ns??'')){diag(diagnostics,'error','ID_INVALID',at,id);continue}
     const k=projectId+':'+ns+':'+id;
-    if(records.has(k)){diag(diagnostics,'error','RECORD_DUPLICATE',at,k);continue}
-    if(!types.has(type)||missing(f.title)||missing(f.status)){diag(diagnostics,'error','FIELD_REQUIRED',at,k);continue}
+    if(records.has(k)){const previous=records.get(k);previous.conflicts??=[];previous.conflicts.push({raw:f,source:at});if(previous.raw.status!==f.status){previous.status='unknown';diag(diagnostics,'error','PRIMARY_CONFLICT',at,k)}diag(diagnostics,'error','RECORD_DUPLICATE',at,k);continue}
+    if(!types.has(type)||sentinel(f.title)||missing(f.status)){diag(diagnostics,'error','FIELD_REQUIRED',at,k);continue}
     const state=own(type==='decision'?decision:advancement,norm(f.status));
     if(!state){diag(diagnostics,'error','STATUS_INVALID',at,k)}
     const record={key:k,id,namespace:ns,type,title:f.title,status:state??'unknown',raw:f,extra,source:at,classification:'documented',rule:'declared-record',dimensions:{},references:{}};
@@ -102,7 +115,7 @@ export function interpretPMDS(snapshot,config){
     }
     if(type==='decision'){
      if(sentinel(f.content))diag(diagnostics,'error','DECISION_CONTENT_REQUIRED',at,k);
-     if(state==='approved'&&(!/^\d{4}-\d{2}-\d{2}$/.test(f.date??'')||!Number.isFinite(Date.parse(f.date))||new Date(f.date).toISOString().slice(0,10)!==f.date||sentinel(f.authority))){
+     if(state==='approved'&&(!validDate(f.date)||sentinel(f.authority))){
       const historical=historicalDecisionExceptions.includes(k)&&sentinel(f.date)==='unknown'&&!sentinel(f.authority);
       diag(diagnostics,historical?'warning':'error',historical?'HISTORICAL_DATE_UNKNOWN':'DECISION_RATIFICATION_INVALID',at,k);
      }
@@ -125,10 +138,10 @@ export function interpretPMDS(snapshot,config){
    if(name==='parent'&&refs.length>1)diag(diagnostics,'error','PARENT_MULTIPLE',r.source,r.key);
    for(const ref of refs){
     const p=ref.split(':'),parts=p.length===1?[projectId,r.namespace,p[0]]:p.length===2?[projectId,...p]:p;
-    if(parts.length!==3||!parts.every(x=>token.test(x))){diag(diagnostics,'error','REFERENCE_INVALID',r.source,r.key);continue}
+    if(parts.length!==3||!parts.every(x=>token.test(x))){diag(diagnostics,'error','REFERENCE_INVALID',r.source,r.key);unresolved.push(ref);continue}
     if(parts[0]!==projectId){diag(diagnostics,'warning','CROSS_PROJECT_UNSUPPORTED',r.source,r.key);unresolved.push(ref);continue}
     const k=parts.join(':');if(!records.has(k)){diag(diagnostics,'warning','REFERENCE_UNRESOLVED',r.source,r.key);unresolved.push(ref);continue}
-    if(name==='depends_on'&&records.get(k).type==='decision'){diag(diagnostics,'error','DEPENDENCY_TYPE_INVALID',r.source,r.key);continue}
+    if(name==='depends_on'&&records.get(k).type==='decision'){diag(diagnostics,'error','DEPENDENCY_TYPE_INVALID',r.source,r.key);unresolved.push(ref);continue}
     if(!keys.includes(k))keys.push(k);
    }
    r.references[name]={kind:'explicit',keys,unresolved};
@@ -145,5 +158,26 @@ export function interpretPMDS(snapshot,config){
   r.dependencyCheck={classification:'inferred',rule:'simple-all-completed',value:d.kind==='none'||d.kind==='not_applicable'?'satisfied':d.kind!=='explicit'||d.unresolved?.length?'unknown':d.keys.every(k=>records.get(k).status==='completed')?'satisfied':'unsatisfied'};
  }
  const valid=!diagnostics.some(d=>d.severity==='error'||d.severity==='critical');
- return {valid,identity:found.identity,records,sources,checkpoint,diagnostics,revision,acquiredAt:snapshot.at};
+ return {valid,identity:found.identity,records,sources,checkpoint,diagnostics,revision,acquiredAt:snapshot.at,aggregation:valid?aggregateTerminal(records):null};
+}
+
+// Count terminal tasks exactly once. A milestone without task decomposition is not
+// a unit of work. Suspended tasks remain in scope; unknowns never count completed.
+export function aggregateTerminal(records,root=null){
+ const children=new Map();
+ for(const r of records.values())for(const parent of r.references.parent.keys){if(!children.has(parent))children.set(parent,[]);children.get(parent).push(r.key)}
+ const nonterminal=new Set();
+ for(const r of records.values())if(['task','milestone'].includes(r.type)){const ancestors=[...r.references.parent.keys];while(ancestors.length){const k=ancestors.pop();if(nonterminal.has(k))continue;nonterminal.add(k);ancestors.push(...(records.get(k)?.references.parent.keys??[]))}}
+ const seen=new Set(),pending=root===null?[...records.keys()]:[root],result={completed:0,total:0,suspended:0,unknown:0,excluded:0,acceptance:{accepted:0,total:0,unknown:0},rule:'terminal-tasks-count',classification:'inferred'};
+ while(pending.length){
+  const k=pending.pop();if(seen.has(k)||!records.has(k))continue;seen.add(k);
+  const r=records.get(k),kids=children.get(k)??[];
+  pending.push(...kids);
+  if(r.type!=='task'||nonterminal.has(k))continue;
+  if(['proposed','cancelled','superseded'].includes(r.status)){result.excluded++;continue}
+  result.total++;if(r.status==='completed')result.completed++;if(r.status==='suspended')result.suspended++;if(r.status==='unknown')result.unknown++;
+  const a=r.dimensions.acceptance?.value;
+  if(a!=='not_required'&&a!=='not_applicable'){result.acceptance.total++;if(a==='accepted'||a==='accepted_with_reservations')result.acceptance.accepted++;if(!a||['unknown','missing','none'].includes(a))result.acceptance.unknown++}
+ }
+ return result;
 }
