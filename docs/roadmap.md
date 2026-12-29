@@ -18,7 +18,7 @@ Fonte primaria dello stato di avanzamento. Identificativi univoci nel namespace 
 | v0.6 | Motore generalizzato e automonitoraggio | milestone | in_progress | — | PM00.04 | PM02 | Non determinabile | not_submitted | [Registro decisioni](decisions.md) |
 | PM02.01 | Interprete generico e automonitoraggio | task | completed | v0.6 | PM00.04 | PM02 | high | accepted_with_reservations | [Rapporto](piani/pm02.01-d.md) |
 | PM00.05 | Collaudo multiprogetto e valutazione sperimentale | task | in_progress | v0.6 | PM02.01 | PM00 | Non determinabile | pending | [Criteri PM02](standards/pm02-specifiche.md) |
-| PM02.02 | Diagnosi HTTP 403 e ottimizzazione richieste | task | planned | v0.6 | PM02.01 | PM02 | medium | not_submitted | [Rapporto](piani/pm02.01-d.md) |
+| PM02.02 | Affidabilità e ottimizzazione della sincronizzazione | task | completed | v0.6 | PM02.01 | PM02 | high | accepted_with_reservations | [Rapporto](piani/pm02.02.md) |
 | PM02.03 | Associazione esplicita priorità e Issue | task | planned | v0.6 | PM02.01 | PM02 | medium | not_submitted | [Rapporto](piani/pm02.01-d.md) |
 | PM03.01 | Leggibilità diagnostica | task | planned | v0.6 | PM02.01 | PM03 | low | not_submitted | [Rapporto](piani/pm02.01-d.md) |
 | v0.7 | Integrazione Home Assistant | milestone | planned | — | v0.6 | PM00 | Non determinabile | not_submitted | [Registro decisioni](decisions.md) |
@@ -27,9 +27,9 @@ Fonte primaria dello stato di avanzamento. Identificativi univoci nel namespace 
 | v1.0 | Prima release stabile e riutilizzabile | milestone | planned | — | v0.9 | PM00 | Non determinabile | not_submitted | — |
 
 ## Condizioni e limiti
-- Priorità alta di PM02.01 coerente con la priorità dell'automonitoraggio; non attribuire livelli alle altre attività senza decisione esplicita. Il caso privato non blocca audit e aggregazione generici.
+- Priorità alta di PM02.01 coerente con la priorità dell'automonitoraggio; PM02.02 alta secondo mandato PM00/Daniele; non attribuire livelli alle altre attività senza decisione esplicita. Il caso privato non blocca audit e aggregazione generici.
 - PM00.03 è limitato al collaudo preliminare riferito da Daniele; nessuna verifica indipendente dei log CI né test browser dettagliati. Non equivale ad accettazione completa.
-- PM01.01 è accettata come preparazione A–I, non come ratifica definitiva del contratto. PM00.04 accettata nel perimetro sperimentale; PM02.01 integrata con riserve non bloccanti. La dipendenza di v0.6 è PM00.04, non la conclusione di v0.5: la certificazione definitiva può avvenire dopo il collaudo PM00.05. PM00.05 resta aperta fino al collaudo Pages; le tre riserve non bloccano tale collaudo.
+- PM01.01 è accettata come preparazione A–I, non come ratifica definitiva del contratto. PM00.04 accettata nel perimetro sperimentale; PM02.01 integrata con riserve non bloccanti. La dipendenza di v0.6 è PM00.04, non la conclusione di v0.5: la certificazione definitiva può avvenire dopo il collaudo PM00.05. PM00.05 resta aperta fino alla verifica Pages del candidato aggiornato con PM02.02; il precedente collaudo di navigazione dei due progetti è positivo secondo Daniele. PM02.02 integrata con riserve non bloccanti: causa 403 storica non accertata, riduzione delle richieste verificata solo in simulazione, fallback senza Web Locks non atomico e nessun coordinamento fra dispositivi. PM02.03 e PM03.01 restano pianificate.
 - Tracciabilità SD, catalogo di validazione e fixture da completare prima dell'accettazione definitiva. Si possono sviluppare in parallelo con il motore.
 - Adeguamenti esterni: i Master AC00/HA00 operano in parallelo previa autorizzazione locale; nessuna modifica diretta a repository esterni. Integrazione privata separata.
 - Modelli: Instant per coordinamento/documentazione/collaudo; PM02 Instant per blocchi semplici, Medium per sviluppo ordinario, High solo per criticità trasversali documentate.

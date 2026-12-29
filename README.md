@@ -1,9 +1,9 @@
 # Project Monitor — v0.6 sperimentale
-Portale statico di monitoraggio GitHub in sola lettura. Configurazione integrata PM02.01: Chords Viewer (dannyb78/accordi) e Project Monitor (automonitoraggio di main mediante PMDS generico). Nessun cambiamento ai repository monitorati.
+Portale statico di monitoraggio GitHub in sola lettura. Configurazione multiprogetto: Chords Viewer (dannyb78/accordi) e Project Monitor (automonitoraggio di main mediante PMDS generico). Nessun cambiamento ai repository monitorati.
 
 ## Avvio e pubblicazione
 - Da questa cartella: python -m http.server 8000, quindi aprire http://localhost:8000/.
-- Test senza dipendenze: `node tests/regression.mjs`, `node tests/pmds.mjs`, `node tests/pmds-sync.mjs`, `node tests/pmds-dashboard.mjs`.
+- Test senza dipendenze: `node tests/regression.mjs`, `node tests/pmds.mjs`, `node tests/pmds-sync.mjs`, `node tests/pmds-dashboard.mjs`, `node tests/sync-diagnostics.mjs`, `node tests/sync-freshness.mjs`, `node tests/sync-cache.mjs`, `node tests/sync-concurrency.mjs`.
 - Repository di distribuzione indipendente: dannyb78/project-monitor, branch main, GitHub Pages da main / (root); .nojekyll incluso. Non richiede una pipeline di build, token, server applicativo o servizi esterni.
 - Il sito è pubblico. Registrare esclusivamente repository e fonti pubblici. Non includere token, dati privati o file del repertorio.
 
@@ -11,7 +11,7 @@ Portale statico di monitoraggio GitHub in sola lettura. Configurazione integrata
 Inserire un file di configurazione in projects/, registrarlo in config/projects.json e implementare o riusare un adattatore autorizzato nel registro di core/bootstrap.js. Lo snapshot iniziale è facoltativo; se presente deve appartenere al repository indicato. Il secondo progetto reale riusa l’adattatore generico PMDS; per altri repository PMDS si aggiunge una configurazione compatibile. Le sezioni e le eccezioni storiche sono dichiarative. La selezione del progetto ricarica la pagina e sincronizza soltanto quello selezionato.
 
 ## Stato
-PM02.01 integrata con riserve non bloccanti; collaudo Pages della nuova versione pendente. Nessuna certificazione PMDS completa. v0.4.2 separa il portale, il lettore GitHub, la sincronizzazione, la persistenza e l'adattatore Chords Viewer. Il grafo conserva relazioni curate. La base incorporata è pubblica e il commit è indicato nell'interfaccia. Le liste Issue/PR sono acquisite separatamente. La sincronizzazione segue le fonti effettive; i ritardi documentali sono ammessi. I test sono automatici con DOM e rete simulati; un collaudo funzionale preliminare su Pages è stato riferito positivo da Daniele; verifiche browser dettagliate e log CI non sono stati rieseguiti da PM00.
+PM02.01 e PM02.02 integrate con riserve non bloccanti; verifica Pages della sincronizzazione aggiornata pendente. PM02.02 introduce riuso della cache fresca, controllo SHA ogni 5 minuti, Issue/PR ogni 15 minuti, cooldown manuale di 60 secondi e coordinamento Web Locks nello stesso origin. I risultati e i limiti sono nel [rapporto PM02.02](docs/piani/pm02.02.md). Nessuna certificazione PMDS completa. v0.4.2 separa il portale, il lettore GitHub, la sincronizzazione, la persistenza e l'adattatore Chords Viewer. Il grafo conserva relazioni curate. La base incorporata è pubblica e il commit è indicato nell'interfaccia. Le liste Issue/PR sono acquisite separatamente. La sincronizzazione segue le fonti effettive; i ritardi documentali sono ammessi. I test sono automatici con DOM e rete simulati; un collaudo funzionale preliminare su Pages è stato riferito positivo da Daniele; verifiche browser dettagliate e log CI non sono stati rieseguiti da PM00.
 
 ## Standard documentale
 | Campo | Valore |

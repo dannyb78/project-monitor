@@ -14,3 +14,6 @@ Un adattatore esporta interpret(snapshot, project). Restituisce modello comune c
 
 ## Evoluzione autorizzata per la sperimentazione
 D05–D09 anticipano il secondo caso reale (Project Monitor nativo PMDS). La descrizione precedente è la baseline v0.4.2, non la nuova architettura implementata. PM02 dovrà definire acquisizione di fonti e deleghe, chiavi qualificate, mapping delle dimensioni indipendenti e compatibilità con il modello UI, preservando la sincronizzazione e l'adattatore Chords Viewer. Nessuna modifica applicativa in PM00.04. Accesso privato escluso dal perimetro del portale pubblico.
+
+## Checkpoint sperimentale v0.6
+PM02.01 integra l'interprete nativo PMDS e Project Monitor come secondo progetto reale, preservando il legacy Chords Viewer. PM02.02 introduce verifica SHA ogni 5 minuti, riuso documenti a SHA e configurazione invariati, liste Issue e PR con freschezza indipendente di 15 minuti, cache fresca all'apertura/cambio progetto e limite minimo manuale di 60 secondi per progetto. Web Locks serializza acquisizioni nello stesso origin; fallback lease non atomico, nessun coordinamento tra dispositivi. Conservata l'ultima fotografia valida, con diagnostica e backoff condiviso. La descrizione v0.4.2 sopra è storica. Per contratti, test, riserve e limiti consultare [PM02.01](piani/pm02.01-d.md) e [PM02.02](piani/pm02.02.md).
