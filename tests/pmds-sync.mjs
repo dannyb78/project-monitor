@@ -31,7 +31,7 @@ let currentDocs={...docs},head=sha,changeHead=false,headCount=0,failPath=null,fa
 const storageMap=new Map(),elements={},calls=[];
 const ctx=vm.createContext({console,Map,Set,Date,AbortSignal,setInterval:()=>{},localStorage:{getItem:k=>storageMap.get(k)||null,setItem:(k,v)=>storageMap.set(k,v)},document:{getElementById:k=>elements[k]??=({innerHTML:'',textContent:'',disabled:false}),addEventListener(){},hidden:false},fetch:async(url,opts)=>{
  calls.push({url,method:opts.method,credentials:opts.credentials,redirect:opts.redirect});let data;
- if(url.includes('/commits/main'))data={sha:changeHead&&++headCount%2===0?next:head,commit:{message:'fixture'}};
+ if(url.includes('/commits/main'))data={sha:changeHead&&++headCount%2===0?sha:head,commit:{message:'fixture'}};
  else if(url.includes('/issues?')||url.includes('/pulls?'))data=[];
  else {const path=url.split('/'+head+'/')[1];if(path===failPath)return{ok:false,status:failStatus};if(!Object.hasOwn(currentDocs,path))return{ok:false,status:404};data=currentDocs[path]}
  return{ok:true,json:async()=>data,text:async()=>data};
@@ -67,7 +67,7 @@ assert(elements.syncWarnings.textContent.includes('STATUS_INVALID'));
 assert(elements.syncMeta.textContent.includes('bbbbbbbb'));assert(elements.syncMeta.textContent.includes('aaaaaaaa'));
 // HTTP required failure and head change leave cache untouched.
 currentDocs={...docs};failPath='road.md';await run('refresh(true)');assert.equal(storageMap.get(cacheKey),initial);
-failPath=null;head=sha;changeHead=true;await run('refresh(true)');assert.equal(storageMap.get(cacheKey),initial);assert(elements.syncWarnings.textContent.includes('Branch cambiato'));
+failPath=null;head=next;changeHead=true;await run('refresh(true)');assert.equal(storageMap.get(cacheKey),initial);assert(elements.syncWarnings.textContent.includes('Branch cambiato'));
 changeHead=false;head=next;await run('refresh(true)');assert.equal(run('mounted.d.sha'),next);assert.equal(JSON.parse(storageMap.get(cacheKey)).sha,next);
 // Invalid cached source revision or wrong identity rejected; project keys isolated.
 const saved=JSON.parse(storageMap.get(cacheKey));ctx.bad={...saved,identity:{...saved.identity,projectId:'other'}};

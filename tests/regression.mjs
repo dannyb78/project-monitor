@@ -8,9 +8,9 @@ const storageMap=new Map(),elements={},calls=[];
 let fail=false,changeHead=false,heads=0;
 const ctx=vm.createContext({console,Map,Set,Date,AbortSignal,setInterval:()=>{},localStorage:{getItem:k=>storageMap.get(k)||null,setItem:(k,v)=>storageMap.set(k,v)},document:{getElementById:k=>elements[k]??=({innerHTML:'',textContent:'',disabled:false,focus(){},setSelectionRange(){}}),addEventListener(){},hidden:false},fetch:async(url,opts)=>{
  calls.push([url,opts.method]);if(fail)return{ok:false,status:503};let data;
- if(url.includes('/commits/main'))data={sha:changeHead&&++heads%2===0?'a'.repeat(40):d.sha,commit:{message:d.message}};
+ if(url.includes('/commits/main'))data={sha:changeHead&&++heads%2===1?'a'.repeat(40):d.sha,commit:{message:d.message}};
  else if(url.includes('/issues?'))data=[...d.issues,{number:999,title:'PR esclusa',pull_request:{}}];
- else if(url.includes('/pulls?'))data=d.prs;else data=d.docs[url.split(d.sha+'/')[1]];
+ else if(url.includes('/pulls?'))data=d.prs;else data=d.docs[url.split((changeHead?'a'.repeat(40):d.sha)+'/')[1]];
  return{ok:true,json:async()=>data,text:async()=>data};
 },p,d,adapter});
 const run=s=>vm.runInContext(s,ctx);

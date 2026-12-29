@@ -21,13 +21,13 @@ for(const path of Object.keys(other.docs))other.docs[path]=other.docs[path].repl
 const cfg={...p,id:'example',repository:'example/public',pmds:{...p.pmds,projectId:'example',historicalDecisionExceptions:p.pmds.historicalDecisionExceptions.map(x=>x.replace('project-monitor','example'))}};
 assert.equal(adapter.interpret(other,cfg).records.size,25);
 const elements={},storageMap=new Map(),calls=[];
-let bad=false;
+let bad=false;const newSha='b'.repeat(40);
 const ctx=vm.createContext({console,Map,Set,Date,AbortSignal,setInterval:()=>{},localStorage:{getItem:k=>storageMap.get(k)||null,setItem:(k,v)=>storageMap.set(k,v)},document:{getElementById:k=>elements[k]??=({innerHTML:'',textContent:'',disabled:false,focus(){},setSelectionRange(){}}),addEventListener(){},hidden:false},fetch:async(url,opts)=>{
  calls.push([url,opts.method]);let data;
- if(url.includes('/commits/main'))data={sha:d.sha,commit:{message:d.message}};
+ if(url.includes('/commits/main'))data={sha:bad?newSha:d.sha,commit:{message:d.message}};
  else if(url.includes('/issues?'))data=d.issues;
  else if(url.includes('/pulls?'))data=d.prs;
- else {const path=url.split(d.sha+'/')[1];data=d.docs[path];if(!data)return{ok:false,status:404};if(bad&&path==='docs/roadmap.md')data=data.replace('| planned |','| INVALID |')}
+ else {const path=url.split((bad?newSha:d.sha)+'/')[1];data=d.docs[path];if(!data)return{ok:false,status:404};if(bad&&path==='docs/roadmap.md')data=data.replace('| planned |','| INVALID |')}
  return{ok:true,json:async()=>data,text:async()=>data};
 },p,d,adapter,cv,cvData,cvAdapter});
 const run=s=>vm.runInContext(s,ctx);

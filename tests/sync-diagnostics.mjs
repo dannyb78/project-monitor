@@ -41,6 +41,7 @@ await new Promise(r=>setImmediate(r));
 assert.equal(elements.syncState.textContent,'Aggiornato da GitHub');
 assert(elements.diagMeta.textContent.includes('REST 4 · Raw 1'));
 assert(elements.diagMeta.textContent.includes('residua 51/60'));
+assert(elements.syncMeta.textContent.includes('SHA verificato:'));assert(elements.syncMeta.textContent.includes('Documenti acquisiti:'));assert(elements.syncMeta.textContent.includes('Issue:'));assert(elements.syncMeta.textContent.includes('PR:'));
 const snapshot=run('mounted.at');
 scenario={match:head,status:403,headers:{'x-ratelimit-remaining':'0','x-ratelimit-reset':String(Math.floor(now/1000)+1200)}};
 await run('refresh(true)');assert.equal(run('mounted.at'),snapshot);

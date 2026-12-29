@@ -1,3 +1,8 @@
+// Freshness policy (milliseconds). Opening/cache scheduling and inter-tab locking
+// are deliberately separate from this acquisition transaction.
+const syncPolicy=Object.freeze({headMs:300000,issuesMs:900000,prsMs:900000});
+function acquisitionConfig(p){return JSON.stringify([1,p.id,p.repository,p.branch,p.adapter,p.sources,p.pmds??null])}
+function acquisitionFresh(at,maxAge,now=Date.now()){const age=now-Date.parse(at);return Number.isFinite(age)&&age>=0&&age<maxAge}
 // Public, unauthenticated, GET-only GitHub reader. Shared REST quota gate and per-project precautionary cooldown.
 function createGitHubReader(p,onSource=()=>{},documentAcquirer=null){
  const api='https://api.github.com/repos/'+p.repository;
@@ -59,21 +64,48 @@ function createGitHubReader(p,onSource=()=>{},documentAcquirer=null){
  }
  async function tracked(key,fn){onSource(key,'In acquisizione…');try{let v=await fn();onSource(key,'Acquisito');return v}catch(e){onSource(key,'Errore: '+e.message);throw e}}
  async function all(kind){let list=[];for(let page=1;page<=10;page++){let batch=await get(api+'/'+kind+'?state=open&per_page=100&page='+page);if(!Array.isArray(batch))throw Error('Risposta GitHub non valida');list.push(...batch);if(batch.length<100)return list}throw Error('Troppe pagine: aggiornamento incompleto')}
- async function acquire(){
+ async function acquire(previous=null,{forceLists=false}={}){
   stats=blankStats();
   if(Date.now()<waitUntil())throw Error(waitReason());
   const headUrl=api+'/commits/'+encodeURIComponent(p.branch);
   const head=await tracked('head',()=>get(headUrl));if(!/^[a-f0-9]{40}$/.test(head.sha))throw Error('SHA branch non valido');
+  const config=acquisitionConfig(p),stamp=()=>new Date(Date.now()).toISOString();
+  let headAt=stamp();
+  // Only an already validated snapshot from startSync may be supplied. A legacy
+  // snapshot lacks acquisition metadata and is deliberately refreshed once.
+  const prior=previous?.freshness?.config===config&&Date.parse(previous.at)<=Date.now()?previous:null;
+  const reuseDocs=Boolean(prior&&prior.sha===head.sha);
   const readPath=(path,key)=>{if(!/^[A-Za-z0-9_.-]+(?:\/[A-Za-z0-9_.-]+)*$/.test(path)||path.split('/').some(x=>x==='.'||x==='..'))throw Error('Percorso fonte non valido');return tracked(key,()=>get(raw+head.sha+'/'+path.split('/').map(encodeURIComponent).join('/'),'text'))};
-  const getDocuments=documentAcquirer
-   ?()=>documentAcquirer({sha:head.sha,project:p,read:path=>readPath(path,'doc:'+path)})
-   :async()=>({docs:Object.fromEntries(await Promise.all(p.sources.map(async s=>[s.path,await readPath(s.path,s.id)])))});
-  const requests=[getDocuments(),tracked('issues',()=>all('issues')),tracked('prs',()=>all('pulls'))];
-  const outcomes=await Promise.allSettled(requests),rejected=outcomes.find(x=>x.status==='rejected');if(rejected)throw rejected.reason;
-  const values=outcomes.map(x=>x.value),iss=values[1],pr=values[2];
-  const head2=await tracked('check',()=>get(headUrl));if(head2.sha!==head.sha){onSource('check','Branch cambiato');throw Error('Branch cambiato durante l’acquisizione; riprovare')}
+  async function getDocuments(){
+   if(reuseDocs){
+    for(const path of Object.keys(prior.docs))onSource(documentAcquirer?'doc:'+path:p.sources.find(s=>s.path===path)?.id??path,'Riutilizzato · stesso SHA');
+    for(const [path,r] of Object.entries(prior.sourceResults??{}))if(r.status==='missing')onSource('doc:'+path,'Assente nella revisione · cache');
+    const {docs,identity,sourceResults}=prior;
+    return {data:{docs,...(identity?{identity}:{}),...(sourceResults?{sourceResults}:{})},at:prior.freshness.documentsAt};
+   }
+   const data=documentAcquirer
+    ?await documentAcquirer({sha:head.sha,project:p,read:path=>readPath(path,'doc:'+path)})
+    :{docs:Object.fromEntries(await Promise.all(p.sources.map(async s=>[s.path,await readPath(s.path,s.id)])))};
+   return {data,at:stamp()};
+  }
+  async function getList(kind){
+   const atKey=kind+'At',key=kind==='prs'?'prs':'issues';
+   if(!forceLists&&prior&&acquisitionFresh(prior.freshness[atKey],syncPolicy[kind+'Ms'])){
+    onSource(key,'Riutilizzato · non scaduto');return {data:prior[key],at:prior.freshness[atKey]};
+   }
+   const list=await tracked(key,()=>all(kind==='prs'?'pulls':'issues'));
+   return {data:kind==='prs'?list.map(x=>({number:x.number,title:x.title,draft:x.draft})):list.filter(x=>!x.pull_request).map(x=>({number:x.number,title:x.title})),at:stamp()};
+  }
+  const outcomes=await Promise.allSettled([getDocuments(),getList('issues'),getList('prs')]),rejected=outcomes.find(x=>x.status==='rejected');if(rejected)throw rejected.reason;
+  const [documents,iss,pr]=outcomes.map(x=>x.value);
+  if(!reuseDocs){
+   const head2=await tracked('check',()=>get(headUrl));if(head2.sha!==head.sha){onSource('check','Branch cambiato');throw Error('Branch cambiato durante l’acquisizione; riprovare')}
+   headAt=stamp();
+  }else onSource('check','Non necessario · documenti già validati allo SHA');
+
   if(globalGate()?.until<=Date.now()&&globalGate()?.streak){memoryGlobal=null;storage.write(storage.quotaKey,null)}
-  return {sha:head.sha,message:head.commit?.message||'',at:new Date().toISOString(),...values[0],issues:iss.filter(x=>!x.pull_request).map(x=>({number:x.number,title:x.title})),prs:pr.map(x=>({number:x.number,title:x.title,draft:x.draft}))};
+  return {sha:head.sha,message:head.commit?.message||'',at:stamp(),...documents.data,issues:iss.data,prs:pr.data,
+   freshness:{config,headAt,documentsAt:documents.at,issuesAt:iss.at,prsAt:pr.at}};
  }
  return {acquire,waitUntil,waitReason,stats:()=>({...stats,quota:stats.quota?{...stats.quota}:null})};
 }
