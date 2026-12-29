@@ -18,6 +18,8 @@ Fonte primaria per ratifiche. Le decisioni D01–D04 risultavano approvate nella
 | D10 | Integrazione sperimentale PM02.01 | decision | approved | 2026-12-29 | Daniele | Autorizzato squash PR #1 head 3929fab e pubblicazione Pages; accettazione tecnica con riserve, non certificazione PMDS. |
 | D11 | Integrazione sincronizzazione PM02.02 | decision | approved | 2026-12-29 | Daniele | Autorizzato squash PR #2 head bed89179fa2c03cee5ce1cb58eeb83568c64fbc4, pubblicazione Pages e consolidamento documentale. Mantenere v0.6 sperimentale, accettazione tecnica con riserve e nessuna modifica a repository esterni. |
 
+| D12 | Accettazione collaudo multiprogetto | decision | approved | 2026-12-29 | Daniele | Confermate sette verifiche Pages di PM02.02; consolidamento PM00.05 con riserve, v0.6 sperimentale invariata. |
+
 ## Evidenze e limiti
 - D01–D04: registro precedente collegato sopra; mantenute formulazioni originarie e storico Git.
 - D05–D09: raccordo PM01 del 29 dicembre 2026, verifica PM00 e accettazione esplicita di Daniele nella chat PM00; questa registrazione è evidenza documentale, non un test dell'interprete.
@@ -25,4 +27,6 @@ Fonte primaria per ratifiche. Le decisioni D01–D04 risultavano approvate nella
 
 - D10: [PR #1](https://github.com/dannyb78/project-monitor/pull/1), [commit di integrazione](https://github.com/dannyb78/project-monitor/commit/99082b33db1f31ffe9bc33c030de130d1573549f), [rapporto](piani/pm02.01-d.md). Priorità e identificativi delle riserve pianificati da PM00; autorizzazioni implementative separate.
 
-- D11: [PR #2](https://github.com/dannyb78/project-monitor/pull/2), [commit di integrazione](https://github.com/dannyb78/project-monitor/commit/39a77521254997aff0157256549af46395ddf158), [rapporto PM02.02](piani/pm02.02.md). Risultati: otto suite automatiche e nove prove browser positive secondo PM02 e Daniele; nessun check CI associato all'head. Riduzione misurata nella sola simulazione; osservazione ordinaria e verifica Pages pendenti. Nessuna certificazione PMDS definitiva.
+- D11: [PR #2](https://github.com/dannyb78/project-monitor/pull/2), [commit di integrazione](https://github.com/dannyb78/project-monitor/commit/39a77521254997aff0157256549af46395ddf158), [rapporto PM02.02](piani/pm02.02.md). Risultati: otto suite automatiche e nove prove browser positive secondo PM02 e Daniele; nessun check CI associato all'head. Riduzione misurata nella sola simulazione; osservazione ordinaria pendente; verifica Pages successivamente positiva (D12). Nessuna certificazione PMDS definitiva.
+
+- D12: [deploy riuscito](https://github.com/dannyb78/project-monitor/actions/runs/52589151629), commit c10bb379de22939672a4dc188039e2b00503ebfd. Daniele conferma 7/7 prove Pages (intestazione, navigazione, manuale, cache, diagnostica, roadmap, assenza nuove anomalie). Nessuna riesecuzione indipendente; riserve D10/D11 e certificazione PMDS pendente.
