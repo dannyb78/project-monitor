@@ -1,15 +1,25 @@
 // Contract for snapshots and adapter outputs. No project-specific interpretation.
 function validateSnapshot(d,p){
  if(!d||!/^[a-f0-9]{40}$/.test(d.sha)||!Number.isFinite(Date.parse(d.at))||!p.sources.every(s=>typeof d.docs?.[s.path]==='string'&&d.docs[s.path].trim())||!['issues','prs'].every(k=>Array.isArray(d[k])&&d[k].every(x=>Number.isSafeInteger(x.number)&&x.number>0&&typeof x.title==='string')))throw Error('Formato snapshot non valido');
+ if(p.pmds){
+  const expected={projectId:p.id,repository:p.repository,branch:p.branch,adapter:p.adapter};
+  if(!Object.entries(expected).every(([k,v])=>d.identity?.[k]===v)||!d.sourceResults||typeof d.docs!=='object'||!d.docs||!Object.hasOwn(d.docs,p.pmds.indexPath??'README.md'))throw Error('Identità snapshot PMDS non valida');
+  for(const [path,result] of Object.entries(d.sourceResults)){
+   if(result?.revision!==d.sha||!['acquired','missing'].includes(result.status)||(result.status==='acquired')!==Object.hasOwn(d.docs,path))throw Error('Revisione fonte PMDS incoerente');
+  }
+  for(const [path,content] of Object.entries(d.docs))if(typeof content!=='string'||!content.trim()||d.sourceResults[path]?.status!=='acquired')throw Error('Fonte PMDS non valida');
+ }
  return d;
 }
 function validateModel(m){
- const id=/^[#A-Za-z0-9_.-]+$/;
+ const id=m.mode==='pmds'?/^[A-Za-z0-9][A-Za-z0-9_.-]*:[A-Za-z0-9][A-Za-z0-9_.-]*:[A-Za-z0-9][A-Za-z0-9_.-]*$/:/^[#A-Za-z0-9_.-]+$/;
+ const groupId=/^[#A-Za-z0-9_.:-]+$/;
  if(!(m.records instanceof Map)||!m.records.has(m.defaultSelection)||!m.groups[m.defaultGroup])throw Error('Modello adattatore non valido');
  for(const [k,v] of m.records){if(!id.test(k)||v.id!==k||typeof v.name!=='string'||typeof v.state!=='string'||!/^https:\/\/github\.com\/[A-Za-z0-9_./#-]+$/.test(v.url))throw Error('Record non valido: '+k)}
  for(const [parent,kids] of Object.entries(m.children)){if(!m.records.has(parent)||kids.some(x=>!m.records.has(x)))throw Error('Gerarchia non valida')}
  const visit=(x,seen=new Set())=>{if(seen.has(x))throw Error('Ciclo gerarchico');for(const kid of m.children[x]||[])visit(kid,new Set([...seen,x]))};for(const k of Object.keys(m.children))visit(k);
  for(const n of m.nodes)if(!m.records.has(n[0])||!Number.isFinite(n[5])||!Number.isFinite(n[6]))throw Error('Nodo non valido');
- for(const [g,ids] of Object.entries(m.groups))if(!id.test(g)||!ids.size||![...ids].every(x=>m.nodes.some(n=>n[0]===x)))throw Error('Gruppo grafo non valido');
+ for(const [g,ids] of Object.entries(m.groups))if(!groupId.test(g)||!ids.size||![...ids].every(x=>m.nodes.some(n=>n[0]===x)))throw Error('Gruppo grafo non valido');
+ if(m.mode==='pmds'&&m.edges.some(e=>!m.records.has(e[0])||!m.records.has(e[1])))throw Error('Relazione PMDS non valida');
  return m;
 }

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "project-monitor",
+  "name": "Project Monitor",
+  "repository": "dannyb78/project-monitor",
+  "branch": "main",
+  "adapter": "pmds",
+  "snapshot": "projects/project-monitor.snapshot.json",
+  "sources": [
+    {
+      "id": "index",
+      "label": "Indice PMDS",
+      "path": "README.md"
+    }
+  ],
+  "pmds": {
+    "projectId": "project-monitor",
+    "indexPath": "README.md",
+    "sections": {
+      "roadmap": "Record roadmap",
+      "decisions": "Record decisioni",
+      "status": "Checkpoint"
+    },
+    "historicalDecisionExceptions": [
+      "project-monitor:default:D01",
+      "project-monitor:default:D02",
+      "project-monitor:default:D03",
+      "project-monitor:default:D04"
+    ]
+  }
+}

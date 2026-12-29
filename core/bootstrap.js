@@ -1,8 +1,10 @@
 // Register trusted adapters here; projects only refer to an adapter ID.
-const adapters={'chords-viewer':()=>import('../adapters/chords-viewer.mjs')};
+const adapters={'chords-viewer':()=>import('../adapters/chords-viewer.mjs'),'pmds':()=>import('../adapters/pmds.mjs')};
 function validProject(p,id){
  const slug=/^[a-z0-9][a-z0-9-]*$/;
  if(p.schemaVersion!==1||p.id!==id||!slug.test(id)||typeof p.name!=='string'||!/^[-\w.]+\/[-\w.]+$/.test(p.repository)||!/^[-\w./]+$/.test(p.branch)||!Object.hasOwn(adapters,p.adapter)||!Array.isArray(p.sources)||!p.sources.length||!p.sources.every(s=>slug.test(s.id)&&typeof s.label==='string'&&/^[\w./-]+$/.test(s.path)&&!s.path.split('/').includes('..'))||new Set(p.sources.map(s=>s.id)).size!==p.sources.length||p.snapshot!=='projects/'+id+'.snapshot.json')throw Error('Configurazione progetto non valida');
+ if(p.adapter==='pmds'){const c=p.pmds;if(!c||c.projectId!==p.id||typeof c.indexPath!=='string'||!p.sources.some(s=>s.path===c.indexPath)||!c.sections||typeof c.sections!=='object'||!['roadmap','decisions','status'].every(k=>typeof c.sections[k]==='string'&&c.sections[k].trim())||!Array.isArray(c.historicalDecisionExceptions)||!c.historicalDecisionExceptions.every(x=>typeof x==='string'&&x.startsWith(p.id+':')))throw Error('Configurazione PMDS non valida')}
+ else if(p.pmds)throw Error('Configurazione adattatore incompatibile');
  return p;
 }
 async function localJSON(path){const r=await fetch(path,{cache:'no-cache'});if(!r.ok)throw Error('Impossibile caricare '+path);return r.json()}

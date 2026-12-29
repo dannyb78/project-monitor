@@ -4,6 +4,10 @@
     {
       "id": "chords-viewer",
       "config": "projects/chords-viewer.json"
+    },
+    {
+      "id": "project-monitor",
+      "config": "projects/project-monitor.json"
     }
   ]
 }
