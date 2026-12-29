@@ -6,7 +6,9 @@ const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const d=JSON.parse(read('projects/chords-viewer.snapshot.json')),p=JSON.parse(read('projects/chords-viewer.json'));
 const storageMap=new Map(),elements={},calls=[];
 let fail=false,changeHead=false,heads=0;
-const ctx=vm.createContext({console,Map,Set,Date,AbortSignal,setInterval:()=>{},localStorage:{getItem:k=>storageMap.get(k)||null,setItem:(k,v)=>storageMap.set(k,v)},document:{getElementById:k=>elements[k]??=({innerHTML:'',textContent:'',disabled:false,focus(){},setSelectionRange(){}}),addEventListener(){},hidden:false},fetch:async(url,opts)=>{
+let now=Date.now();
+class Clock extends Date{static now(){return now}}
+const ctx=vm.createContext({console,Map,Set,Date:Clock,navigator:{locks:{request:async(n,o,fn)=>fn({name:n})}},AbortSignal,setInterval:()=>{},localStorage:{getItem:k=>storageMap.get(k)||null,setItem:(k,v)=>storageMap.set(k,v)},document:{getElementById:k=>elements[k]??=({innerHTML:'',textContent:'',disabled:false,focus(){},setSelectionRange(){}}),addEventListener(){},hidden:false},fetch:async(url,opts)=>{
  calls.push([url,opts.method]);if(fail)return{ok:false,status:503};let data;
  if(url.includes('/commits/main'))data={sha:changeHead&&++heads%2===1?'a'.repeat(40):d.sha,commit:{message:d.message}};
  else if(url.includes('/issues?'))data=[...d.issues,{number:999,title:'PR esclusa',pull_request:{}}];
@@ -31,8 +33,8 @@ run("switchTab('Grafo');choose('M03.6')");assert(elements.view.innerHTML.include
 run("switchTab('Backlog')");assert.equal((elements.view.innerHTML.match(/item entry/g)||[]).length,d.issues.length);
 run("switchTab('Pull request')");assert(elements.view.innerHTML.includes('/pull/198'));
 run("switchTab('Fonti')");assert(elements.view.innerHTML.includes(d.sha));
-let oldAt=run('snapshot.at');fail=true;await run('refresh(true)');assert.equal(run('snapshot.at'),oldAt);assert(elements.syncState.textContent.includes('non riuscito'));assert(elements.diagLog.innerHTML.includes('Fallita'));
-fail=false;changeHead=true;await run('refresh(true)');assert.equal(run('snapshot.at'),oldAt);assert(elements.syncWarnings.textContent.includes('Branch cambiato'));
+let oldAt=run('snapshot.at');fail=true;now+=60000;await run('refresh(true)');assert.equal(run('snapshot.at'),oldAt);assert(elements.syncState.textContent.includes('non riuscito'));assert(elements.diagLog.innerHTML.includes('Fallita'));
+fail=false;changeHead=true;now+=60000;await run('refresh(true)');assert.equal(run('snapshot.at'),oldAt);assert(elements.syncWarnings.textContent.includes('Branch cambiato'));
 assert(calls.every(x=>x[1]==='GET'));
 assert(storageMap.has(run('storage.key(p)')));
 assert.notEqual(run("storage.key(p)"),run("storage.key({...p,id:'secondo-progetto',repository:'example/other'})"));

@@ -30,7 +30,7 @@ console.log('PASS C1: metrics, quota, primary/secondary, 403 unknown/denied/Raw,
 // Integration: a deferred attempt logs zero requests and preserves data.
 reset();
 const elements={};
-Object.assign(context,{console,Map,Set,setInterval:()=>{},document:{getElementById:k=>elements[k]??={innerHTML:'',textContent:'',disabled:false},addEventListener(){},hidden:false}});
+Object.assign(context,{console,Map,Set,navigator:{locks:{request:async(n,o,fn)=>fn({name:n})}},setInterval:()=>{},document:{getElementById:k=>elements[k]??={innerHTML:'',textContent:'',disabled:false},addEventListener(){},hidden:false}});
 run(read('core/model.js'));run(read('core/sync.js'));
 run(`const $=id=>document.getElementById(id);const esc=s=>String(s);let mounted=null;
 function mountModel(p,d,m){mounted=d}

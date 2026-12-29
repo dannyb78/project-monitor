@@ -15,7 +15,7 @@ async function open(id,adapter,{hidden=false,changeConfig=false}={}){
  if(changeConfig)p.sources[0].label+=' modified';
  const elements={},events={},doc={hidden,addEventListener:(k,fn)=>events[k]=fn};
  let tick;
- const ctx=vm.createContext({Date:Clock,AbortSignal,Map,Set,p,adapter,fixture,
+ const ctx=vm.createContext({Date:Clock,AbortSignal,Map,Set,p,adapter,fixture,navigator:{locks:{request:async(n,o,fn)=>fn({name:n})}},
   localStorage:{getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,v)},
   document:doc,setInterval:(fn,ms)=>{assert.equal(ms,15000);tick=fn},
   fetch:async(url,opts)=>{

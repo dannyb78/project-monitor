@@ -22,7 +22,9 @@ const cfg={...p,id:'example',repository:'example/public',pmds:{...p.pmds,project
 assert.equal(adapter.interpret(other,cfg).records.size,25);
 const elements={},storageMap=new Map(),calls=[];
 let bad=false;const newSha='b'.repeat(40);
-const ctx=vm.createContext({console,Map,Set,Date,AbortSignal,setInterval:()=>{},localStorage:{getItem:k=>storageMap.get(k)||null,setItem:(k,v)=>storageMap.set(k,v)},document:{getElementById:k=>elements[k]??=({innerHTML:'',textContent:'',disabled:false,focus(){},setSelectionRange(){}}),addEventListener(){},hidden:false},fetch:async(url,opts)=>{
+let now=Date.now();
+class Clock extends Date{static now(){return now}}
+const ctx=vm.createContext({console,Map,Set,Date:Clock,navigator:{locks:{request:async(n,o,fn)=>fn({name:n})}},AbortSignal,setInterval:()=>{},localStorage:{getItem:k=>storageMap.get(k)||null,setItem:(k,v)=>storageMap.set(k,v)},document:{getElementById:k=>elements[k]??=({innerHTML:'',textContent:'',disabled:false,focus(){},setSelectionRange(){}}),addEventListener(){},hidden:false},fetch:async(url,opts)=>{
  calls.push([url,opts.method]);let data;
  if(url.includes('/commits/main'))data={sha:bad?newSha:d.sha,commit:{message:d.message}};
  else if(url.includes('/issues?'))data=d.issues;
@@ -45,7 +47,7 @@ run("switchTab('Roadmap');expanded=new Set(Object.keys(children));roadSelected='
 assert(elements.view.innerHTML.includes('PM02.01'));assert(elements.view.innerHTML.includes('Pianificata'));assert(elements.view.innerHTML.includes('Non sottoposta'));
 run("switchTab('Fonti')");
 assert(elements.view.innerHTML.includes('Checkpoint documentato'));assert(elements.view.innerHTML.includes(d.sha));assert(elements.view.innerHTML.includes('docs/decisions.md'));
-const old=run('snapshot.at'),cache=storageMap.get(run('storage.key(p)'));bad=true;await run('refresh(true)');
+const old=run('snapshot.at'),cache=storageMap.get(run('storage.key(p)'));bad=true;now+=60000;await run('refresh(true)');
 assert.equal(run('snapshot.at'),old);assert.equal(storageMap.get(run('storage.key(p)')),cache);
 assert(elements.syncWarnings.textContent.includes('STATUS_INVALID'));
 assert(calls.every(c=>c[1]==='GET'));

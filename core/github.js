@@ -28,7 +28,9 @@ function createGitHubReader(p,onSource=()=>{},documentAcquirer=null){
   storage.write(shared?storage.quotaKey:localKey,next);
  }
  function primaryGate(q,reason,now,retry=null){setGate(true,Math.max(q.reset!==null&&q.reset*1000>now?q.reset*1000:now+60000,retry??0),reason)}
+ let ownsAcquisition=()=>true;
  async function get(url,kind='json'){
+  if(!ownsAcquisition())throw Error('Coordinamento acquisizione perso; riprovare');
   const rest=url.startsWith(api+'/'),now=Date.now();
   if(now<waitUntil())throw Error(waitReason());
   stats[rest?'rest':'raw']++;
@@ -64,8 +66,8 @@ function createGitHubReader(p,onSource=()=>{},documentAcquirer=null){
  }
  async function tracked(key,fn){onSource(key,'In acquisizione…');try{let v=await fn();onSource(key,'Acquisito');return v}catch(e){onSource(key,'Errore: '+e.message);throw e}}
  async function all(kind){let list=[];for(let page=1;page<=10;page++){let batch=await get(api+'/'+kind+'?state=open&per_page=100&page='+page);if(!Array.isArray(batch))throw Error('Risposta GitHub non valida');list.push(...batch);if(batch.length<100)return list}throw Error('Troppe pagine: aggiornamento incompleto')}
- async function acquire(previous=null,{forceLists=false}={}){
-  stats=blankStats();
+ async function acquire(previous=null,{forceLists=false,owns=()=>true}={}){
+  ownsAcquisition=owns;stats=blankStats();
   if(Date.now()<waitUntil())throw Error(waitReason());
   const headUrl=api+'/commits/'+encodeURIComponent(p.branch);
   const head=await tracked('head',()=>get(headUrl));if(!/^[a-f0-9]{40}$/.test(head.sha))throw Error('SHA branch non valido');
