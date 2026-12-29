@@ -29,9 +29,11 @@ const roadmap=`## Records
 const docs={'README.md':index,'road.md':roadmap,'plans/next.md':'## Records\n### A – Task\n- Tipo: task\n- Stato: planned\n- Genitore: M\n','dec.md':'## Decisions\n| ID | Titolo | Tipo | Stato | Data | Autorità | Contenuto |\n|---|---|---|---|---|---|---|\n| D | Scelta | decision | approved | 2026-12-29 | Daniele | Test |','status.md':'## Checkpoint\n| Campo | Valore |\n|---|---|\n| Data | 2026-12-29 |\n| Baseline applicativa | main |\n| Prossimo punto di ripresa | A |'};
 let currentDocs={...docs},head=sha,changeHead=false,headCount=0,failPath=null,failStatus=503;
 const storageMap=new Map(),elements={},calls=[];
-const ctx=vm.createContext({console,Map,Set,Date,AbortSignal,setInterval:()=>{},localStorage:{getItem:k=>storageMap.get(k)||null,setItem:(k,v)=>storageMap.set(k,v)},document:{getElementById:k=>elements[k]??=({innerHTML:'',textContent:'',disabled:false}),addEventListener(){},hidden:false},fetch:async(url,opts)=>{
+let now=Date.now();
+class Clock extends Date{static now(){return now}}
+const ctx=vm.createContext({console,Map,Set,Date:Clock,navigator:{locks:{request:async(n,o,fn)=>fn({name:n})}},AbortSignal,setInterval:()=>{},localStorage:{getItem:k=>storageMap.get(k)||null,setItem:(k,v)=>storageMap.set(k,v)},document:{getElementById:k=>elements[k]??=({innerHTML:'',textContent:'',disabled:false}),addEventListener(){},hidden:false},fetch:async(url,opts)=>{
  calls.push({url,method:opts.method,credentials:opts.credentials,redirect:opts.redirect});let data;
- if(url.includes('/commits/main'))data={sha:changeHead&&++headCount%2===0?next:head,commit:{message:'fixture'}};
+ if(url.includes('/commits/main'))data={sha:changeHead&&++headCount%2===0?sha:head,commit:{message:'fixture'}};
  else if(url.includes('/issues?')||url.includes('/pulls?'))data=[];
  else {const path=url.split('/'+head+'/')[1];if(path===failPath)return{ok:false,status:failStatus};if(!Object.hasOwn(currentDocs,path))return{ok:false,status:404};data=currentDocs[path]}
  return{ok:true,json:async()=>data,text:async()=>data};
@@ -61,14 +63,14 @@ assert.deepEqual(JSON.parse(initial).sourceResults['optional.md'],{revision:sha,
 assert.equal(run('mounted.m.records.get("A").state'),'planned');
 // FT11 semantic invalidity: acquisition succeeds, snapshot unchanged.
 head=next;currentDocs['plans/next.md']=docs['plans/next.md'].replace('planned','INVALID');
-await run('refresh(true)');
+now+=60000;await run('refresh(true)');
 assert.equal(run('mounted.d.sha'),sha);assert.equal(storageMap.get(cacheKey),initial);
 assert(elements.syncWarnings.textContent.includes('STATUS_INVALID'));
 assert(elements.syncMeta.textContent.includes('bbbbbbbb'));assert(elements.syncMeta.textContent.includes('aaaaaaaa'));
 // HTTP required failure and head change leave cache untouched.
-currentDocs={...docs};failPath='road.md';await run('refresh(true)');assert.equal(storageMap.get(cacheKey),initial);
-failPath=null;head=sha;changeHead=true;await run('refresh(true)');assert.equal(storageMap.get(cacheKey),initial);assert(elements.syncWarnings.textContent.includes('Branch cambiato'));
-changeHead=false;head=next;await run('refresh(true)');assert.equal(run('mounted.d.sha'),next);assert.equal(JSON.parse(storageMap.get(cacheKey)).sha,next);
+currentDocs={...docs};failPath='road.md';now+=60000;await run('refresh(true)');assert.equal(storageMap.get(cacheKey),initial);
+failPath=null;head=next;changeHead=true;now+=60000;await run('refresh(true)');assert.equal(storageMap.get(cacheKey),initial);assert(elements.syncWarnings.textContent.includes('Branch cambiato'));
+changeHead=false;head=next;now+=60000;await run('refresh(true)');assert.equal(run('mounted.d.sha'),next);assert.equal(JSON.parse(storageMap.get(cacheKey)).sha,next);
 // Invalid cached source revision or wrong identity rejected; project keys isolated.
 const saved=JSON.parse(storageMap.get(cacheKey));ctx.bad={...saved,identity:{...saved.identity,projectId:'other'}};
 assert.throws(()=>run('validateSnapshot(bad,p)'),/Identità/);

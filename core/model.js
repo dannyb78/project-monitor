@@ -1,6 +1,10 @@
 // Contract for snapshots and adapter outputs. No project-specific interpretation.
 function validateSnapshot(d,p){
  if(!d||!/^[a-f0-9]{40}$/.test(d.sha)||!Number.isFinite(Date.parse(d.at))||!p.sources.every(s=>typeof d.docs?.[s.path]==='string'&&d.docs[s.path].trim())||!['issues','prs'].every(k=>Array.isArray(d[k])&&d[k].every(x=>Number.isSafeInteger(x.number)&&x.number>0&&typeof x.title==='string')))throw Error('Formato snapshot non valido');
+ if(d.freshness!==undefined){
+  const f=d.freshness;
+  if(!f||typeof f.config!=='string'||!['headAt','documentsAt','issuesAt','prsAt'].every(k=>typeof f[k]==='string'&&Number.isFinite(Date.parse(f[k]))&&Date.parse(f[k])<=Date.parse(d.at))||Date.parse(f.documentsAt)>Date.parse(f.headAt))throw Error('Freschezza snapshot non valida');
+ }
  if(p.pmds){
   const expected={projectId:p.id,repository:p.repository,branch:p.branch,adapter:p.adapter};
   if(!Object.entries(expected).every(([k,v])=>d.identity?.[k]===v)||!d.sourceResults||typeof d.docs!=='object'||!d.docs||!Object.hasOwn(d.docs,p.pmds.indexPath??'README.md'))throw Error('Identità snapshot PMDS non valida');
