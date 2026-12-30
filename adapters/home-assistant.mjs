@@ -9,7 +9,7 @@ export function interpret(d,project){
  const key=(ns,id)=>project.id+':'+ns+':'+id;
  const records=new Map(),children=Object.create(null),edges=[],groups=Object.create(null),groupLabels=Object.create(null),evidence=Object.create(null),blockers=Object.create(null);
  const url=line=>'https://github.com/'+project.repository+'/blob/'+d.sha+'/'+path+'#L'+line;
- function add(ns,id,name,status,type,line,extra={}){const k=key(ns,id);records.set(k,{id:k,displayId:id,name,state:labels[status]??status,status,type,url:url(line),source:{path,line},...extra});return k}
+ function add(ns,id,name,status,type,line,extra={}){const k=key(ns,id);records.set(k,{id:k,displayId:id,name,state:labels[status]??status,status,type,url:url(line),source:{path,line,revision:d.sha},...extra});return k}
  function link(parent,child){(children[parent]??=[]).push(child);edges.push([parent,child,'gerarchia'])}
  const roots=p.phases.map(f=>add('phase',f.id,f.name,'unknown','milestone',f.line));
  groups.overview=new Set(roots);groupLabels.overview='Panoramica';
