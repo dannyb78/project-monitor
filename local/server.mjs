@@ -9,7 +9,7 @@ export async function createLocalServer({publicRoot,privateRoot,port=8765,projec
  const registry=new Map();
  for(const p of projects){
   if(!/^[a-z0-9][a-z0-9-]*$/.test(p.id)||registry.has(p.id)||typeof p.load!=='function'||typeof p.refresh!=='function')throw Error('Progetto locale non valido');
-  registry.set(p.id,{load:p.load,refresh:p.refresh});
+  registry.set(p.id,{load:p.load,refresh:p.refresh,metadata:p.metadata??{id:p.id}});
  }
  const server=http.createServer(async(req,res)=>{
   const send=(status,body,extra={})=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff','Cross-Origin-Resource-Policy':'same-origin','Content-Security-Policy':"default-src 'none'; frame-ancestors 'none'",...extra});res.end(JSON.stringify(body))};
@@ -27,14 +27,14 @@ export async function createLocalServer({publicRoot,privateRoot,port=8765,projec
     const cookies=(req.headers.cookie||'').split(';').map(x=>x.trim()).filter(x=>x.startsWith('pm_session='));
     if(cookies.length!==1||!session?.valid(cookies[0].slice(11)))return send(403,{error:'Accesso negato'});
    }
-   if(req.method==='GET'&&req.url==='/api/projects'&&registry.size)return send(200,{projects:[...registry.keys()].map(id=>({id}))});
+   if(req.method==='GET'&&req.url==='/api/projects'&&registry.size)return send(200,{projects:[...registry.values()].map(p=>p.metadata)});
    const match=/^\/api\/projects\/([a-z0-9][a-z0-9-]*)\/(snapshot|refresh)$/.exec(req.url);
    const p=match&&registry.get(match[1]);
    if(p&&match[2]==='snapshot'&&req.method==='GET'){const snapshot=await p.load();return send(snapshot?200:404,{snapshot})}
    if(p&&match[2]==='refresh'&&req.method==='POST'){
     if(req.headers.origin!==origin||req.headers['x-pm-local']!=='refresh')return send(403,{error:'Accesso negato'});
     if(req.headers['transfer-encoding']||Number(req.headers['content-length']||0)!==0)return send(400,{error:'Corpo non consentito'});
-    const result=await p.refresh();return send(result.updated?200:503,{snapshot:result.snapshot,updated:result.updated});
+    const result=await p.refresh();return send(result.updated?200:result.deferred?429:503,{snapshot:result.snapshot,updated:result.updated,deferred:!!result.deferred});
    }
    if(serveStatic&&req.method==='GET'){
     const asset=await readStatic(pub,req.url);

@@ -22,7 +22,7 @@ try{
  const login=await exchange(code);assert.equal(login.status,200);
  const cookie=login.headers.get('set-cookie');assert.match(cookie,/HttpOnly; SameSite=Strict; Path=\/api/);
  const Cookie=cookie.split(';')[0];assert.equal((await exchange(code)).status,403);
- assert.deepEqual(await (await fetch(origin+'/api/projects',{headers:{Cookie}})).json(),{projects:[{id:'synthetic'}]});
+ assert.deepEqual(await (await fetch(origin+'/api/projects',{headers:{Cookie}})).json(),{projects:[{id:'synthetic',repository:'example/private',branch:'master',sources:[{path:'docs/a.md'}],adapter:null}]});
  assert.equal((await fetch(base+'/snapshot',{headers:{Cookie}})).status,404);
  assert.equal((await fetch(base+'/refresh',{method:'POST'})).status,403);
  assert.equal((await fetch(base+'/refresh',{method:'POST',headers:{Origin:'https://evil.test','X-PM-Local':'refresh'}})).status,403);
@@ -31,6 +31,7 @@ try{
  assert.equal(response.status,200);assert.equal(response.headers.get('cache-control'),'no-store');assert.equal(response.headers.get('access-control-allow-origin'),null);
  const raw=await response.text();assert.ok(!raw.includes('synthetic-token'));assert.equal(JSON.parse(raw).updated,true);assert.equal(calls,3);
  assert.equal((await fetch(base+'/snapshot',{headers:{Cookie}})).status,200);assert.equal((await fetch(origin+'/api/projects/other/snapshot',{headers:{Cookie}})).status,404);
+ assert.equal((await fetch(base+'/refresh',{method:'POST',headers:{Origin:origin,'X-PM-Local':'refresh',Cookie}})).status,429);assert.equal(calls,3);
  session.revoke();assert.equal((await fetch(base+'/snapshot',{headers:{Cookie}})).status,403);
  console.log('PASS local private API: registry, snapshot, protected refresh, no token, closed routes');
 }finally{if(server)await new Promise(resolve=>server.close(resolve));await rm(root,{recursive:true,force:true})}

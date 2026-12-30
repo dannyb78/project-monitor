@@ -10,7 +10,7 @@ async function discoverPrivateProjects(){
  if(!health.privateMode)return [];
  try{
   const registry=await privateRequest('/api/projects');
-  return registry.projects.filter(p=>p.id==='home-assistant').map(p=>({id:p.id,name:'Home Assistant',privateLocal:true}));
+  return registry.projects.filter(p=>p.adapter==='home-assistant'&&p.id==='home-assistant').map(p=>({...p,name:'Home Assistant',privateLocal:true}));
  }catch{
   $('privateLogin').hidden=false;
   $('privateUnlock').onclick=async()=>{
@@ -27,7 +27,7 @@ async function discoverPrivateProjects(){
 }
 async function mountPrivateProject(entry){
  $('refresh').disabled=true;
- const p={...entry,repository:'dannyb78/Home-AssistantConfig',branch:'master',sources:['knowledge/README.md','knowledge/09_roadmap_master.md','knowledge/10_registro_interventi.md'].map(path=>({path}))};
+ const p=entry;
  const adapter=await import('../adapters/home-assistant.mjs');
  const path='/api/projects/'+entry.id;
  let current=null,busy=false,lastAttempt=0,ended=false,model=null;
@@ -35,7 +35,7 @@ async function mountPrivateProject(entry){
  async function request(suffix,options={}){
   const r=await fetch(path+suffix,{...options,cache:'no-store',credentials:'same-origin',redirect:'error'});
   if(r.status===403){expire();throw Error('Sessione non valida')}
-  if(!r.ok&&r.status!==503&&r.status!==404)throw Error('Servizio locale non disponibile');
+  if(!r.ok&&r.status!==503&&r.status!==404&&r.status!==429)throw Error('Servizio locale non disponibile');
   return {status:r.status,...await r.json()};
  }
  function adopt(d){
@@ -60,7 +60,7 @@ async function mountPrivateProject(entry){
   try{
    const r=await request('/refresh',{method:'POST',headers:{'X-PM-Local':'refresh'}});
    if(r.snapshot)adopt(r.snapshot);
-   show(r.status===200?'Aggiornato da GitHub · servizio locale':'Ultima fotografia valida · aggiornamento non riuscito');
+   show(r.status===200?'Aggiornato da GitHub · servizio locale':r.status===429?'Aggiornamento rinviato · intervallo minimo locale':'Ultima fotografia valida · aggiornamento non riuscito');
   }catch{if(!ended)show('Aggiornamento non riuscito','Fotografia precedente conservata, se disponibile')}
   finally{busy=false;$('refresh').disabled=ended}
  };
