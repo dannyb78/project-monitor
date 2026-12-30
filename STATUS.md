@@ -48,3 +48,5 @@
 - D36: [mandato conclusivo PM01](docs/piani/pm01.03-d36.md); due richieste dashboard pianificate, nessuna implementazione autorizzata.
 
 - D37: [ratifica documentale e mandato export](docs/piani/pm01.03-d37.md). PMDS v0.1 operativo; specifica v0.2 ratificata ma non pubblicata né implementata. Pacchetto conclusivo privato.
+
+- D38: autonomia specialistica permanente secondo [AGENTS.md](AGENTS.md); applicazione ai prossimi mandati, nessuna riapertura. PM01.04 prosegue secondo D37; pubblicazione e sviluppo restano non autorizzati.

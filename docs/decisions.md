@@ -43,6 +43,7 @@ Fonte primaria per ratifiche. Le decisioni D01–D04 risultavano approvate nella
 | D35 | Ripresa, integrazione e chiusura PM02.04 | decision | approved | 2026-12-30 | Daniele | Inizialmente ripresa I01–I03 senza merge; successivamente autorizzati espressamente squash PR #4 e Pages con accettazione delle riserve; PM02.04 conclusa. [Chiusura](piani/pm02.04-d35-closure.md) |
 | D36 | Perimetro candidato PMDS v0.2 e ripresa PM01 | decision | approved | 2026-12-30 | Daniele | Quattro scelte candidate approvate; solo completamento specifica PM01; richieste dashboard pianificate; nessuna ratifica o implementazione. [Mandato](piani/pm01.03-d36.md) |
 | D37 | Ratifica documentale PMDS v0.2 | decision | approved | 2026-12-30 | Daniele | PM01.03 accettata con riserve; ratificati specifica normativa, addendum e profilo iniziale; v0.1 operativo; solo preparazione export, nessuna pubblicazione o sviluppo. [Mandato](piani/pm01.03-d37.md) |
+| D38 | Autonomia specialistica e raccordi per eccezioni | decision | approved | 2026-12-30 | Daniele | Mandati orientati al risultato, facoltà preventive esplicite, autonomia tecnica e checkpoint senza approvazioni ordinarie, consultazioni dirette e accettazioni aggregate; nessuna riapertura o estensione implicita. [Regole](../AGENTS.md) |
 
 ## Evidenze e limiti
 - D01–D04: registro precedente collegato sopra; mantenute formulazioni originarie e storico Git.
