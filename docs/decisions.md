@@ -17,9 +17,7 @@ Fonte primaria per ratifiche. Le decisioni D01–D04 risultavano approvate nella
 | D09 | Repository privati | decision | approved | 2026-12-29 | Daniele | Integrazione privata separata, nessuna pubblicazione di dati o scrittura esterna autorizzata. |
 | D10 | Integrazione sperimentale PM02.01 | decision | approved | 2026-12-29 | Daniele | Autorizzato squash PR #1 head 3929fab e pubblicazione Pages; accettazione tecnica con riserve, non certificazione PMDS. |
 | D11 | Integrazione sincronizzazione PM02.02 | decision | approved | 2026-12-29 | Daniele | Autorizzato squash PR #2 head bed89179fa2c03cee5ce1cb58eeb83568c64fbc4, pubblicazione Pages e consolidamento documentale. Mantenere v0.6 sperimentale, accettazione tecnica con riserve e nessuna modifica a repository esterni. |
-
 | D12 | Accettazione collaudo multiprogetto | decision | approved | 2026-12-29 | Daniele | Confermate sette verifiche Pages di PM02.02; consolidamento PM00.05 con riserve, v0.6 sperimentale invariata. |
-
 | D13 | Consultazione preventiva | decision | approved | 2026-12-30 | Daniele | Consultare i Master prima delle evoluzioni metodologiche rilevanti. |
 | D14 | Pilota Home Assistant | decision | approved | 2026-12-30 | Daniele | Anticipare il caso pilota documentale e la ricognizione tecnica privata, senza attendere la conclusione del metodo. |
 | D15 | Perimetro di avanzamento | decision | approved | 2026-12-30 | Daniele | Il progetto dichiara il perimetro di avanzamento; non dedurre percentuali arbitrarie. |
@@ -30,7 +28,6 @@ Fonte primaria per ratifiche. Le decisioni D01–D04 risultavano approvate nella
 | D20 | Metodo e governo | decision | approved | 2026-12-30 | Daniele | Due prodotti complementari: metodo generale indipendente da piattaforme e collaboratori, e strumento informatico di governo. PM01 assume metodologia e standard. |
 | D21 | Pilota privato in parallelo | decision | approved | 2026-12-30 | Daniele | Autorizzata sola ricognizione PM02.04.A; nessuna esposizione di dati privati, implementazione o pubblicazione autorizzata. PM02.03 sospesa. |
 | D22 | Adozione iterativa anticipata | decision | approved | 2026-12-30 | Daniele | Consultazioni S03–S05, pilota Project Monitor dopo S06, poi Home Assistant e Chords Viewer; Rinnovo convenzioni come verifica di trasferibilità senza riorganizzazione inutile. Validazione finale S08. Adeguamenti locali con autorizzazioni proprie. |
-
 | D23 | Accettazione PM01.02 | decision | approved | 2026-12-30 | Daniele | Mandato accettato con riserve di tracciabilità e validazione. |
 | D24 | Metodo sperimentale | decision | approved | 2026-12-30 | Daniele | Candidato S09 e 18 precisazioni R08 ammessi alla sperimentazione, non ratificati definitivamente. |
 | D25 | Avvio PM00.06 | decision | approved | 2026-12-30 | Daniele | Solo blocchi A e B in lettura: audit e proposta di convenzioni locali. |

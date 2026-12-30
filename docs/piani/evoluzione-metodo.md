@@ -16,3 +16,6 @@ In parallelo: A accessibilità e sicurezza del repository privato; B compatibili
 
 ## Risorse
 Instant per analisi, coordinamento, documentazione e blocchi semplici; Medium solo se la frammentazione non basta; High per criticità complesse motivate. Nessuna escalation autonoma nei mandati correnti. Nessuna scadenza inventata.
+
+## Transizione sperimentale D23–D27
+PM01.02 consegnata e accettata con riserve. PM00.06 A–B accettati; C–D autorizzati come candidato reversibile. PM01.03 prepara specifica tecnica, non implementazione. Il percorso METODO separa traguardi metodologici e software; la roadmap rimane fonte degli stati. Nessuna adozione esterna prima della valutazione del pilota e delle autorizzazioni locali.
