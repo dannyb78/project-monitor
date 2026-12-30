@@ -1,0 +1,110 @@
+// PM02.05: focused runnable verification; corpus expected values remain unmodified.
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {readIndex,documentSections,selectedTables,canonicalPath} from '../core/pmds-v02/grammar.mjs';
+import {interpretV02} from '../core/pmds-v02/engine.mjs';
+import {acquireV02Documents} from '../core/pmds-v02/acquire.mjs';
+import {triAnd,triOr,canonicalIssue} from '../core/pmds-v02/semantics.mjs';
+let checked=0;
+function check(name,callback){callback();checked++;process.stdout.write('PASS PMDS v0.2 '+name+'\n');}
+function scenario(id){
+  const u=new URL('../docs/standards/pmds-v0.2/corpus/cases/'+id+'.json',import.meta.url);
+  const x=JSON.parse(readFileSync(u,'utf8'));return {sha:x.sha,at:x.at,docs:x.documents,project:{id:x.projectId,indexPath:'README.md'}};
+}
+function run(x){return interpretV02({sha:x.sha,at:x.at,docs:x.docs},x.project);}
+function feature(x,{section,role,competence,cap}){
+  x.docs['README.md']+='| '+role+' | [F](roadmap.md) | default | '+section+' | '+competence+' |\n';
+  // Capability declaration is an independent section, never inferred from content.
+  if(cap){
+    x.docs['README.md']+='\n## Capacità richieste\n| Capacità | Ambito | Necessaria |\n|---|---|---|\n| '+cap+' | project | true |\n';
+  }
+  return x;
+}
+function ensure(result,expected){assert.equal(result.valid,expected,JSON.stringify(result.diagnostics.map(d=>d.code)));}
+check('B00 N0 genuine corpus',()=>{
+  const r=run(scenario('B00'));ensure(r,true);assert.equal(r.records.size,4);
+  assert.equal(r.records.get('demo:default:B').status,'planned');
+  assert.equal(r.records.get('demo:default:B').references.depends_on[0].key,'demo:default:A');
+  assert.equal(r.fronts.length,2);assert.equal(r.checkpoint.date,'2026-12-30');
+});
+for(const [id,valid,code] of [['G01',true,null],['G03',false,'RECORD_INVALID'],['G05',true,null],
+  ['G06',true,null],['G07',false,'SECTION_AMBIGUOUS'],['G08',false,'RECORD_INVALID'],
+  ['G10',false,'ALIAS_COLLISION'],['G11',true,'FIELD_UNKNOWN']]){
+  check('corpus '+id,()=>{const r=run(scenario(id));ensure(r,valid);
+    if(code)assert(r.diagnostics.some(x=>x.code===code),id+' missing '+code);});
+}
+check('explicit version separation',()=>{
+  let x=scenario('B00');x.docs['README.md']=x.docs['README.md'].replace('Versione standard | 0.2','Versione standard | 0.3');
+  ensure(run(x),false);assert(run(x).diagnostics.some(d=>d.code==='VERSION_UNSUPPORTED'));
+});
+check('canonical path and input limits',()=>{
+  assert.equal(canonicalPath('docs/README.md','../STATUS.md'),'STATUS.md');
+  assert.throws(()=>canonicalPath('README.md','../secret.md'),/PATH_INVALID/);
+  assert.throws(()=>canonicalPath('README.md','x?ref=main'),/PATH_INVALID/);
+});
+check('trivalent truth tables',()=>{
+  for(const a of [true,false,null])for(const b of [true,false,null]){
+    assert.equal(triAnd([a,b]),a===false||b===false?false:a===true&&b===true?true:null);
+    assert.equal(triOr([a,b]),a===true||b===true?true:a===false&&b===false?false:null);
+  }
+  assert.equal(triOr([]),null);assert.equal(triAnd([]),null);
+});
+check('E9 many-to-many, no inferred state',()=>{
+  const x=feature(scenario('J01'),{section:'Associazioni Issue',role:'issue_links',competence:'issue_links',cap:'E9'});
+  const r=run(x);ensure(r,true);
+  assert.equal(r.issues.length,2);
+  assert.equal(r.issues[0].provider.key,r.issues[1].provider.key);
+  assert.notEqual(r.issues[0].activity.key,r.issues[1].activity.key);
+  assert.equal(r.records.get('demo:default:A').status,'completed');
+  assert.equal(r.records.get('demo:default:B').status,'planned');
+  assert.equal(r.records.size,4);
+  assert.equal(r.issues[0].observation,'not_acquired');
+});
+check('E9 direct priority without task synthesis',()=>{
+  const x=feature(scenario('B00'),{section:'Priorità Issue',role:'issue_priority',competence:'issue_priority',cap:'E9'});
+  x.docs['roadmap.md']+='\n## Priorità Issue\n| Repository | Issue | Priorità | Ambito |\n|---|---|---|---|\n| Example/Repo | 8 | very_high | backlog |\n';
+  const r=run(x);ensure(r,true);
+  assert.equal(r.issuePriorities.length,1);assert.equal(r.issuePriorities[0].priority.value,'very_high');
+  assert.equal(r.records.size,4);
+  assert.equal(canonicalIssue('Example/Repo','8').key,'github:example/repo#8');
+});
+check('E2 relations preserve parallel scope and do not create prerequisites',()=>{
+  const x=feature(scenario('B00'),{section:'Relazioni',role:'relations',competence:'relations',cap:'E2'});
+  x.docs['roadmap.md']+='\n## Relazioni\n| ID | Sorgente | Predicato | Destinazione | Ambito |\n|---|---|---|---|---|\n| L1 | A | related_to | B | comparison |\n| L2 | B | related_to | A | reverse |\n| L3 | A | related_to | B | context |\n';
+  const r=run(x);ensure(r,true);assert.equal(r.relations.length,3);
+  assert.equal(r.records.get('demo:default:A').references.depends_on.length,0);
+});
+check('E5 exact independent revision',()=>{
+  const x=feature(scenario('E01'),{section:'Revisioni',role:'revisions',competence:'revisions',cap:'E5'});
+  const r=run(x);ensure(r,true);assert.equal(r.revisions.length,1);
+  assert.match(r.revisions[0].revision.value,/@a{40}$/);
+  assert.match(r.revisions[0].original,/@A{40}$/);
+});
+check('E4 grant explicitly superseded by revocation',()=>{
+  const x=feature(scenario('P01'),{section:'Pronunce',role:'pronouncements',competence:'authorization',cap:'E4'});
+  const r=run(x);ensure(r,true);
+  assert.equal(r.pronouncements.length,2);
+  assert.equal([...r.effectivePronouncements.values()][0].outcome,'revoked');
+});
+check('E3 OR-of-AND never grants authority',()=>{
+  const x=feature(scenario('B00'),{section:'Condizioni',role:'conditions',competence:'dependencies',cap:'E3'});
+  x.docs['roadmap.md']+='\n## Condizioni\n| ID | Attività | Passaggio | Gruppo | Oggetto | Predicato | Ambito | Revisione | Nota |\n|---|---|---|---|---|---|---|---|---|\n| C1 | B | start | G1 | A | completed | | | |\n| C2 | B | start | G2 | D | approved | | | |\n| C3 | B | publish | G1 | B | manual | | | Verify manually |\n';
+  const r=run(x);ensure(r,true);
+  assert.equal(r.conditionResults.get('demo:default:B').start,true);
+  assert.equal(r.conditionResults.get('demo:default:B').publish,null);
+  assert.equal(r.records.get('demo:default:B').status,'planned');
+});
+const base=scenario('B00');
+const config={schemaVersion:1,id:'demo',repository:'example/demo',branch:'main',adapter:'pmds-v02',
+  pmds02:{projectId:'demo',indexPath:'README.md',contractVersion:'0.2',profileId:'markdown-git',
+  profileVersion:'1',allowedPaths:['README.md','roadmap.md','decisions.md','STATUS.md']}};
+const read=async p=>base.docs[p];
+const data=await acquireV02Documents({sha:base.sha,project:config,read});
+check('allowlisted single-SHA acquisition',()=>{assert.equal(Object.keys(data.docs).length,4);
+  assert(Object.values(data.sourceResults).every(x=>x.revision===base.sha&&x.status==='acquired'));
+  ensure(interpretV02({sha:base.sha,at:base.at,...data},config.pmds02),true);
+});
+const denied={...config,pmds02:{...config.pmds02,allowedPaths:['README.md']}};
+await assert.rejects(acquireV02Documents({sha:base.sha,project:denied,read}),/PATH_INVALID/);
+checked++;process.stdout.write('PASS PMDS v0.2 out-of-allowlist denial\n');
+process.stdout.write('PMDS v0.2 focused checks '+checked+'/'+checked+' PASS; full 110-case corpus not certified by this suite.\n');
