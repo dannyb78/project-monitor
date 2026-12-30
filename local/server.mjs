@@ -1,7 +1,8 @@
+import {readStatic} from './static.mjs';
 import http from 'node:http';
 import { realpath, stat } from 'node:fs/promises';
 import { relative, isAbsolute, sep } from 'node:path';
-export async function createLocalServer({publicRoot,privateRoot,port=8765,projects=[]}) {
+export async function createLocalServer({publicRoot,privateRoot,port=8765,projects=[],serveStatic=false}) {
  const pub=await realpath(publicRoot), priv=await realpath(privateRoot);
  const inside=(a,b)=>{const r=relative(a,b);return r===''||(!isAbsolute(r)&&r!=='..'&&!r.startsWith('..'+sep))};
  if(inside(pub,priv)||inside(priv,pub)||!(await stat(pub)).isDirectory()||!(await stat(priv)).isDirectory())throw Error('Directory non isolate');
@@ -24,6 +25,10 @@ export async function createLocalServer({publicRoot,privateRoot,port=8765,projec
     if(req.headers.origin!==origin||req.headers['x-pm-local']!=='refresh')return send(403,{error:'Accesso negato'});
     if(req.headers['transfer-encoding']||Number(req.headers['content-length']||0)!==0)return send(400,{error:'Corpo non consentito'});
     const result=await p.refresh();return send(result.updated?200:503,{snapshot:result.snapshot,updated:result.updated});
+   }
+   if(serveStatic&&req.method==='GET'){
+    const asset=await readStatic(pub,req.url);
+    if(asset){res.writeHead(200,{'Content-Type':asset.type,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Cross-Origin-Resource-Policy':'same-origin','Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"});return res.end(asset.body)}
    }
    if(req.method!=='GET')return send(405,{error:'Metodo non consentito'});
    return send(404,{error:'Risorsa non disponibile'});
