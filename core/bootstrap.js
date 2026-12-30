@@ -13,9 +13,12 @@ async function boot(){
  try{
   const registry=await localJSON('config/projects.json');if(registry.schemaVersion!==1||!Array.isArray(registry.projects)||!registry.projects.length||!registry.projects.every(x=>/^[a-z0-9][a-z0-9-]*$/.test(x.id)&&x.config==='projects/'+x.id+'.json')||new Set(registry.projects.map(x=>x.id)).size!==registry.projects.length)throw Error('Registro progetti non valido');
   const configs=await Promise.all(registry.projects.map(async x=>validProject(await localJSON(x.config),x.id)));
-  const requested=new URL(location.href).searchParams.get('project'),p=configs.find(x=>x.id===requested)||configs[0];
-  const select=$('projectSelect');select.innerHTML=configs.map(x=>'<option value="'+esc(x.id)+'"'+(x.id===p.id?' selected':'')+'>'+esc(x.name)+'</option>').join('');select.disabled=false;select.onchange=()=>{const url=new URL(location.href);url.searchParams.set('project',select.value);location.assign(url.href)};
+  const privateConfigs=typeof discoverPrivateProjects==='function'?await discoverPrivateProjects():[];
+  const all=[...configs,...privateConfigs.filter(x=>!configs.some(y=>y.id===x.id))];
+  const requested=new URL(location.href).searchParams.get('project'),p=all.find(x=>x.id===requested)||configs[0];
+  const select=$('projectSelect');select.innerHTML=all.map(x=>'<option value="'+esc(x.id)+'"'+(x.id===p.id?' selected':'')+'>'+esc(x.name)+'</option>').join('');select.disabled=false;select.onchange=()=>{const url=new URL(location.href);url.searchParams.set('project',select.value);location.assign(url.href)};
   $('projectTitle').textContent=p.name;$('projectRepo').textContent=p.repository;document.title=p.name+' · Project Monitor';
+  if(p.privateLocal){await mountPrivateProject(p);return}
   const adapter=await adapters[p.adapter]();let initial=null;try{initial=await localJSON(p.snapshot)}catch{}
   startSync(p,adapter,initial);
  }catch(e){$('syncState').textContent='Avvio non riuscito';$('syncWarnings').textContent=String(e.message||e);$('refresh').disabled=true}

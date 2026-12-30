@@ -26,8 +26,8 @@ try{
   projects.push(await createPrivateProject({...cfg,identity,sources,token:await secret()}));
  }
  const session=createLocalSession();
- const server=await createLocalServer({...cfg,projects,session});
+ const server=await createLocalServer({...cfg,projects,session,serveStatic:true});
  console.log('Codice monouso locale (5 minuti): '+session.code);
- console.log('Servizio locale: http://127.0.0.1:8765/api/health');
+ console.log('Servizio locale: http://127.0.0.1:8765/');
  process.once('SIGINT',()=>server.close());
 }catch{console.error('Avvio locale non riuscito o annullato');process.exitCode=1}

@@ -16,7 +16,7 @@ export async function createLocalServer({publicRoot,privateRoot,port=8765,projec
   const host=`127.0.0.1:${server.address().port}`, origin=`http://${host}`;
   if(req.headers.host!==host|| (req.headers.origin!==undefined&&req.headers.origin!==origin)||['cross-site','same-site'].includes(req.headers['sec-fetch-site']))return send(403,{error:'Accesso negato'});
   try{
-   if(req.method==='GET'&&req.url==='/api/health')return send(200,{status:'ok'});
+   if(req.method==='GET'&&req.url==='/api/health')return send(200,{status:'ok',privateMode:!!session});
    if(req.url==='/api/session'&&req.method==='POST'){
     if(!session||req.headers.origin!==origin||req.headers['x-pm-local']!=='session'||req.headers['content-type']!=='text/plain'||req.headers['transfer-encoding']||Number(req.headers['content-length'])!==64)return send(403,{error:'Accesso negato'});
     let code='';for await(const chunk of req){code+=chunk.toString('utf8');if(code.length>64)return send(403,{error:'Accesso negato'})}
