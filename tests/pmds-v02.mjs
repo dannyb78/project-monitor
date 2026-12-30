@@ -91,6 +91,16 @@ check('reader manifesto declares only tested partial coverage',()=>{
   malformed.capabilities.push({...malformed.capabilities[0]});
   assert.throws(()=>validateReaderManifest(malformed),/MANIFEST_INVALID/);
 });
+check('required versus optional unsupported capability',()=>{
+  const baseCase=scenario('B00');
+  const addition='\n## Capacità richieste\n| Capacità | Ambito | Necessaria |\n|---|---|---|\n| E6 | project | ';
+  const required={...baseCase,docs:{...baseCase.docs,'README.md':baseCase.docs['README.md']+addition+'true |\n'}};
+  const failed=run(required);ensure(failed,false);
+  assert(failed.diagnostics.some(x=>x.code==='CAPABILITY_LIMIT'&&x.severity==='error'));
+  const optional={...baseCase,docs:{...baseCase.docs,'README.md':baseCase.docs['README.md']+addition+'false |\n'}};
+  const valid=run(optional);ensure(valid,true);
+  assert(valid.diagnostics.some(x=>x.code==='CAPABILITY_LIMIT'&&x.severity==='warning'));
+});
 check('E9 many-to-many, no inferred state',()=>{
   const x=feature(scenario('J01'),{section:'Associazioni Issue',role:'issue_links',competence:'issue_links',cap:'E9'});
   const r=run(x);ensure(r,true);
