@@ -7,6 +7,7 @@ import {readerManifest} from '../core/pmds-v02/manifest.mjs';
 import {triAnd,triOr} from '../core/pmds-v02/semantics.mjs';
 import {acquireDocuments,interpret} from '../adapters/pmds-v02.mjs';
 const root=new URL('../docs/standards/pmds-v0.2/corpus/',import.meta.url);
+const d40=JSON.parse(readFileSync(new URL('../../../piani/pm02.05-d40-fixtures/oracoli-riconciliati.json',root),'utf8'));
 const load=p=>JSON.parse(readFileSync(new URL(p+'.json',root)));
 const ids=readdirSync(new URL('cases/',root)).filter(x=>x.endsWith('.json')).map(x=>x.slice(0,-5)).sort();
 assert.equal(ids.length,110);
@@ -117,12 +118,11 @@ for(const id of ids){
   if(id==='A05')assert(a.downloaded&&b.afterPublication);
  }else if(kind!=='flow'){
   const expected=o.candidatePromotion;
-  assert.equal(r.valid,id!=='K05'&&!['suppress','reject'].includes(expected),id+' '+codes(r));
-  const wanted=o.diagnosticsExpected.map(v=>v.code+'/'+v.severity);
-  if(['V08','V11','I02'].includes(id))wanted.push('REFERENCE_UNRESOLVED/warning');
-  if(id==='F02')wanted.push('LINK_OUT_OF_SCOPE/warning');
-  if(id==='K05'){assert(!r.valid);wanted.splice(0,1,'PRIORITY_UNMAPPED/error');}
-  if(id==='C05')wanted.push('CONDITION_UNKNOWN/warning');
+  const override=d40.cases[id]?.original?.verdict;
+  const shouldPass=override==='reject'?false:!['suppress','reject'].includes(expected);
+  assert.equal(r.valid,shouldPass,id+' '+codes(r));
+  const change=d40.diagnosticAdjustments[id];
+  const wanted=(change?.replace??[...o.diagnosticsExpected,...(change?.append??[])]).map(v=>v.code+'/'+v.severity);
   assert.deepEqual(codes(r),wanted.sort(),id);
   if(expected==='suppress'){assert.equal(r.records.size+r.fronts.length+r.sources.length,0);assert(!JSON.stringify(r).includes('private/repo'));}
  }
