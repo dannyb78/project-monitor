@@ -102,7 +102,13 @@ export function tablesInSection(document,title){
       i=Math.min(end,next?.i??end)-1;continue;
     }
     const head=splitCells(lines[i].text),sep=splitCells(lines[i+1].text);
-    if(!head||!sep||head.length!==sep.length||!sep.every(x=>/^:?-{3,}:?$/.test(x)))continue;
+    if(!head||!sep||!sep.every(x=>/^:?-{3,}:?$/.test(x)))continue;
+    if(head.length!==sep.length){
+      const ids=head.map(x=>x.trim().toLowerCase());
+      if(new Set(ids).size!==ids.length)throw Error('ALIAS_COLLISION');
+      if(ids.some(x=>['id','campo','field','valore','value'].includes(x)))throw Error('RECORD_INVALID');
+      continue;
+    }
     if(lines[i].text.includes('\x60')||head.some(c=>c.includes('\x60')))throw Error('RECORD_INVALID');
     const body=[];let j=i+2;
     for(;j<end;j++){
