@@ -9,6 +9,7 @@ function validProject(p,id){
 }
 async function localJSON(path){const r=await fetch(path,{cache:'no-cache'});if(!r.ok)throw Error('Impossibile caricare '+path);return r.json()}
 async function boot(){
+ $('refresh').addEventListener('click',()=>refresh(true));
  try{
   const registry=await localJSON('config/projects.json');if(registry.schemaVersion!==1||!Array.isArray(registry.projects)||!registry.projects.length||!registry.projects.every(x=>/^[a-z0-9][a-z0-9-]*$/.test(x.id)&&x.config==='projects/'+x.id+'.json')||new Set(registry.projects.map(x=>x.id)).size!==registry.projects.length)throw Error('Registro progetti non valido');
   const configs=await Promise.all(registry.projects.map(async x=>validProject(await localJSON(x.config),x.id)));
