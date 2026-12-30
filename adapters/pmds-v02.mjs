@@ -8,7 +8,7 @@ function name(r){return r.namespace==='default'?r.id:r.namespace+':'+r.id;}
 export function interpret(d,project){
   const cfg=project.pmds02;
   if(!cfg||cfg.contractVersion!=='0.2'||cfg.profileId!=='markdown-git'||cfg.profileVersion!=='1')throw Error('PMDS v0.2: dichiarazione incompatibile');
-  const semantic=interpretV02(d,cfg,{policy:project.privateLocal?project.policy:undefined});
+  const semantic=interpretV02(d,{...cfg,id:project.id,accessClass:project.privateLocal?'private':'public'},{policy:project.privateLocal?project.policy:undefined});
   if(!semantic.valid){
     const codes=semantic.diagnostics.filter(x=>['error','critical'].includes(x.severity)).map(x=>x.code);
     throw Error('PMDS v0.2: '+[...new Set(codes)].join(', '));
