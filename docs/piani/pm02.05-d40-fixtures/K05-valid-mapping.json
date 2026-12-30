@@ -7,10 +7,10 @@
   "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
   "at": "2026-12-30T12:00:00+01:00",
   "documents": {
-    "roadmap.md": "## Record roadmap\n| ID | Titolo | Tipo | Stato | Genitore | Dipende da |\n|---|---|---|---|---|---|\n| M | Milestone | milestone | in_progress | | |\n| A | Primo | task | completed | M | |\n| B | Secondo | task | planned | M | A |\n",
+    "roadmap.md": "## Record roadmap\n| ID | Titolo | Tipo | Stato | Genitore | Dipende da |\n|---|---|---|---|---|---|\n| M | Milestone | milestone | in_progress | | |\n| A | Primo | task | completed | M | |\n| B | Secondo | task | planned | M | A |\n\n\n## Mapping priorità\n| Valore locale | Valore canonico |\n|---|---|\n| urgent | high |\n| normal | high |\n",
     "decisions.md": "## Record decisioni\n| ID | Titolo | Tipo | Stato | Contenuto | Data | Autorità |\n|---|---|---|---|---|---|---|\n| D | Decisione | decision | approved | Test | 2026-12-30 | Responsabile |\n",
     "STATUS.md": "## Checkpoint\n| Campo | Valore |\n|---|---|\n| Data | 2026-12-30 |\n| Baseline | SHA sintetico |\n| Attività correnti | B |\n| Prossimo punto di ripresa | B |\n",
-    "README.md": "## Standard documentale\n| Campo | Valore |\n|---|---|\n| Identificativo progetto | demo |\n| Standard | PMDS |\n| Versione standard | 0.2 |\n| Profilo di scambio | markdown-git |\n| Versione profilo | 1 |\n| Lingua | it |\n\n## Fonti ufficiali\n| Ruolo | Documento | Namespace | Sezione | Competenza |\n|---|---|---|---|---|\n| roadmap | [R](roadmap.md) | default | Record roadmap | advancement |\n| decisions | [D](decisions.md) | default | Record decisioni | decision |\n| status | [S](STATUS.md) | default | Checkpoint | checkpoint |\n"
+    "README.md": "## Standard documentale\n| Campo | Valore |\n|---|---|\n| Identificativo progetto | demo |\n| Standard | PMDS |\n| Versione standard | 0.2 |\n| Profilo di scambio | markdown-git |\n| Versione profilo | 1 |\n| Lingua | it |\n\n## Fonti ufficiali\n| Ruolo | Documento | Namespace | Sezione | Competenza |\n|---|---|---|---|---|\n| roadmap | [R](roadmap.md) | default | Record roadmap | advancement |\n| decisions | [D](decisions.md) | default | Record decisioni | decision |\n| status | [S](STATUS.md) | default | Checkpoint | checkpoint |\n| priority_mapping | [R](roadmap.md) | default | Mapping priorità | priority |\n"
   },
   "events": [
     {
@@ -31,5 +31,10 @@
     "declaredCapabilities": [
       "N0"
     ]
+  },
+  "provenance": {
+    "derivedFrom": "K05",
+    "sourceBlob": "6fd430964c8619b46c4343859ac1eb0a9876c05f",
+    "method": "D39 materialized normalization minus the conflicting third priority mapping; original K05 retained"
   }
 }
