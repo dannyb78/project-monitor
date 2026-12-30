@@ -33,7 +33,6 @@ Fonte primaria per ratifiche. Le decisioni D01–D04 risultavano approvate nella
 | D25 | Avvio PM00.06 | decision | approved | 2026-12-30 | Daniele | Solo blocchi A e B in lettura: audit e proposta di convenzioni locali. |
 | D26 | Mandato PM01.03 | decision | approved | 2026-12-30 | Daniele | Specifica tecnica versionata PMDS v0.2 con consultazione PM02, nessuna implementazione. |
 | D27 | Consolidamento ufficiale | decision | approved | 2026-12-30 | Daniele | Conservazione candidato previa verifica di riservatezza; aggiornamento roadmap, decisioni e checkpoint. |
-
 | D28 | Accettazione pilota PM00.06 | decision | approved | 2026-12-30 | Daniele | Pilota accettato con riserve; verifiche preliminari D29 autorizzate, nessun merge. |
 
 ## Evidenze e limiti
