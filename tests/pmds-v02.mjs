@@ -216,4 +216,34 @@ check('reader identity cannot reuse incompatible v0.2 cache',()=>{
     snapshot:wrong,project:{...config,sources:[{path:'README.md'}]},Map,Set
   }),/Identità snapshot PMDS v0\.2 non valida/);
 });
+check('scope overlap, repeated permissions and out-of-root scopes rejected',()=>{
+ for(const variant of ['overlap','duplicate','path']){
+  const m=structuredClone(readerManifest),cap=m.capabilities[1];
+  cap.acquisitionScope=[{path:'roadmap.md',namespace:'default',section:'Tasks',competence:'advancement'}];
+  if(variant==='overlap')cap.access=['other'];
+  if(variant==='duplicate')cap.use.push(cap.use[0]);
+  if(variant==='path')cap.acquisitionScope[0].path='../other.md';
+  assert.throws(()=>validateReaderManifest(m),/MANIFEST_INVALID/);
+ }
+});
+check('E3/E4/E5 local revision identity, competent dimension and subject',()=>{
+ const x=scenario('B00');
+ x.docs['README.md']+='| revisions | [R](roadmap.md) | default | Revisioni | revisions |\n| pronouncements | [R](roadmap.md) | default | Pronunce | acceptance |\n| conditions | [R](roadmap.md) | default | Condizioni | dependencies |\n\n## Capacità richieste\n| Capacità | Ambito | Necessaria |\n|---|---|---|\n| E3 | project | true |\n| E4 | project | true |\n| E5 | project | true |\n';
+ x.docs['roadmap.md']+='\n## Revisioni\n| ID | Oggetto | Revisione locale | Evidenza |\n|---|---|---|---|\n| R1 | A | release-10 | local |\n\n## Pronunce\n| ID | Oggetto | Dimensione | Ambito | Revisione | Esito | Autorità | Data |\n|---|---|---|---|---|---|---|---|\n| P | A | acceptance | all | R1 | accepted | Owner | 2026-12-30 |\n\n## Condizioni\n| ID | Attività | Passaggio | Gruppo | Oggetto | Predicato | Ambito | Revisione |\n|---|---|---|---|---|---|---|---|\n| C | B | start | g | A | accepted | all | default:R1 |\n';
+ const r=run(x);ensure(r,true);assert.equal(r.conditionResults.get('demo:default:B').start,true);
+ const wrong=structuredClone(x);wrong.docs['README.md']=wrong.docs['README.md'].replace('Pronunce | acceptance','Pronunce | authorization');
+ ensure(run(wrong),false);
+ x.docs['roadmap.md']=x.docs['roadmap.md'].replace('g | A | accepted','g | M | accepted');
+ ensure(run(x),false);
+});
+check('unknown N0 AND true E3 does not become true',()=>{
+ const x=feature(scenario('C06'),{section:'Condizioni',role:'conditions',cap:'E3',competence:'dependencies'});
+ x.docs['roadmap.md']=x.docs['roadmap.md'].replace('M | A |','M | Missing |');
+ const r=run(x);ensure(r,true);assert.equal(r.conditionResults.get('demo:default:B').start,null);
+});
+check('Evidenza on a task remains evidence and not an E4 field',()=>{
+ const x=scenario('V12');
+ x.docs['roadmap.md']=x.docs['roadmap.md'].replace('Proprietà locale','Evidenza').replace('---|---|---|---|---|---|---|---|---','---|---|---|---|---|---|---');
+ const r=run(x);ensure(r,true);assert.equal(r.records.get('demo:default:A').raw.evidenced_by,'def');
+});
 process.stdout.write('PMDS v0.2 focused checks '+checked+'/'+checked+' PASS; full 110-case corpus not certified by this suite.\n');

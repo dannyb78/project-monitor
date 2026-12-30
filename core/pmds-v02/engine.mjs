@@ -75,6 +75,7 @@ function processCandidate(snapshot,project,options={}){
     }
     if(project.accessClass!==undefined&&!['public','private'].includes(project.accessClass))throw Error('ACCESS_UNCERTAIN');
     const manifest=validateReaderManifest(options.readerManifest??readerManifest);
+    if(!['supported','partial'].includes(capabilityStatus(manifest,'N0')))throw Error('CAPABILITY_LIMIT');
     for(const id of project.requiredCapabilities??[]){
       if(!['supported','partial'].includes(capabilityStatus(manifest,id)))throw Error('CAPABILITY_LIMIT');
     }
@@ -390,7 +391,7 @@ function processCandidate(snapshot,project,options={}){
         ((f.valid_from.length===10&&f.valid_until.length===10&&f.valid_from>f.valid_until)||
          (f.valid_from.includes('T')&&f.valid_until.includes('T')&&Date.parse(f.valid_from)>Date.parse(f.valid_until))))
         throw Error('RECORD_INVALID');
-      const tuple=[a.key,f.predicate,b.key,f.scope||null,f.valid_from||null,f.valid_until||null,f.qualification||'declared'].join('|');
+      const tuple=JSON.stringify([a.key,f.predicate,b.key,f.scope||null,f.valid_from||null,f.valid_until||null,f.qualification||'declared',f.coverage||null]);
       if(relationTuples.has(tuple)){report('RELATION_DUPLICATE','warning',{path:s.path,line:row.line});continue;}
       relationTuples.add(tuple);
       result.relations.push({id,source:a,target:b,predicate:f.predicate,scope:f.scope||null,
@@ -450,7 +451,7 @@ function processCandidate(snapshot,project,options={}){
         if(!record||record.subject.key!==subject.key)throw Error('RECORD_INVALID');
         rev.value=record.revision.value;
       }
-      const key=[subject.key,f.dimension,f.scope,rev.value].join('|');
+      const key=JSON.stringify([subject.key,f.dimension,f.scope,rev.value]);
       const value={id,subject,dimension:f.dimension,scope:f.scope,revision:rev,outcome:f.outcome,
         authority:f.authority,date:f.date,evidence:f.evidence??null,reservations:f.reservations??null,
         supersedes:f.supersedes?validRef(f.supersedes,project.id,s.namespace).key:null,key,
@@ -508,7 +509,7 @@ function processCandidate(snapshot,project,options={}){
       if(c.predicate==='approved')return subject.status==='approved'?true:subject.status==='proposed'?null:false;
       const dimension={accepted:'acceptance',authorized:'authorization',verified:'verification',integrated:'delivery',published:'delivery'}[c.predicate];
       const rev=c.revisionRef;
-      const p=result.effectivePronouncements.get([c.subject.key,dimension,c.scope,rev.value].join('|'));
+      const p=result.effectivePronouncements.get(JSON.stringify([c.subject.key,dimension,c.scope,rev.value]));
       if(!p||p.conflict)return null;
       return p.outcome===({accepted:'accepted',authorized:'granted',verified:'passed',integrated:'integrated',published:'published'}[c.predicate])?true:
         p.outcome==='inconclusive'||p.outcome==='accepted_with_reservations'?null:false;

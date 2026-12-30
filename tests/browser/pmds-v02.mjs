@@ -12,7 +12,7 @@ const docs=x.documents,sha=x.sha,tree='c'.repeat(40);
 const project={schemaVersion:1,id:'demo',name:'Demo',repository:'example/demo',branch:'main',adapter:'pmds-v02',
  sources:[{id:'index',label:'Index',path:'README.md'}],snapshot:'projects/demo.snapshot.json',
  pmds02:{projectId:'demo',indexPath:'README.md',contractVersion:'0.2',profileId:'markdown-git',profileVersion:'1',allowedPaths:Object.keys(docs)}};
-const registry=JSON.parse(read('config/projects.json'));
+const registry={schemaVersion:1,projects:[]};
 registry.projects.push({id:'demo',config:'projects/demo.json'});
 function install({docs,sha,tree,project,registry}){
  const requests=[];

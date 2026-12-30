@@ -24,7 +24,7 @@ export const readerManifest=Object.freeze({
 });
 export function validateReaderManifest(m){
   if(!m||m.contractVersion!=='0.2'||m.profileId!=='markdown-git'||m.profileVersion!=='1'||
-    !m.readerId||!m.readerVersion||!Array.isArray(m.capabilities))throw Error('MANIFEST_INVALID');
+    ![m.readerId,m.readerVersion].every(x=>typeof x==='string'&&x.trim())||!Array.isArray(m.capabilities))throw Error('MANIFEST_INVALID');
   const seen=new Set(),scopes=new Map();
   for(const c of m.capabilities){
     if(!/^N0$|^E(?:[1-9]|10)$/.test(c.capabilityId)||seen.has(c.capabilityId)||
@@ -32,22 +32,31 @@ export function validateReaderManifest(m){
     seen.add(c.capabilityId);
     if(!c.coverage||!Array.isArray(c.coverage.included)||!Array.isArray(c.coverage.excluded)||
       !['acquisitionScope','access','use','disclosure'].every(k=>Array.isArray(c[k])))throw Error('MANIFEST_INVALID');
+    for(const field of ['access','use','disclosure']){
+      if(c[field].some(x=>typeof x!=='string'||!x.trim())||new Set(c[field]).size!==c[field].length)throw Error('MANIFEST_INVALID');
+    }
     const included=c.coverage.included,excluded=c.coverage.excluded;
     if(included.some(x=>typeof x!=='string'||!x)||excluded.some(x=>typeof x!=='string'||!x)||
       new Set(included).size!==included.length||new Set(excluded).size!==excluded.length||
       included.some(x=>excluded.includes(x)))throw Error('MANIFEST_INVALID');
     if(['supported','partial'].includes(c.support)&&(!c.verificationReference||!included.length))throw Error('MANIFEST_INVALID');
     if(c.support==='unsupported'&&included.length)throw Error('MANIFEST_INVALID');
+    const local=new Set();
     for(const entry of c.acquisitionScope){
+      const identity=entry==='project'?'project':JSON.stringify([entry?.path,entry?.namespace,entry?.section,entry?.competence]);
+      if(local.has(identity))throw Error('MANIFEST_INVALID');
+      local.add(identity);
+      const signature=JSON.stringify([c.access,c.use,c.disclosure].map(x=>[...x].sort()));
+      if(scopes.has('project')&&scopes.get('project')!==signature||
+        entry==='project'&&[...scopes.values()].some(p=>p!==signature)||
+        scopes.has(identity)&&scopes.get(identity)!==signature)throw Error('MANIFEST_INVALID');
+      scopes.set(identity,signature);
       if(entry==='project')continue;
       if(!entry||!['path','namespace','section','competence'].every(k=>typeof entry[k]==='string'&&entry[k]))throw Error('MANIFEST_INVALID');
-      const key=[entry.path,entry.namespace,entry.section,entry.competence].join('|');
-      const policy=JSON.stringify([c.access,c.use,c.disclosure]);
-      if(scopes.has(key)&&scopes.get(key)!==policy)throw Error('MANIFEST_INVALID');
-      scopes.set(key,policy);
+      if(Object.keys(entry).length!==4||!entry.path.split('/').every(part=>/^[A-Za-z0-9_.-]+$/.test(part)&&!['.','..'].includes(part)))throw Error('MANIFEST_INVALID');
     }
   }
-  if(!seen.has('N0')||!['partial','supported'].includes(m.capabilities.find(x=>x.capabilityId==='N0').support))throw Error('MANIFEST_INVALID');
+  if(!seen.has('N0'))throw Error('MANIFEST_INVALID');
   return m;
 }
 export function capabilityStatus(manifest,id){
