@@ -16,6 +16,9 @@ const registry={schemaVersion:1,projects:[]};
 registry.projects.push({id:'demo',config:'projects/demo.json'});
 function install({docs,sha,tree,project,registry}){
  const requests=[];
+ // A headless tab may start hidden. Simulate foreground and exercise the lease path.
+ Object.defineProperty(document,'hidden',{value:false});
+ Object.defineProperty(navigator,'locks',{value:undefined});
  window.fetch=async(path,options={})=>{
   if(path==='config/projects.json')return Response.json(registry);
   if(path==='projects/demo.json')return Response.json(project);
@@ -34,9 +37,10 @@ function install({docs,sha,tree,project,registry}){
  window.addEventListener('error',e=>fail(e.message));
  window.addEventListener('unhandledrejection',e=>fail(e.reason));
  window.addEventListener('load',()=>{
-  let stage=0;
+  let stage=0;document.documentElement.dataset.stage='loaded';
   const timer=setInterval(()=>{
    try{
+    document.documentElement.dataset.stage=stage+'-'+requests.length;
     if(document.getElementById('syncState').textContent!=='Aggiornato da GitHub'||document.getElementById('refresh').disabled)return;
     if(!stage){
      if(requests.length!==9)throw Error('initial count '+requests.length);
@@ -72,6 +76,6 @@ try{
   '--virtual-time-budget=12000','--dump-dom','http://127.0.0.1:'+server.address().port+'/?project=demo'
  ],{timeout:30000});
  assert(!stdout.includes('data-failure='),stdout.match(/data-failure="[^"]*"/)?.[0]);
- assert(stdout.includes('data-smoke="passed"'),stdout.match(/id="sync(?:State|Warnings)"[^>]*>[^<]*/g)?.join(' '));
+ assert(stdout.includes('data-smoke="passed"'),stdout.slice(0,160)+stdout.match(/id="sync(?:State|Warnings)"[^>]*>[^<]*/g)?.join(' '));
  console.log('PASS Chrome DOM: bootstrap, dynamic adapter, five views, manual refresh and reuse');
 }finally{server.close();rmSync(dir,{recursive:true,force:true});}
