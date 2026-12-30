@@ -132,12 +132,17 @@ function processCandidate(snapshot,project,options={}){
         requiredCaps.set(key,{capability:f.capability,scope:f.scope,required:f.required==='true'});
       }
     }
+    const manifest=options.readerManifest??readerManifest;
+    for(const declaration of requiredCaps.values()){
+      const support=capabilityStatus(manifest,declaration.capability);
+      if(!['supported','partial'].includes(support))
+        report('CAPABILITY_LIMIT',declaration.required?'error':'warning',{scope:declaration.capability});
+    }
     const capUsed=new Set(['N0']);
     const read=(s)=>{
       try{return selectedTables(documents.get(s.path),s.section,requiredFamilies[s.role].must,requiredFamilies[s.role].discriminator)}
       catch(e){fail(e,{path:s.path,line:s.line,scope:s.section});return [];}
     };
-    const manifest=options.readerManifest??readerManifest;
     const tables=sources.map(s=>({s,rows:documents.has(s.path)?read(s):[],enabled:true}));
     for(const item of tables){
       const {s,rows}=item;
