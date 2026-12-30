@@ -55,7 +55,9 @@ assert(collision.diagnostics.some(x=>x.code==='PRIORITY_UNMAPPED'&&x.severity===
 const validK=read(root,'K05-valid-mapping.json');
 const correctText=normalizedK.docs['roadmap.md'].replace('| urgent | low |\n','');
 assert.notEqual(correctText,normalizedK.docs['roadmap.md']);
-const validCase=interpretV02({sha:validK.sha,at:validK.at,docs:{...validK.documents,'roadmap.md':correctText,'README.md':normalizedK.docs['README.md']}},{id:validK.projectId,indexPath:'README.md'});
+assert.equal(validK.documents['roadmap.md'],correctText);
+assert.equal(validK.documents['README.md'],normalizedK.docs['README.md']);
+const validCase=interpretV02({sha:validK.sha,at:validK.at,docs:validK.documents},{id:validK.projectId,indexPath:'README.md'});
 assert.equal(validCase.valid,true,JSON.stringify(validCase.diagnostics));
 const originalCT=read(corpus,'cases/CT-ORG-01.json');
 const derivedCT=read(root,'CT-ORG-01-compatible.json');
