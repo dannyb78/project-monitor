@@ -8,9 +8,9 @@
 | Baseline applicativa | main 39a77521254997aff0157256549af46395ddf158 |
 | Contratto sperimentale | [PMDS v0.1](https://github.com/dannyb78/project-monitor/blob/751dcea6749411aebf306661d313c538315664a3/docs/standards/pmds-v0.1.md) |
 | Ultimo blocco | PM00.06 completata, accettata con riserve D28 e integrata D29 (PR #3) |
-| Prossimo punto di ripresa | D32: HA00 A–B accettati con riserve; C autorizzato su copia privata reversibile; PM01.03 specifica soltanto; PM02.04.I01.1 aperta, verifica locale riservatezza; PM02.03 sospesa |
+| Prossimo punto di ripresa | D33: priorità esclusiva HA00; C accettato con riserve, D–F autorizzati in sequenza su copia privata; PM01 e PM02 sospesi ai checkpoint, PM03 rinviata |
 | Criticità | Causa storica HTTP 403 ignota; riduzione non misurata su traffico reale prolungato; fallback senza Web Locks non atomico, nessun coordinamento fra dispositivi; priorità Issue non associate, leggibilità diagnostica; tracciabilità SD e catalogo V incompleti |
-| Autorizzazioni pendenti | HA00 D–F e integrazione ufficiale, ratifica definitiva, implementazione v0.2, integrazione/pubblicazione pilota privato e adeguamenti esterni non autorizzati |
+| Autorizzazioni pendenti | HA00 integrazione ufficiale, ratifica definitiva, implementazione v0.2, integrazione/pubblicazione pilota privato e adeguamenti esterni non autorizzati |
 
 ## Evidenze e contesto
 - D10: squash PR #1 riuscito; precedente collaudo Pages con due progetti navigabili riferito positivo da Daniele, problema di sincronizzazione successivamente affrontato da PM02.02.
@@ -34,3 +34,5 @@
 - D31: PM02.04 A–D accettata tecnicamente con riserve da Daniele. Candidato collaudato c04e5c32903d05ef8707ad0ca9fe649fd4ef6e76; checkpoint eb0811c483a882aa9818675ebe384e08548bceb1. [Rapporto D31](docs/piani/pm02.04-d31.md). Autorizzazioni intermedie riferite da PM02, non integralmente recuperate; D31 non costituisce ricostruzione retroattiva. Nessun merge o pubblicazione del pilota.
 
 - D32: [esiti minimizzati e mandato C](docs/piani/pm00.07-d32.md). Rapporto HA00 privato; nessuna modifica esterna. Benefici e compatibilità tecnica da verificare.
+
+- D33: [mandato conclusivo HA00](docs/piani/pm00.07-d33.md). Preparazione integrazione PM02.04 I01–I03 precedentemente autorizzata, ora sospesa; I01.1 aperta. Nessuna modifica esterna.

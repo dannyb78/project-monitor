@@ -24,8 +24,8 @@ Il percorso METODO comprende standard storico v0.5, metodo generale, piloti e sp
 | PM01.02.S08 | Validazione incrociata finale dei Master | task | completed | PM01.02 | PM01.02.S07 | PM01 | Non determinabile | accepted_with_reservations | [Piano evolutivo](piani/evoluzione-metodo.md) |
 | PM01.02.S09 | Consolidamento candidato metodologico | task | completed | PM01.02 | PM01.02.S08 | PM01 | Non determinabile | accepted_with_reservations | [Piano evolutivo](piani/evoluzione-metodo.md) |
 | PM00.06 | Applicazione pilota del metodo a Project Monitor | task | completed | METODO | PM01.02.S06 | PM00 | Non determinabile | accepted_with_reservations | [Rapporto conclusivo F](piani/pm00.06-f.md) |
-| PM00.07 | Adozione progressiva nei progetti esterni | task | in_progress | METODO | PM00.06 | PM00 | Non determinabile | not_submitted | [D30 e D32](piani/pm00.07-d32.md) |
-| PM01.03 | Specifica tecnica versionata PMDS v0.2 | task | planned | METODO | PM01.02.S09 | PM01 | Non determinabile | not_submitted | [Mandato](piani/pm01.03.md) |
+| PM00.07 | Adozione progressiva nei progetti esterni | task | in_progress | METODO | PM00.06 | PM00 | Non determinabile | not_submitted | [D33](piani/pm00.07-d33.md) |
+| PM01.03 | Specifica tecnica versionata PMDS v0.2 | task | suspended | METODO | PM01.02.S09 | PM01 | Non determinabile | not_submitted | [Mandato](piani/pm01.03.md) |
 | v0.1-v0.3.1 | Prototipi grafici e roadmap gerarchica | milestone | completed | — | Non determinabile | PM00 | Non determinabile | unknown | [Roadmap precedente](https://github.com/dannyb78/project-monitor/blob/9c6ec1bfecd21ef4bac157dfa16897d55eabfd0d/docs/roadmap.md) |
 | v0.4.1 | Sincronizzazione e diagnostica | milestone | completed | — | v0.1-v0.3.1 | PM00 | Non determinabile | unknown | Roadmap storica |
 | v0.4.2 | Fondazione multiprogetto | milestone | completed | — | v0.4.1 | PM00 | Non determinabile | unknown | [Architettura v0.4.2](architecture.md) |
@@ -59,3 +59,5 @@ Il percorso METODO comprende standard storico v0.5, metodo generale, piloti e sp
 - Modelli: Instant per coordinamento/documentazione/collaudo; PM02 Instant per blocchi semplici, Medium per sviluppo ordinario, High solo per criticità trasversali documentate.
 
 - Dal 30 dicembre 2026: due percorsi paralleli, metodo generale e strumento di governo. Consultazioni intermedie S03–S05, pilota PM00.06 dopo S06 e adozione progressiva PM00.07; S08 resta validazione finale. Le dipendenze indicano condizioni minime, non autorizzazioni automatiche. D21 autorizzava inizialmente solo PM02.04.A; D31 accetta il risultato tecnico A–D con riserve, senza attestare la sequenza delle autorizzazioni intermedie; PM01.02 è completata e accettata con riserve (D23–D24); PM00.06 completata e accettata con riserve (D28), integrata sperimentalmente (D29); collaudo Pages D29 positivo 8/8 secondo Daniele, PM01.03 autorizzata per sola specifica (D25–D26). Nessun merge del pilota privato, pubblicazione o modifica esterna autorizzati. [Piano evolutivo](piani/evoluzione-metodo.md).
+
+- D33: priorità esclusiva al pilota metodologico HA00 D–F; altri percorsi sospesi o rinviati senza revoca dei mandati. PM02.04 resta tecnicamente accettata, preparazione integrazione sospesa. [Mandato conclusivo](piani/pm00.07-d33.md).

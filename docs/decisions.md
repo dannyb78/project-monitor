@@ -38,6 +38,7 @@ Fonte primaria per ratifiche. Le decisioni D01–D04 risultavano approvate nella
 | D30 | Avvio pilota metodologico Home Assistant | decision | approved | 2026-12-30 | Daniele | Autorizzati PM00.07 e mandato HA00 A–B in sola lettura; C–F e modifiche esterne non autorizzati. PM02.04 separata. |
 | D31 | Accettazione tecnica pilota privato PM02.04 | decision | approved | 2026-12-30 | Daniele | Accettazione A–D con riserve; riconciliazione documentale e analisi preliminare integrazione autorizzate; nessun merge o pubblicazione. |
 | D32 | Accettazione HA00 A–B e avvio C | decision | approved | 2026-12-30 | Daniele | A–B accettati con riserve; C su copia privata reversibile; D–F e integrazione non autorizzati. |
+| D33 | Priorità esclusiva riallineamento Home Assistant | decision | approved | 2026-12-30 | Daniele | C accettato con riserve; D–F autorizzati in sequenza su copia privata; altri percorsi sospesi; integrazione ufficiale separata. |
 
 ## Evidenze e limiti
 - D01–D04: registro precedente collegato sopra; mantenute formulazioni originarie e storico Git.
