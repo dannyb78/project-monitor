@@ -8,9 +8,9 @@
 | Baseline applicativa | main 39a77521254997aff0157256549af46395ddf158 |
 | Contratto sperimentale | [PMDS v0.1](https://github.com/dannyb78/project-monitor/blob/751dcea6749411aebf306661d313c538315664a3/docs/standards/pmds-v0.1.md) |
 | Ultimo blocco | PM00.06 completata, accettata con riserve D28 e integrata D29 (PR #3) |
-| Prossimo punto di ripresa | D33: priorità esclusiva HA00; C accettato con riserve, D–F autorizzati in sequenza su copia privata; PM01 e PM02 sospesi ai checkpoint, PM03 rinviata |
+| Prossimo punto di ripresa | D34: A–F HA00 accettati con riserve; integrazione documentale privata autorizzata a HA00; attendere riscontro; altri percorsi sospesi |
 | Criticità | Causa storica HTTP 403 ignota; riduzione non misurata su traffico reale prolungato; fallback senza Web Locks non atomico, nessun coordinamento fra dispositivi; priorità Issue non associate, leggibilità diagnostica; tracciabilità SD e catalogo V incompleti |
-| Autorizzazioni pendenti | HA00 integrazione ufficiale, ratifica definitiva, implementazione v0.2, integrazione/pubblicazione pilota privato e adeguamenti esterni non autorizzati |
+| Autorizzazioni pendenti | Riscontro integrazione HA00, ratifica definitiva, implementazione v0.2, integrazione/pubblicazione pilota privato e adeguamenti esterni non autorizzati |
 
 ## Evidenze e contesto
 - D10: squash PR #1 riuscito; precedente collaudo Pages con due progetti navigabili riferito positivo da Daniele, problema di sincronizzazione successivamente affrontato da PM02.02.
@@ -36,3 +36,5 @@
 - D32: [esiti minimizzati e mandato C](docs/piani/pm00.07-d32.md). Rapporto HA00 privato; nessuna modifica esterna. Benefici e compatibilità tecnica da verificare.
 
 - D33: [mandato conclusivo HA00](docs/piani/pm00.07-d33.md). Preparazione integrazione PM02.04 I01–I03 precedentemente autorizzata, ora sospesa; I01.1 aperta. Nessuna modifica esterna.
+
+- D34: [mandato di integrazione documentale HA00](docs/piani/pm00.07-d34.md). Nessuna modifica esterna eseguita da PM00.
