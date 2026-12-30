@@ -1,6 +1,6 @@
 // PMDS 0.2 interpreter: immutable source documents -> semantic candidate.
 // Independent of the v0.1 parser. Never fetches, changes documents or grants access.
-import {documentSections,readIndex,indexSources,selectedTables,canonicalPath,markdownLink,TOKEN,NS} from './grammar.mjs';
+import {documentSections,readIndex,indexSources,selectedTables,tablesInSection,FIELD_ALIASES,canonicalPath,markdownLink,TOKEN,NS} from './grammar.mjs';
 import {STATES,ENUMS,SCALAR_FIELDS,normalizeEnum,isDate,canonicalRevision,canonicalIssue,triAnd,triOr,validRef,parseRefList,semanticDiagnostic} from './semantics.mjs';
 import {readerManifest,capabilityStatus} from './manifest.mjs';
 const requiredFamilies={
@@ -95,6 +95,33 @@ function processCandidate(snapshot,project,options={}){
     }
     for(const role of required)report('SECTION_MISSING','error',{scope:role});
     result.sources=sources;
+    // Declared documents cannot silently hide an advanced signed table in an
+    // undeclared section. Ordinary unrelated tables remain ignored.
+    const declaredSections=new Set(sources.map(x=>x.path+'|'+x.section));
+    const aliasNames=new Map();
+    for(const [field,label] of Object.entries(FIELD_ALIASES)){
+      aliasNames.set(field.toLowerCase(),field);aliasNames.set(label.toLowerCase(),field);
+    }
+    const advancedRoles=['relations','conditions','pronouncements','revisions','issue_links',
+      'issue_priority','priority_mapping','contributions','delegations'];
+    for(const [path,doc] of documents){
+      for(const heading of doc.heads){
+        if(declaredSections.has(path+'|'+heading.title))continue;
+        let found=[];
+        try{found=tablesInSection(doc,heading.title);}catch{continue;}
+        for(const table of found){
+          const fields=new Set(table.header.map(h=>aliasNames.get(h.trim().toLowerCase())||h.trim().toLowerCase()));
+          for(const role of advancedRoles){
+            const signature=requiredFamilies[role].must;
+            if(signature.every(k=>fields.has(k))){
+              report('CAPABILITY_LIMIT','error',{path,line:table.line,scope:'undeclared:'+role});
+              break;
+            }
+          }
+        }
+      }
+    }
+
     const requiredCaps=new Map();
     if(index.document.heads.some(h=>h.title==='Capacità richieste')){
       for(const row of selectedTables(index.document,'Capacità richieste',['capability','scope','required'],['capability'])){
