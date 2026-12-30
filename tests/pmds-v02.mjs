@@ -4,7 +4,8 @@ import {readFileSync} from 'node:fs';
 import {readIndex,documentSections,selectedTables,canonicalPath} from '../core/pmds-v02/grammar.mjs';
 import {interpretV02} from '../core/pmds-v02/engine.mjs';
 import {acquireV02Documents} from '../core/pmds-v02/acquire.mjs';
-import {triAnd,triOr,canonicalIssue} from '../core/pmds-v02/semantics.mjs';
+import {triAnd,triOr,canonicalIssue,validRef,parseRefList} from '../core/pmds-v02/semantics.mjs';
+import {readerManifest,validateReaderManifest,capabilityStatus} from '../core/pmds-v02/manifest.mjs';
 import {interpret as adaptV02} from '../adapters/pmds-v02.mjs';
 import {runInNewContext} from 'node:vm';
 let checked=0;
@@ -69,6 +70,26 @@ check('unindexed advanced table cannot be silently ignored',()=>{
   ensure(r,false);
   assert(r.diagnostics.some(d=>d.code==='CAPABILITY_LIMIT'&&
     d.scope==='undeclared:issue_links'));
+});
+check('E1 nested namespace and literal dots are distinct',()=>{
+  const x=scenario('B00');
+  x.docs['README.md']=x.docs['README.md'].replace('| roadmap | [R](roadmap.md) | default |',
+    '| roadmap | [R](roadmap.md) | area/sub |')+
+    '\n## Capacità richieste\n| Capacità | Ambito | Necessaria |\n|---|---|---|\n| E1 | project | true |\n';
+  const r=run(x);ensure(r,true);
+  assert(r.records.has('demo:area/sub:A'));
+  assert.equal(r.records.get('demo:area/sub:B').references.parent[0].key,'demo:area/sub:M');
+  assert.equal(validRef('area.sub:A','demo','default').key,'demo:area.sub:A');
+  assert.notEqual(validRef('area/sub:A','demo','default').key,'demo:area.sub:A');
+  assert.throws(()=>parseRefList('A,,B','demo','default'),/RECORD_INVALID/);
+});
+check('reader manifesto declares only tested partial coverage',()=>{
+  assert.equal(validateReaderManifest(readerManifest),readerManifest);
+  for(const id of ['N0','E1','E2','E3','E4','E5','E9'])assert.equal(capabilityStatus(readerManifest,id),'partial');
+  for(const id of ['E6','E7','E8','E10'])assert.equal(capabilityStatus(readerManifest,id),'unsupported');
+  const malformed=structuredClone(readerManifest);
+  malformed.capabilities.push({...malformed.capabilities[0]});
+  assert.throws(()=>validateReaderManifest(malformed),/MANIFEST_INVALID/);
 });
 check('E9 many-to-many, no inferred state',()=>{
   const x=feature(scenario('J01'),{section:'Associazioni Issue',role:'issue_links',competence:'issue_links',cap:'E9'});
