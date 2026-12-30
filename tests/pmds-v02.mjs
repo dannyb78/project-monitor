@@ -106,6 +106,32 @@ check('E3 OR-of-AND never grants authority',()=>{
   assert.equal(r.conditionResults.get('demo:default:B').publish,null);
   assert.equal(r.records.get('demo:default:B').status,'planned');
 });
+check('E2 inclusive dates with uncertain boundary remain unknown',()=>{
+  const x=feature(scenario('B00'),{section:'Relazioni',role:'relations',competence:'relations',cap:'E2'});
+  x.docs['roadmap.md']+='\n## Relazioni\n| ID | Sorgente | Predicato | Destinazione | Dal | Al |\n|---|---|---|---|---|---|\n| L1 | A | related_to | B | 2026-12-30 | |\n| L2 | A | related_to | B | 2026-12-29 | 2026-12-31 |\n| L3 | A | related_to | B | 2027-01-01 | |\n';
+  const r=run(x);ensure(r,true);
+  assert.deepEqual(r.relations.map(x=>x.effective),[null,true,false]);
+});
+check('E9 observed provider PR is not an Issue',()=>{
+  const x=feature(scenario('J01'),{section:'Associazioni Issue',role:'issue_links',competence:'issue_links',cap:'E9'});
+  const data={sha:x.sha,at:x.at,docs:x.docs,prs:[{number:7,title:'PR'}],issues:[]};
+  const r=interpretV02(data,x.project);ensure(r,true);
+  assert.equal(r.issues[0].observation,'wrong_type');
+  assert(r.diagnostics.some(d=>d.code==='ISSUE_TYPE_INVALID'));
+});
+check('private disclosure denied before projection',()=>{
+  const x=scenario('B00');
+  const r=interpretV02({sha:x.sha,docs:x.docs,at:x.at},{...x.project,accessClass:'private'});
+  ensure(r,false);
+  assert.equal(r.records.size,0);
+  assert(r.diagnostics.some(d=>d.code==='DISCLOSURE_UNAUTHORIZED'&&d.severity==='critical'));
+});
+check('required E6 capability fails rather than falling back',()=>{
+  const x=feature(scenario('B00'),{section:'Relazioni',role:'relations',competence:'relations',cap:'E6'});
+  x.docs['roadmap.md']+='\n## Relazioni\n| ID | Sorgente | Predicato | Destinazione |\n|---|---|---|---|\n| L1 | A | related_to | B |\n';
+  const r=run(x);ensure(r,false);
+  assert(r.diagnostics.some(d=>d.code==='CAPABILITY_LIMIT'));
+});
 const base=scenario('B00');
 const config={schemaVersion:1,id:'demo',repository:'example/demo',branch:'main',adapter:'pmds-v02',
   pmds02:{projectId:'demo',indexPath:'README.md',contractVersion:'0.2',profileId:'markdown-git',
