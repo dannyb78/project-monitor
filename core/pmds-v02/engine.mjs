@@ -2,6 +2,7 @@
 // Independent of the v0.1 parser. Never fetches, changes documents or grants access.
 import {documentSections,readIndex,indexSources,selectedTables,canonicalPath,markdownLink,TOKEN,NS} from './grammar.mjs';
 import {STATES,ENUMS,SCALAR_FIELDS,normalizeEnum,isDate,canonicalRevision,canonicalIssue,triAnd,triOr,validRef,parseRefList,semanticDiagnostic} from './semantics.mjs';
+import {readerManifest,capabilityStatus} from './manifest.mjs';
 const requiredFamilies={
   roadmap:{must:['id','title','type','status'],discriminator:['id'],competence:'advancement'},
   decisions:{must:['id','title','type','status','content'],discriminator:['id'],competence:'decision'},
@@ -93,13 +94,29 @@ function processCandidate(snapshot,project,options={}){
       try{return selectedTables(documents.get(s.path),s.section,requiredFamilies[s.role].must,requiredFamilies[s.role].discriminator)}
       catch(e){fail(e,{path:s.path,line:s.line,scope:s.section});return [];}
     };
-    const tables=sources.map(s=>({s,rows:documents.has(s.path)?read(s):[]}));
-    for(const {s,rows} of tables)if(rows.length&&requiredFamilies[s.role].cap){
+    const manifest=options.readerManifest??readerManifest;
+    const tables=sources.map(s=>({s,rows:documents.has(s.path)?read(s):[],enabled:true}));
+    for(const item of tables){
+      const {s,rows}=item;
+      if(!rows.length||!requiredFamilies[s.role]?.cap)continue;
       const cap=requiredFamilies[s.role].cap;capUsed.add(cap);
-      const declared=[...requiredCaps.values()].some(x=>x.capability===cap);
-      if(!declared)report('CAPABILITY_LIMIT','error',{path:s.path,line:s.line,scope:cap});
+      const declarations=[...requiredCaps.values()].filter(x=>x.capability===cap&&
+        (x.scope==='project'||x.scope===s.path||x.scope===s.path+'#'+s.section));
+      if(!declarations.length){report('CAPABILITY_LIMIT','error',{path:s.path,line:s.line,scope:cap});item.enabled=false;continue;}
+      const support=capabilityStatus(manifest,cap);
+      if(!['supported','partial'].includes(support)){
+        report('CAPABILITY_LIMIT',declarations.some(x=>x.required)?'error':'warning',
+          {path:s.path,line:s.line,scope:cap});item.enabled=false;
+      }
     }
-    const rowsByRole=role=>tables.filter(x=>x.s.role===role).flatMap(x=>x.rows.map(row=>({s:x.s,row})));
+    for(const s of sources)if(s.namespace.includes('/')){
+      capUsed.add('E1');
+      if(![...requiredCaps.values()].some(x=>x.capability==='E1'))
+        report('CAPABILITY_LIMIT','error',{path:s.path,line:s.line,scope:'E1'});
+      if(!['supported','partial'].includes(capabilityStatus(manifest,'E1')))
+        report('CAPABILITY_LIMIT','error',{path:s.path,line:s.line,scope:'E1'});
+    }
+    const rowsByRole=role=>tables.filter(x=>x.enabled&&x.s.role===role).flatMap(x=>x.rows.map(row=>({s:x.s,row})));
     const IDregister=new Set();
     function unique(f,s,line){const key=rowKey(f,s,project.id);if(IDregister.has(key))throw Error('ID_DUPLICATE');IDregister.add(key);return key;}
     for(const role of ['roadmap','decisions']){
