@@ -34,6 +34,22 @@ function normalizePriority(v,mapping){
   const mapped=mapping?.get(v);
   return {raw:v,value:mapped??null,classification:mapped?'mapped':'unmapped'};
 }
+function relationEffective(from,to,acquiredAt){
+  if(!from&&!to)return true;
+  if(!acquiredAt||!Number.isFinite(Date.parse(acquiredAt)))return null;
+  const compare=(bound,lower)=>{
+    if(!bound)return true;
+    if(/^\\d{4}-\\d{2}-\\d{2}$/.test(bound)){
+      // Date-only and timestamp have different precision: exact boundary day is unknown.
+      const day=acquiredAt.slice(0,10);
+      if(day===bound)return null;
+      return lower?day>bound:day<bound;
+    }
+    const value=Date.parse(bound),at=Date.parse(acquiredAt);
+    return Number.isFinite(value)?lower?at>=value:at<=value:null;
+  };
+  return triAnd([compare(from,true),compare(to,false)]);
+}
 function processCandidate(snapshot,project,options={}){
   const diagnostics=[],revision=snapshot?.sha;
   const report=(code,severity='error',where={},category='semantic')=>diagnostics.push(semanticDiagnostic(code,severity,{...where,revision},category));
@@ -199,7 +215,7 @@ function processCandidate(snapshot,project,options={}){
     const mappings=new Map();
     for(const {s,row} of rowsByRole('priority_mapping')){
       const f=row.fields,where={path:s.path,line:row.line,scope:s.namespace};
-      const key=s.path+'|'+s.namespace+'|'+f.local_value;
+      const key=s.namespace+'|'+f.local_value;
       const canonical=normalizeEnum(f.canonical_value,ENUMS.priority.split(' '));
       if(!f.local_value||!canonical||canonical==='unknown'||mappings.has(key)&&mappings.get(key)!==canonical)report('PRIORITY_UNMAPPED','error',where);
       else mappings.set(key,canonical);
@@ -208,7 +224,7 @@ function processCandidate(snapshot,project,options={}){
       const raw=rec.raw.priority;
       if(raw){
         const map=new Map();
-        for(const [key,val] of mappings)if(key.startsWith(rec.source.path+'|'+rec.namespace+'|'))map.set(key.split('|').at(-1),val);
+        for(const [key,val] of mappings)if(key.startsWith(rec.namespace+'|'))map.set(key.slice(rec.namespace.length+1),val);
         rec.dimensions.priority=normalizePriority(raw,map);
         if(rec.dimensions.priority.classification==='unmapped')report('PRIORITY_UNMAPPED','warning',{path:rec.source.path,line:rec.source.line,record:rec.key});
       }
@@ -261,6 +277,7 @@ function processCandidate(snapshot,project,options={}){
       relationTuples.add(tuple);
       result.relations.push({id,source:a,target:b,predicate:f.predicate,scope:f.scope||null,
         qualification:f.qualification||'declared',validFrom:f.valid_from||null,validUntil:f.valid_until||null,
+        effective:relationEffective(f.valid_from||null,f.valid_until||null,snapshot.at),
         origin:f.origin||null,rule:f.rule||null,sourceRef:{path:s.path,line:row.line,revision}});
     }catch(e){fail(e,{path:s.path,line:row.line});}}
     // E9 links and direct Issue priority never create or modify task records.
@@ -270,8 +287,10 @@ function processCandidate(snapshot,project,options={}){
       const provider=canonicalIssue(f.repository,f.issue),scope=f.scope||null,tuple=activity.key+'|'+provider.key+'|'+JSON.stringify(scope);
       if(issueTuples.has(tuple))throw Error('ID_DUPLICATE');
       issueTuples.add(tuple);
-      const observed=(snapshot.issues||[]).find(x=>x.number===provider.number&&String(x.repository||project.repository).toLowerCase()===provider.repository);
-      const status=!observed?'not_acquired':observed.pull_request?'wrong_type':'observed';
+      const sameRepo=x=>x.number===provider.number&&String(x.repository||project.repository).toLowerCase()===provider.repository;
+      const observed=(snapshot.issues||[]).find(sameRepo);
+      const observedPR=(snapshot.prs||[]).find(sameRepo);
+      const status=observed?'observed':observedPR?'wrong_type':'not_acquired';
       if(status==='wrong_type')report('ISSUE_TYPE_INVALID','warning',{path:s.path,line:row.line});
       result.issues.push({id,activity,provider,scope,observation:status,
         priorityFromActivity:result.records.get(activity.key)?.dimensions.priority||null,source:{path:s.path,line:row.line,revision}});
