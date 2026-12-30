@@ -114,7 +114,7 @@ check('E2 inclusive dates with uncertain boundary remain unknown',()=>{
 });
 check('E9 observed provider PR is not an Issue',()=>{
   const x=feature(scenario('J01'),{section:'Associazioni Issue',role:'issue_links',competence:'issue_links',cap:'E9'});
-  const data={sha:x.sha,at:x.at,docs:x.docs,prs:[{number:7,title:'PR'}],issues:[]};
+  const data={sha:x.sha,at:x.at,docs:x.docs,prs:[{number:7,title:'PR',repository:'example/repo'}],issues:[]};
   const r=interpretV02(data,x.project);ensure(r,true);
   assert.equal(r.issues[0].observation,'wrong_type');
   assert(r.diagnostics.some(d=>d.code==='ISSUE_TYPE_INVALID'));
