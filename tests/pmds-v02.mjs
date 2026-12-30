@@ -63,6 +63,13 @@ check('trivalent truth tables',()=>{
   }
   assert.equal(triOr([]),null);assert.equal(triAnd([]),null);
 });
+check('unindexed advanced table cannot be silently ignored',()=>{
+  const x=scenario('J01');
+  const r=run(x);
+  ensure(r,false);
+  assert(r.diagnostics.some(d=>d.code==='CAPABILITY_LIMIT'&&
+    d.scope==='undeclared:issue_links'));
+});
 check('E9 many-to-many, no inferred state',()=>{
   const x=feature(scenario('J01'),{section:'Associazioni Issue',role:'issue_links',competence:'issue_links',cap:'E9'});
   const r=run(x);ensure(r,true);
