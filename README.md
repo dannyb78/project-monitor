@@ -1,6 +1,9 @@
 # Project Monitor — v0.6 sperimentale
 Portale statico di monitoraggio GitHub in sola lettura. Configurazione multiprogetto: Chords Viewer (dannyb78/accordi) e Project Monitor (automonitoraggio di main mediante PMDS generico). Nessun cambiamento ai repository monitorati.
 
+## Finalità
+Due prodotti complementari: metodo generale di gestione dei progetti, indipendente da piattaforme e collaboratori, e strumento informatico di governo. Il portale non sostituisce la gestione operativa. [Piano evolutivo](docs/piani/evoluzione-metodo.md).
+
 ## Avvio e pubblicazione
 - Da questa cartella: python -m http.server 8000, quindi aprire http://localhost:8000/.
 - Test senza dipendenze: `node tests/regression.mjs`, `node tests/pmds.mjs`, `node tests/pmds-sync.mjs`, `node tests/pmds-dashboard.mjs`, `node tests/sync-diagnostics.mjs`, `node tests/sync-freshness.mjs`, `node tests/sync-cache.mjs`, `node tests/sync-concurrency.mjs`.

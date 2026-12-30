@@ -1,6 +1,7 @@
 # Project Monitor — istruzioni operative
 - Consultare README.md, STATUS.md, docs/roadmap.md, docs/decisions.md e docs/architecture.md prima di operare; verificare baseline effettiva.
-- PM00 coordina PM01 (standard), PM02 (motore), PM03 (dashboard). Daniele autorizza modifiche e pubblicazioni.
+- PM00 coordina PM01 (metodologia e standard), PM02 (motore), PM03 (dashboard). Daniele autorizza modifiche e pubblicazioni.
+- Distinguere metodo generale di gestione e strumento informatico di governo. Il metodo è indipendente da piattaforme e collaboratori; consultazioni e adozione progressive secondo roadmap.
 - Repository autonomo. Accesso ai repository esterni monitorati in sola lettura. Proporre adeguamenti ai rispettivi Master; evitare adempimenti ridondanti.
 - GitHub è fonte ufficiale; distinguere stato documentato, rilevato, dedotto e ignoto. PR e test non equivalgono ad accettazione. Segnalare divergenze e preservare ultima fotografia valida.
 - Privilegiare configurazioni e contratto documentale comune; isolare cache, configurazione e diagnostica per progetto/repository/branch/adattatore.

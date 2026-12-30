@@ -1,16 +1,16 @@
-# Stato operativo — 29 dicembre 2026
+# Stato operativo — 30 dicembre 2026
 
 ## Checkpoint
 | Campo | Valore |
 |---|---|
-| Data | 2026-12-29 |
+| Data | 2026-12-30 |
 | Versione applicativa | v0.6 sperimentale (milestone; collaudo Pages positivo) |
 | Baseline applicativa | main 39a77521254997aff0157256549af46395ddf158 |
 | Contratto sperimentale | [PMDS v0.1](https://github.com/dannyb78/project-monitor/blob/751dcea6749411aebf306661d313c538315664a3/docs/standards/pmds-v0.1.md) |
-| Ultimo blocco | PM00.05 completato e accettato con riserve |
-| Prossimo punto di ripresa | PM02.03 da autorizzare; osservazione ordinaria sincronizzazione; PM03.01 pianificata |
+| Ultimo blocco | Riorganizzazione strategica e roadmap D13–D22; PM00.05 resta accettato con riserve |
+| Prossimo punto di ripresa | PM01.02.S01.A e PM02.04.A (mandati paralleli); PM02.03 sospesa; osservazione ordinaria sincronizzazione |
 | Criticità | Causa storica HTTP 403 ignota; riduzione non misurata su traffico reale prolungato; fallback senza Web Locks non atomico, nessun coordinamento fra dispositivi; priorità Issue non associate, leggibilità diagnostica; tracciabilità SD e catalogo V incompleti |
-| Autorizzazioni pendenti | Mandati successivi separati; accesso privato escluso |
+| Autorizzazioni pendenti | Conferme per sottoblocchi PM01; PM02.04.B–D e integrazione privata non autorizzate; adeguamenti esterni con autorizzazioni locali |
 
 ## Evidenze e contesto
 - D10: squash PR #1 riuscito; precedente collaudo Pages con due progetti navigabili riferito positivo da Daniele, problema di sincronizzazione successivamente affrontato da PM02.02.
@@ -20,3 +20,5 @@
 - Due progetti: Project Monitor nativo e Chords Viewer legacy. [Deploy Pages](https://github.com/dannyb78/project-monitor/actions/runs/52589151629) riuscito sul commit c10bb379de22939672a4dc188039e2b00503ebfd; collaudo utente 7/7 positivo. Nessuna certificazione PMDS completa. Nessun intervento sui repository esterni.
 - D12: Daniele conferma il 29 dicembre 2026 tutte le sette prove Pages: intestazione v0.6, navigazione dei due progetti, manuale, riuso cache, diagnostica richieste, PM02.02 completata in roadmap, nessuna nuova anomalia. Esiti riferiti, non rieseguiti da PM00. Riserve residue invariate.
 - Consultare [roadmap](docs/roadmap.md), [decisioni](docs/decisions.md), [rapporto PM02.01](docs/piani/pm02.01-d.md) e [rapporto PM02.02](docs/piani/pm02.02.md).
+
+- D13–D22: metodo generale indipendente da piattaforme e collaboratori, Project Monitor strumento di governo; consultazioni anticipate e adozione iterativa. [Piano evolutivo](docs/piani/evoluzione-metodo.md). Nessun cambiamento applicativo.

@@ -19,17 +19,39 @@ Fonte primaria dello stato di avanzamento. Identificativi univoci nel namespace 
 | PM02.01 | Interprete generico e automonitoraggio | task | completed | v0.6 | PM00.04 | PM02 | high | accepted_with_reservations | [Rapporto](piani/pm02.01-d.md) |
 | PM00.05 | Collaudo multiprogetto e valutazione sperimentale | task | completed | v0.6 | PM02.01 | PM00 | Non determinabile | accepted_with_reservations | [D12](decisions.md) |
 | PM02.02 | Affidabilità e ottimizzazione della sincronizzazione | task | completed | v0.6 | PM02.01 | PM02 | high | accepted_with_reservations | [Rapporto](piani/pm02.02.md) |
-| PM02.03 | Associazione esplicita priorità e Issue | task | planned | v0.6 | PM02.01 | PM02 | medium | not_submitted | [Rapporto](piani/pm02.01-d.md) |
+| PM02.03 | Associazione esplicita priorità e Issue | task | suspended | v0.6 | PM02.01 | PM02 | medium | not_submitted | [Rapporto](piani/pm02.01-d.md) |
 | PM03.01 | Leggibilità diagnostica | task | planned | v0.6 | PM02.01 | PM03 | low | not_submitted | [Rapporto](piani/pm02.01-d.md) |
-| v0.7 | Integrazione Home Assistant | milestone | planned | — | v0.6 | PM00 | Non determinabile | not_submitted | [Registro decisioni](decisions.md) |
+| v0.7 | Integrazione Home Assistant | milestone | in_progress | — | PM00.05 | PM00 | Non determinabile | not_submitted | [Registro decisioni](decisions.md) |
 | v0.8 | Audit e panoramica aggregata | milestone | planned | — | v0.6 | PM00 | Non determinabile | not_submitted | — |
 | v0.9 | Consolidamento e regressioni | milestone | planned | — | v0.8 | PM00 | Non determinabile | not_submitted | — |
 | v1.0 | Prima release stabile e riutilizzabile | milestone | planned | — | v0.9 | PM00 | Non determinabile | not_submitted | — |
 
+| PM01.02 | Metodo generale di gestione e standard evolutivo | task | in_progress | v0.5 | PM00.04 | PM01 | high | not_submitted | [Piano evolutivo](piani/evoluzione-metodo.md) |
+| PM01.02.S01 | Analisi comparativa dei casi di studio | task | in_progress | PM01.02 | PM00.04 | PM01 | high | not_submitted | [Piano evolutivo](piani/evoluzione-metodo.md) |
+| PM01.02.S02 | Fondamenti metodologici | task | planned | PM01.02 | PM01.02.S01 | PM01 | Non determinabile | not_submitted | [Piano evolutivo](piani/evoluzione-metodo.md) |
+| PM01.02.S03 | Linguaggio comune e consultazione sulle denominazioni | task | planned | PM01.02 | PM01.02.S02 | PM01 | Non determinabile | not_submitted | [Piano evolutivo](piani/evoluzione-metodo.md) |
+| PM01.02.S04 | Roadmap e proposte di riorganizzazione | task | planned | PM01.02 | PM01.02.S03 | PM01 | Non determinabile | not_submitted | [Piano evolutivo](piani/evoluzione-metodo.md) |
+| PM01.02.S05 | Metodo operativo e consultazione sui processi | task | planned | PM01.02 | PM01.02.S04 | PM01 | Non determinabile | not_submitted | [Piano evolutivo](piani/evoluzione-metodo.md) |
+| PM01.02.S06 | Standard documentale evolutivo | task | planned | PM01.02 | PM01.02.S05 | PM01 | Non determinabile | not_submitted | [Piano evolutivo](piani/evoluzione-metodo.md) |
+| PM01.02.S07 | Modelli di adozione | task | planned | PM01.02 | PM01.02.S06 | PM01 | Non determinabile | not_submitted | [Piano evolutivo](piani/evoluzione-metodo.md) |
+| PM01.02.S08 | Validazione incrociata finale dei Master | task | planned | PM01.02 | PM01.02.S07 | PM01 | Non determinabile | not_submitted | [Piano evolutivo](piani/evoluzione-metodo.md) |
+| PM01.02.S09 | Consolidamento candidato metodologico | task | planned | PM01.02 | PM01.02.S08 | PM01 | Non determinabile | not_submitted | [Piano evolutivo](piani/evoluzione-metodo.md) |
+| PM00.06 | Applicazione pilota del metodo a Project Monitor | task | planned | v0.5 | PM01.02.S06 | PM00 | Non determinabile | not_submitted | [Piano evolutivo](piani/evoluzione-metodo.md) |
+| PM00.07 | Adozione progressiva nei progetti esterni | task | planned | v0.5 | PM00.06 | PM00 | Non determinabile | not_submitted | [Piano evolutivo](piani/evoluzione-metodo.md) |
+| PM02.04 | Integrazione pilota Home Assistant | task | in_progress | v0.7 | PM00.05 | PM02 | high | not_submitted | [Piano evolutivo](piani/evoluzione-metodo.md) |
+| PM02.04.A | Accessibilità e sicurezza | task | in_progress | PM02.04 | PM00.05 | PM02 | Non determinabile | not_submitted | [Piano evolutivo](piani/evoluzione-metodo.md) |
+| PM02.04.B | Compatibilità documentale | task | planned | PM02.04 | PM02.04.A | PM02 | Non determinabile | not_submitted | [Piano evolutivo](piani/evoluzione-metodo.md) |
+| PM02.04.C | Integrazione minima reversibile | task | planned | PM02.04 | PM02.04.B | PM02 | Non determinabile | not_submitted | [Piano evolutivo](piani/evoluzione-metodo.md) |
+| PM02.04.D | Collaudo e sincronizzazione | task | planned | PM02.04 | PM02.04.C | PM02 | Non determinabile | not_submitted | [Piano evolutivo](piani/evoluzione-metodo.md) |
+| PM02.05 | Evoluzione del motore secondo il contratto informativo | task | planned | v0.8 | PM01.02.S09 | PM02 | Non determinabile | not_submitted | [Piano evolutivo](piani/evoluzione-metodo.md) |
+| PM03.02 | Evoluzione delle viste di governo | task | planned | v0.8 | PM02.05 | PM03 | Non determinabile | not_submitted | [Piano evolutivo](piani/evoluzione-metodo.md) |
+
 ## Condizioni e limiti
 - Priorità alta di PM02.01 coerente con la priorità dell'automonitoraggio; PM02.02 alta secondo mandato PM00/Daniele; non attribuire livelli alle altre attività senza decisione esplicita. Il caso privato non blocca audit e aggregazione generici.
 - PM00.03 è limitato al collaudo preliminare riferito da Daniele; nessuna verifica indipendente dei log CI né test browser dettagliati. Non equivale ad accettazione completa.
-- PM01.01 è accettata come preparazione A–I, non come ratifica definitiva del contratto. PM00.04 accettata nel perimetro sperimentale; PM02.01 integrata con riserve non bloccanti. La dipendenza di v0.6 è PM00.04, non la conclusione di v0.5: la certificazione definitiva può avvenire dopo il collaudo PM00.05. PM00.05 completata con riserve: collaudo Pages aggiornato 7/7 positivo secondo Daniele, decisione D12; osservazione ordinaria ancora necessaria. PM02.02 integrata con riserve non bloccanti: causa 403 storica non accertata, riduzione delle richieste verificata solo in simulazione, fallback senza Web Locks non atomico e nessun coordinamento fra dispositivi. PM02.03 e PM03.01 restano pianificate.
+- PM01.01 è accettata come preparazione A–I, non come ratifica definitiva del contratto. PM00.04 accettata nel perimetro sperimentale; PM02.01 integrata con riserve non bloccanti. La dipendenza di v0.6 è PM00.04, non la conclusione di v0.5: la certificazione definitiva può avvenire dopo il collaudo PM00.05. PM00.05 completata con riserve: collaudo Pages aggiornato 7/7 positivo secondo Daniele, decisione D12; osservazione ordinaria ancora necessaria. PM02.02 integrata con riserve non bloccanti: causa 403 storica non accertata, riduzione delle richieste verificata solo in simulazione, fallback senza Web Locks non atomico e nessun coordinamento fra dispositivi. PM02.03 sospesa in attesa del contratto evolutivo; PM03.01 resta pianificata.
 - Tracciabilità SD, catalogo di validazione e fixture da completare prima dell'accettazione definitiva. Si possono sviluppare in parallelo con il motore.
 - Adeguamenti esterni: i Master AC00/HA00 operano in parallelo previa autorizzazione locale; nessuna modifica diretta a repository esterni. Integrazione privata separata.
 - Modelli: Instant per coordinamento/documentazione/collaudo; PM02 Instant per blocchi semplici, Medium per sviluppo ordinario, High solo per criticità trasversali documentate.
+
+- Dal 30 dicembre 2026: due percorsi paralleli, metodo generale e strumento di governo. Consultazioni intermedie S03–S05, pilota PM00.06 dopo S06 e adozione progressiva PM00.07; S08 resta validazione finale. Le dipendenze indicano condizioni minime, non autorizzazioni automatiche. PM02.04.A è l'unico blocco HA autorizzato; PM01.02.S01.A è il punto iniziale del mandato metodologico. Nessuna integrazione privata o modifica esterna autorizzata. [Piano evolutivo](piani/evoluzione-metodo.md).

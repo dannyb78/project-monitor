@@ -20,6 +20,17 @@ Fonte primaria per ratifiche. Le decisioni D01–D04 risultavano approvate nella
 
 | D12 | Accettazione collaudo multiprogetto | decision | approved | 2026-12-29 | Daniele | Confermate sette verifiche Pages di PM02.02; consolidamento PM00.05 con riserve, v0.6 sperimentale invariata. |
 
+| D13 | Consultazione preventiva | decision | approved | 2026-12-30 | Daniele | Consultare i Master prima delle evoluzioni metodologiche rilevanti. |
+| D14 | Pilota Home Assistant | decision | approved | 2026-12-30 | Daniele | Anticipare il caso pilota documentale e la ricognizione tecnica privata, senza attendere la conclusione del metodo. |
+| D15 | Perimetro di avanzamento | decision | approved | 2026-12-30 | Daniele | Il progetto dichiara il perimetro di avanzamento; non dedurre percentuali arbitrarie. |
+| D16 | Roadmap e piani | decision | approved | 2026-12-30 | Daniele | Separare percorso evolutivo generale e piani operativi. |
+| D17 | Linguaggio comune | decision | approved | 2026-12-30 | Daniele | Semantica comune con denominazioni locali preservabili. |
+| D18 | Responsabilità organizzativa | decision | approved | 2026-12-30 | Daniele | Distinguere ruoli e responsabilità dai contesti di lavoro, umani o AI. |
+| D19 | Adozione proporzionata | decision | approved | 2026-12-30 | Daniele | Adeguamento progressivo secondo complessità e necessità del progetto. |
+| D20 | Metodo e governo | decision | approved | 2026-12-30 | Daniele | Due prodotti complementari: metodo generale indipendente da piattaforme e collaboratori, e strumento informatico di governo. PM01 assume metodologia e standard. |
+| D21 | Pilota privato in parallelo | decision | approved | 2026-12-30 | Daniele | Autorizzata sola ricognizione PM02.04.A; nessuna esposizione di dati privati, implementazione o pubblicazione autorizzata. PM02.03 sospesa. |
+| D22 | Adozione iterativa anticipata | decision | approved | 2026-12-30 | Daniele | Consultazioni S03–S05, pilota Project Monitor dopo S06, poi Home Assistant e Chords Viewer; Rinnovo convenzioni come verifica di trasferibilità senza riorganizzazione inutile. Validazione finale S08. Adeguamenti locali con autorizzazioni proprie. |
+
 ## Evidenze e limiti
 - D01–D04: registro precedente collegato sopra; mantenute formulazioni originarie e storico Git.
 - D05–D09: raccordo PM01 del 29 dicembre 2026, verifica PM00 e accettazione esplicita di Daniele nella chat PM00; questa registrazione è evidenza documentale, non un test dell'interprete.
@@ -30,3 +41,5 @@ Fonte primaria per ratifiche. Le decisioni D01–D04 risultavano approvate nella
 - D11: [PR #2](https://github.com/dannyb78/project-monitor/pull/2), [commit di integrazione](https://github.com/dannyb78/project-monitor/commit/39a77521254997aff0157256549af46395ddf158), [rapporto PM02.02](piani/pm02.02.md). Risultati: otto suite automatiche e nove prove browser positive secondo PM02 e Daniele; nessun check CI associato all'head. Riduzione misurata nella sola simulazione; osservazione ordinaria pendente; verifica Pages successivamente positiva (D12). Nessuna certificazione PMDS definitiva.
 
 - D12: [deploy riuscito](https://github.com/dannyb78/project-monitor/actions/runs/52589151629), commit c10bb379de22939672a4dc188039e2b00503ebfd. Daniele conferma 7/7 prove Pages (intestazione, navigazione, manuale, cache, diagnostica, roadmap, assenza nuove anomalie). Nessuna riesecuzione indipendente; riserve D10/D11 e certificazione PMDS pendente.
+
+- D13–D22: indirizzi e mandati approvati da Daniele in PM00 il 30 dicembre 2026; [piano evolutivo](piani/evoluzione-metodo.md). Consultazioni metodologiche acquisite come rapporti, non audit indipendenti. Nessuna ratifica di un nuovo contratto PMDS.
