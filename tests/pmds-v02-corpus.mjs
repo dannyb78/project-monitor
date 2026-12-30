@@ -37,4 +37,5 @@ const summary={scenarios:rows.length,executed:rows.length,
   notClaimedAsPassed:count(x=>!x.verified)};
 console.log('PMDS-v0.2 corpus sweep '+JSON.stringify(summary));
 console.log('Divergent/unevaluated case IDs: '+rows.filter(x=>!x.verified).map(x=>x.id).join(','));
+console.log('Promotion-divergent cases: '+JSON.stringify(rows.filter(x=>x.promotionMatch===false).map(x=>({id:x.id,expected:x.expected,actual:x.actual,codes:x.diagnosticCodes}))));
 if(issues.length){console.error('Strict corpus mismatches '+JSON.stringify(issues));process.exitCode=1;}
