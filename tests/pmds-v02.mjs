@@ -95,6 +95,12 @@ check('E2 relations preserve parallel scope and do not create prerequisites',()=
   const r=run(x);ensure(r,true);assert.equal(r.relations.length,3);
   assert.equal(r.records.get('demo:default:A').references.depends_on.length,0);
 });
+check('E2 consolidation cycle is structurally rejected',()=>{
+  const x=feature(scenario('B00'),{section:'Relazioni',role:'relations',competence:'relations',cap:'E2'});
+  x.docs['roadmap.md']+='\n## Relazioni\n| ID | Sorgente | Predicato | Destinazione |\n|---|---|---|---|\n| L1 | A | consolidates | B |\n| L2 | B | consolidates | A |\n';
+  const r=run(x);ensure(r,false);
+  assert(r.diagnostics.some(x=>x.code==='CONSOLIDATION_CYCLE'));
+});
 check('E5 exact independent revision',()=>{
   const x=feature(scenario('E01'),{section:'Revisioni',role:'revisions',competence:'revisions',cap:'E5'});
   const r=run(x);ensure(r,true);assert.equal(r.revisions.length,1);
