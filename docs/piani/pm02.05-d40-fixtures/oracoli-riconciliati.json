@@ -53,5 +53,61 @@
       "basis": "B2 task/milestone; D37 methodological addendum preserving one project, two lines, three independent product versions; no E6 aggregation",
       "uncertainty": "Conceptual equivalence requires PM00 acceptance; not equivalent to adding native workstream types"
     }
+  },
+  "diagnosticAdjustments": {
+    "I02": {
+      "append": [
+        {
+          "code": "REFERENCE_UNRESOLVED",
+          "severity": "warning"
+        }
+      ],
+      "basis": "N0 unresolved reference preserved as an advisory; source outside index does not trigger fetch."
+    },
+    "V08": {
+      "append": [
+        {
+          "code": "REFERENCE_UNRESOLVED",
+          "severity": "warning"
+        }
+      ],
+      "basis": "B4: unresolved external/unknown referenced record yields explicit warning."
+    },
+    "V11": {
+      "append": [
+        {
+          "code": "REFERENCE_UNRESOLVED",
+          "severity": "warning"
+        }
+      ],
+      "basis": "B4: unknown reference is not silently discarded."
+    },
+    "F02": {
+      "append": [
+        {
+          "code": "LINK_OUT_OF_SCOPE",
+          "severity": "warning"
+        }
+      ],
+      "basis": "Link outside project is recorded but not dereferenced."
+    },
+    "C05": {
+      "append": [
+        {
+          "code": "CONDITION_UNKNOWN",
+          "severity": "warning"
+        }
+      ],
+      "basis": "Supplemental E3 condition lacks corresponding scope/revision pronouncement."
+    },
+    "K05": {
+      "replace": [
+        {
+          "code": "PRIORITY_UNMAPPED",
+          "severity": "error"
+        }
+      ],
+      "basis": "Contradictory mapping for same namespace/key is structural per B5, unlike an unrecognized local priority."
+    }
   }
 }
