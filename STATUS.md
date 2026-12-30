@@ -7,10 +7,10 @@
 | Versione applicativa | v0.6 sperimentale (milestone; collaudo Pages positivo) |
 | Baseline applicativa | main 39a77521254997aff0157256549af46395ddf158 |
 | Contratto sperimentale | [PMDS v0.1](https://github.com/dannyb78/project-monitor/blob/751dcea6749411aebf306661d313c538315664a3/docs/standards/pmds-v0.1.md) |
-| Ultimo blocco | PM01.02 accettato con riserve D23–D24; PM00.06 A–B accettati; candidato C–D preparato; E accettato con riserve; F accettato con riserve (D28) |
-| Prossimo punto di ripresa | D29: verifiche mirate positive, mergeabilità da chiarire; autorizzazione integrazione pendente; trasmissione mandato PM01.03; PM02.04.A invariata; PM02.03 sospesa |
+| Ultimo blocco | PM00.06 completata, accettata con riserve D28 e integrata D29 (PR #3) |
+| Prossimo punto di ripresa | Verifica deploy e collaudo Pages D29; D30 da approvare; PM01.03 autorizzata per sola specifica; PM02.04.A invariata; PM02.03 sospesa |
 | Criticità | Causa storica HTTP 403 ignota; riduzione non misurata su traffico reale prolungato; fallback senza Web Locks non atomico, nessun coordinamento fra dispositivi; priorità Issue non associate, leggibilità diagnostica; tracciabilità SD e catalogo V incompleti |
-| Autorizzazioni pendenti | Integrazione del candidato PM00.06, ratifica definitiva, implementazione v0.2, PM02.04.B–D e adeguamenti esterni non autorizzati |
+| Autorizzazioni pendenti | D30, ratifica definitiva, implementazione v0.2, PM02.04.B–D e adeguamenti esterni non autorizzati |
 
 ## Evidenze e contesto
 - D10: squash PR #1 riuscito; precedente collaudo Pages con due progetti navigabili riferito positivo da Daniele, problema di sincronizzazione successivamente affrontato da PM02.02.
@@ -24,3 +24,5 @@
 - D13–D22: metodo generale indipendente da piattaforme e collaboratori, Project Monitor strumento di governo; consultazioni anticipate e adozione iterativa. [Piano evolutivo](docs/piani/evoluzione-metodo.md). Nessun cambiamento applicativo.
 
 - D23–D27: candidato S09 acquisito, 12 documenti; tracciabilità MET/ORG/SD non certificata, S01–S02 integrali mancanti. Archivio integrale non pubblicato per prudenza (riferimenti a fonti private). [Audit e proposta](docs/piani/pm00.06-ab.md).
+
+- D29: squash PR #3 autorizzato da Daniele, head df6ec5f39c7c341dbeed8b0f3660e963f3e2d6f3, merge 9332615bad45e25ceb6c8eb9a29f9d72a9aa0a9e. 68 record acquisiti prima del merge; quattro avvisi storici. Deploy e collaudo Pages da verificare. [Rapporto](docs/piani/pm00.06-d29.md).

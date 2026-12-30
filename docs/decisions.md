@@ -34,6 +34,7 @@ Fonte primaria per ratifiche. Le decisioni D01–D04 risultavano approvate nella
 | D26 | Mandato PM01.03 | decision | approved | 2026-12-30 | Daniele | Specifica tecnica versionata PMDS v0.2 con consultazione PM02, nessuna implementazione. |
 | D27 | Consolidamento ufficiale | decision | approved | 2026-12-30 | Daniele | Conservazione candidato previa verifica di riservatezza; aggiornamento roadmap, decisioni e checkpoint. |
 | D28 | Accettazione pilota PM00.06 | decision | approved | 2026-12-30 | Daniele | Pilota accettato con riserve; verifiche preliminari D29 autorizzate, nessun merge. |
+| D29 | Integrazione sperimentale PM00.06 | decision | approved | 2026-12-30 | Daniele | Autorizzati squash PR #3, pubblicazione Pages e consolidamento; integrazione riuscita, collaudo pendente. Nessuna ratifica definitiva. |
 
 ## Evidenze e limiti
 - D01–D04: registro precedente collegato sopra; mantenute formulazioni originarie e storico Git.
