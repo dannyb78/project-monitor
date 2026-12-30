@@ -41,6 +41,7 @@ Fonte primaria per ratifiche. Le decisioni D01–D04 risultavano approvate nella
 | D33 | Priorità esclusiva riallineamento Home Assistant | decision | approved | 2026-12-30 | Daniele | C accettato con riserve; D–F autorizzati in sequenza su copia privata; altri percorsi sospesi; integrazione ufficiale separata. |
 | D34 | Adozione metodologica Home Assistant | decision | approved | 2026-12-30 | Daniele | A–F accettati con riserve; integrazione documentale privata autorizzata a HA00 previa verifica; altre attività sospese. [Mandato](piani/pm00.07-d34.md) |
 | D35 | Ripresa, integrazione e chiusura PM02.04 | decision | approved | 2026-12-30 | Daniele | Inizialmente ripresa I01–I03 senza merge; successivamente autorizzati espressamente squash PR #4 e Pages con accettazione delle riserve; PM02.04 conclusa. [Chiusura](piani/pm02.04-d35-closure.md) |
+| D36 | Perimetro candidato PMDS v0.2 e ripresa PM01 | decision | approved | 2026-12-30 | Daniele | Quattro scelte candidate approvate; solo completamento specifica PM01; richieste dashboard pianificate; nessuna ratifica o implementazione. [Mandato](piani/pm01.03-d36.md) |
 
 ## Evidenze e limiti
 - D01–D04: registro precedente collegato sopra; mantenute formulazioni originarie e storico Git.

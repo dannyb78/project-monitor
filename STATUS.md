@@ -8,7 +8,7 @@
 | Baseline applicativa | main 9541ce2ee516de52d142c480cf61045582cc86cf (PR #4) |
 | Contratto sperimentale | [PMDS v0.1](https://github.com/dannyb78/project-monitor/blob/751dcea6749411aebf306661d313c538315664a3/docs/standards/pmds-v0.1.md) |
 | Ultimo blocco | PM02.04 D35 definitivamente chiusa, PR #4 integrata, Pages pubblicato e collaudo riferito positivo; riserve accettate |
-| Prossimo punto di ripresa | PM02.04 chiusa dopo PR #4 e deploy D35; nessuna riattivazione automatica di PM02.03, PM01.03 o PM03; attendere nuova priorità PM00/Daniele |
+| Prossimo punto di ripresa | D36: ripresa esclusiva PM01.03 per completamento specifica candidata; PM02 e PM03 non riattivati; ratifica separata |
 | Criticità | Causa storica HTTP 403 ignota; riduzione non misurata su traffico reale prolungato; fallback senza Web Locks non atomico, nessun coordinamento fra dispositivi; priorità Issue non associate, leggibilità diagnostica; tracciabilità SD e catalogo V incompleti |
 | Autorizzazioni pendenti | Ratifica PMDS v0.2 e implementazioni successive; verifica ACL Windows e altri miglioramenti privati solo su nuovo mandato; dismissione branch pilota non autorizzata |
 
@@ -44,3 +44,5 @@
 - D35: [ripresa preparazione PM02.04](docs/piani/pm02.04-d35.md); nessun merge o pubblicazione autorizzati.
 
 - Chiusura D35: [rapporto PM00](docs/piani/pm02.04-d35-closure.md), [PR #4](https://github.com/dannyb78/project-monitor/pull/4) integrata in `9541ce2`, [Pages](https://github.com/dannyb78/project-monitor/actions/runs/52770801599) riuscito. Regressioni 26/26 e Windows 6/6 riferite positive, non ripetute da PM00. Riserve accettate e mantenute. La precedente dicitura D35 'nessun merge o pubblicazione autorizzati' si riferiva alla fase preparatoria, prima della successiva autorizzazione esplicita di Daniele.
+
+- D36: [mandato conclusivo PM01](docs/piani/pm01.03-d36.md); due richieste dashboard pianificate, nessuna implementazione autorizzata.
