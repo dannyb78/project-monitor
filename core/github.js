@@ -1,7 +1,7 @@
 // Freshness policy (milliseconds). Opening/cache scheduling and inter-tab locking
 // are deliberately separate from this acquisition transaction.
 const syncPolicy=Object.freeze({headMs:300000,issuesMs:900000,prsMs:900000});
-function acquisitionConfig(p){return JSON.stringify([1,p.id,p.repository,p.branch,p.adapter,p.sources,p.pmds??null])}
+function acquisitionConfig(p){return JSON.stringify([1,p.id,p.repository,p.branch,p.adapter,p.sources,p.pmds??null,p.pmds02??null])}
 function acquisitionFresh(at,maxAge,now=Date.now()){const age=now-Date.parse(at);return Number.isFinite(age)&&age>=0&&age<maxAge}
 // Public, unauthenticated, GET-only GitHub reader. Shared REST quota gate and per-project precautionary cooldown.
 function createGitHubReader(p,onSource=()=>{},documentAcquirer=null){
