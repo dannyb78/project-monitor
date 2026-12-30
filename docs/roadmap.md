@@ -24,7 +24,7 @@ Il percorso METODO comprende standard storico v0.5, metodo generale, piloti e sp
 | PM01.02.S08 | Validazione incrociata finale dei Master | task | completed | PM01.02 | PM01.02.S07 | PM01 | Non determinabile | accepted_with_reservations | [Piano evolutivo](piani/evoluzione-metodo.md) |
 | PM01.02.S09 | Consolidamento candidato metodologico | task | completed | PM01.02 | PM01.02.S08 | PM01 | Non determinabile | accepted_with_reservations | [Piano evolutivo](piani/evoluzione-metodo.md) |
 | PM00.06 | Applicazione pilota del metodo a Project Monitor | task | completed | METODO | PM01.02.S06 | PM00 | Non determinabile | accepted_with_reservations | [Rapporto conclusivo F](piani/pm00.06-f.md) |
-| PM00.07 | Adozione progressiva nei progetti esterni | task | in_progress | METODO | PM00.06 | PM00 | Non determinabile | not_submitted | [D34](piani/pm00.07-d34.md) |
+| PM00.07 | Adozione progressiva nei progetti esterni (pilota HA00) | task | completed | METODO | PM00.06 | PM00 | Non determinabile | accepted_with_reservations | [D34](piani/pm00.07-d34.md) |
 | PM01.03 | Specifica tecnica versionata PMDS v0.2 | task | suspended | METODO | PM01.02.S09 | PM01 | Non determinabile | not_submitted | [Mandato](piani/pm01.03.md) |
 | v0.1-v0.3.1 | Prototipi grafici e roadmap gerarchica | milestone | completed | — | Non determinabile | PM00 | Non determinabile | unknown | [Roadmap precedente](https://github.com/dannyb78/project-monitor/blob/9c6ec1bfecd21ef4bac157dfa16897d55eabfd0d/docs/roadmap.md) |
 | v0.4.1 | Sincronizzazione e diagnostica | milestone | completed | — | v0.1-v0.3.1 | PM00 | Non determinabile | unknown | Roadmap storica |
@@ -63,3 +63,5 @@ Il percorso METODO comprende standard storico v0.5, metodo generale, piloti e sp
 - D33: priorità esclusiva al pilota metodologico HA00 D–F; altri percorsi sospesi o rinviati senza revoca dei mandati. PM02.04 resta tecnicamente accettata, preparazione integrazione sospesa. [Mandato conclusivo](piani/pm00.07-d33.md).
 
 - D34: A–F HA00 accettati con riserve; integrazione documentale privata autorizzata a HA00. PM00.07 resta aperta fino al riscontro; altri percorsi sospesi.
+
+- Riscontro D34: mandato HA00 chiuso con riserve sulla base del rapporto conclusivo; ulteriori adozioni esterne rinviate, non completate. Nessuna ripresa automatica dei percorsi sospesi.
