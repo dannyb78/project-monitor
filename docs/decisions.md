@@ -52,3 +52,4 @@ Fonte primaria per ratifiche. Le decisioni D01–D04 risultavano approvate nella
 - D23–D27: approvazione esplicita di Daniele in PM00. [Rapporto di acquisizione e pilota](piani/pm00.06-ab.md). PMDS v0.1 resta vigente.
 
 - D28: accettazione esplicita di Daniele; [verifiche preliminari D29](piani/pm00.06-d29.md).
+- D29: [PR #3 integrata](https://github.com/dannyb78/project-monitor/pull/3), squash `9332615bad45e25ceb6c8eb9a29f9d72a9aa0a9e`, consolidamento `50165d324a8b5cc0c066918d3e2cf6c1976bb792`. Daniele ha confermato 8/8 controlli sul portale, fotografia `50165d32` alle 11:20:10, sincronizzazione senza errori e quattro warning storici; non costituisce ratifica del metodo né verifica indipendente dei workflow.
