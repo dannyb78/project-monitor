@@ -9,6 +9,15 @@ const corpus=new URL('../docs/standards/pmds-v0.2/corpus/',import.meta.url);
 const read=(base,path)=>JSON.parse(readFileSync(new URL(path,base),'utf8'));
 const ids=readdirSync(new URL('normalized/',root)).filter(x=>x.endsWith('.json')).map(x=>x.slice(0,-5)).sort();
 assert.equal(ids.length,35,'35 derived documents must be materialized');
+const d40=read(root,'oracoli-riconciliati.json');
+assert.equal(d40.originalOraclesUntouched,true);
+assert.deepEqual(Object.keys(d40.diagnosticAdjustments).sort(),['C05','F02','I02','K05','V08','V11'].sort());
+assert.equal(read(corpus,'attesi/K05.json').diagnosticsExpected[0].severity,'warning');
+assert.equal(d40.cases.K05.original.diagnostics[0].severity,'error');
+assert.equal(read(corpus,'attesi/G02.json').candidatePromotion,'promote_or_not_applicable');
+assert.equal(d40.cases.G02.original.verdict,'reject');
+assert.equal(read(corpus,'attesi/CT-ORG-01.json').candidatePromotion,'promote');
+assert.equal(d40.cases['CT-ORG-01'].original.verdict,'reject');
 for(const id of ids){
  const normalized=read(root,'normalized/'+id+'.json');
  const originalPath=new URL('cases/'+id+'.json',corpus);
