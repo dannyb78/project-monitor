@@ -5,6 +5,8 @@ import {readIndex,documentSections,selectedTables,canonicalPath} from '../core/p
 import {interpretV02} from '../core/pmds-v02/engine.mjs';
 import {acquireV02Documents} from '../core/pmds-v02/acquire.mjs';
 import {triAnd,triOr,canonicalIssue} from '../core/pmds-v02/semantics.mjs';
+import {interpret as adaptV02} from '../adapters/pmds-v02.mjs';
+import {runInNewContext} from 'node:vm';
 let checked=0;
 function check(name,callback){callback();checked++;process.stdout.write('PASS PMDS v0.2 '+name+'\n');}
 function scenario(id){
@@ -145,4 +147,29 @@ check('allowlisted single-SHA acquisition',()=>{assert.equal(Object.keys(data.do
 const denied={...config,pmds02:{...config.pmds02,allowedPaths:['README.md']}};
 await assert.rejects(acquireV02Documents({sha:base.sha,project:denied,read}),/PATH_INVALID/);
 checked++;process.stdout.write('PASS PMDS v0.2 out-of-allowlist denial\n');
+check('common adapter projection and unchanged shared validation contract',()=>{
+  const snapshot={sha:base.sha,at:base.at,...data,issues:[],prs:[]};
+  const source=readFileSync(new URL('../core/model.js',import.meta.url),'utf8');
+  const verified=runInNewContext(source+'\nvalidateSnapshot(snapshot,project);', {
+    snapshot,project:{...config,sources:[{path:'README.md'}]},Map,Set});
+  assert.equal(verified.sha,base.sha);
+  const model=adaptV02(snapshot,config);
+  assert.equal(model.mode,'pmds-v02');
+  assert.equal(model.records.size,4);
+  assert.deepEqual(model.fronts.map(x=>x.id),['demo:default:M','demo:default:B']);
+  assert(model.fronts.every(x=>typeof x.status==='string'));
+  assert.equal(model.aggregation,null);
+  assert.equal(model.issueAssociations.length,0);
+  assert.equal(model.records.get('demo:default:B').status,'planned');
+  const checkedModel=runInNewContext(source+'\nvalidateModel(model);',{model,Map,Set});
+  assert.equal(checkedModel.defaultSelection,'demo:default:M');
+});
+check('reader identity cannot reuse incompatible v0.2 cache',()=>{
+  const snapshot={sha:base.sha,at:base.at,...data,issues:[],prs:[]};
+  const source=readFileSync(new URL('../core/model.js',import.meta.url),'utf8');
+  const wrong={...snapshot,identity:{...snapshot.identity,contractVersion:'0.1'}};
+  assert.throws(()=>runInNewContext(source+'\nvalidateSnapshot(snapshot,project);',{
+    snapshot:wrong,project:{...config,sources:[{path:'README.md'}]},Map,Set
+  }),/Identità snapshot PMDS v0\.2 non valida/);
+});
 process.stdout.write('PMDS v0.2 focused checks '+checked+'/'+checked+' PASS; full 110-case corpus not certified by this suite.\n');
