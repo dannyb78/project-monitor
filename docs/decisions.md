@@ -31,6 +31,12 @@ Fonte primaria per ratifiche. Le decisioni D01–D04 risultavano approvate nella
 | D21 | Pilota privato in parallelo | decision | approved | 2026-12-30 | Daniele | Autorizzata sola ricognizione PM02.04.A; nessuna esposizione di dati privati, implementazione o pubblicazione autorizzata. PM02.03 sospesa. |
 | D22 | Adozione iterativa anticipata | decision | approved | 2026-12-30 | Daniele | Consultazioni S03–S05, pilota Project Monitor dopo S06, poi Home Assistant e Chords Viewer; Rinnovo convenzioni come verifica di trasferibilità senza riorganizzazione inutile. Validazione finale S08. Adeguamenti locali con autorizzazioni proprie. |
 
+| D23 | Accettazione PM01.02 | decision | approved | 2026-12-30 | Daniele | Mandato accettato con riserve di tracciabilità e validazione. |
+| D24 | Metodo sperimentale | decision | approved | 2026-12-30 | Daniele | Candidato S09 e 18 precisazioni R08 ammessi alla sperimentazione, non ratificati definitivamente. |
+| D25 | Avvio PM00.06 | decision | approved | 2026-12-30 | Daniele | Solo blocchi A e B in lettura: audit e proposta di convenzioni locali. |
+| D26 | Mandato PM01.03 | decision | approved | 2026-12-30 | Daniele | Specifica tecnica versionata PMDS v0.2 con consultazione PM02, nessuna implementazione. |
+| D27 | Consolidamento ufficiale | decision | approved | 2026-12-30 | Daniele | Conservazione candidato previa verifica di riservatezza; aggiornamento roadmap, decisioni e checkpoint. |
+
 ## Evidenze e limiti
 - D01–D04: registro precedente collegato sopra; mantenute formulazioni originarie e storico Git.
 - D05–D09: raccordo PM01 del 29 dicembre 2026, verifica PM00 e accettazione esplicita di Daniele nella chat PM00; questa registrazione è evidenza documentale, non un test dell'interprete.
@@ -43,3 +49,5 @@ Fonte primaria per ratifiche. Le decisioni D01–D04 risultavano approvate nella
 - D12: [deploy riuscito](https://github.com/dannyb78/project-monitor/actions/runs/52589151629), commit c10bb379de22939672a4dc188039e2b00503ebfd. Daniele conferma 7/7 prove Pages (intestazione, navigazione, manuale, cache, diagnostica, roadmap, assenza nuove anomalie). Nessuna riesecuzione indipendente; riserve D10/D11 e certificazione PMDS pendente.
 
 - D13–D22: indirizzi e mandati approvati da Daniele in PM00 il 30 dicembre 2026; [piano evolutivo](piani/evoluzione-metodo.md). Consultazioni metodologiche acquisite come rapporti, non audit indipendenti. Nessuna ratifica di un nuovo contratto PMDS.
+
+- D23–D27: approvazione esplicita di Daniele in PM00. [Rapporto di acquisizione e pilota](piani/pm00.06-ab.md). PMDS v0.1 resta vigente.

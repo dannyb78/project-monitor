@@ -26,17 +26,17 @@ Fonte primaria dello stato di avanzamento. Identificativi univoci nel namespace 
 | v0.9 | Consolidamento e regressioni | milestone | planned | — | v0.8 | PM00 | Non determinabile | not_submitted | — |
 | v1.0 | Prima release stabile e riutilizzabile | milestone | planned | — | v0.9 | PM00 | Non determinabile | not_submitted | — |
 
-| PM01.02 | Metodo generale di gestione e standard evolutivo | task | in_progress | v0.5 | PM00.04 | PM01 | high | not_submitted | [Piano evolutivo](piani/evoluzione-metodo.md) |
-| PM01.02.S01 | Analisi comparativa dei casi di studio | task | in_progress | PM01.02 | PM00.04 | PM01 | high | not_submitted | [Piano evolutivo](piani/evoluzione-metodo.md) |
-| PM01.02.S02 | Fondamenti metodologici | task | planned | PM01.02 | PM01.02.S01 | PM01 | Non determinabile | not_submitted | [Piano evolutivo](piani/evoluzione-metodo.md) |
-| PM01.02.S03 | Linguaggio comune e consultazione sulle denominazioni | task | planned | PM01.02 | PM01.02.S02 | PM01 | Non determinabile | not_submitted | [Piano evolutivo](piani/evoluzione-metodo.md) |
-| PM01.02.S04 | Roadmap e proposte di riorganizzazione | task | planned | PM01.02 | PM01.02.S03 | PM01 | Non determinabile | not_submitted | [Piano evolutivo](piani/evoluzione-metodo.md) |
-| PM01.02.S05 | Metodo operativo e consultazione sui processi | task | planned | PM01.02 | PM01.02.S04 | PM01 | Non determinabile | not_submitted | [Piano evolutivo](piani/evoluzione-metodo.md) |
-| PM01.02.S06 | Standard documentale evolutivo | task | planned | PM01.02 | PM01.02.S05 | PM01 | Non determinabile | not_submitted | [Piano evolutivo](piani/evoluzione-metodo.md) |
-| PM01.02.S07 | Modelli di adozione | task | planned | PM01.02 | PM01.02.S06 | PM01 | Non determinabile | not_submitted | [Piano evolutivo](piani/evoluzione-metodo.md) |
-| PM01.02.S08 | Validazione incrociata finale dei Master | task | planned | PM01.02 | PM01.02.S07 | PM01 | Non determinabile | not_submitted | [Piano evolutivo](piani/evoluzione-metodo.md) |
-| PM01.02.S09 | Consolidamento candidato metodologico | task | planned | PM01.02 | PM01.02.S08 | PM01 | Non determinabile | not_submitted | [Piano evolutivo](piani/evoluzione-metodo.md) |
-| PM00.06 | Applicazione pilota del metodo a Project Monitor | task | planned | v0.5 | PM01.02.S06 | PM00 | Non determinabile | not_submitted | [Piano evolutivo](piani/evoluzione-metodo.md) |
+| PM01.02 | Metodo generale di gestione e standard evolutivo | task | completed | v0.5 | PM00.04 | PM01 | high | accepted_with_reservations | [Piano evolutivo](piani/evoluzione-metodo.md) |
+| PM01.02.S01 | Analisi comparativa dei casi di studio | task | completed | PM01.02 | PM00.04 | PM01 | high | accepted_with_reservations | [Piano evolutivo](piani/evoluzione-metodo.md) |
+| PM01.02.S02 | Fondamenti metodologici | task | completed | PM01.02 | PM01.02.S01 | PM01 | Non determinabile | accepted_with_reservations | [Piano evolutivo](piani/evoluzione-metodo.md) |
+| PM01.02.S03 | Linguaggio comune e consultazione sulle denominazioni | task | completed | PM01.02 | PM01.02.S02 | PM01 | Non determinabile | accepted_with_reservations | [Piano evolutivo](piani/evoluzione-metodo.md) |
+| PM01.02.S04 | Roadmap e proposte di riorganizzazione | task | completed | PM01.02 | PM01.02.S03 | PM01 | Non determinabile | accepted_with_reservations | [Piano evolutivo](piani/evoluzione-metodo.md) |
+| PM01.02.S05 | Metodo operativo e consultazione sui processi | task | completed | PM01.02 | PM01.02.S04 | PM01 | Non determinabile | accepted_with_reservations | [Piano evolutivo](piani/evoluzione-metodo.md) |
+| PM01.02.S06 | Standard documentale evolutivo | task | completed | PM01.02 | PM01.02.S05 | PM01 | Non determinabile | accepted_with_reservations | [Piano evolutivo](piani/evoluzione-metodo.md) |
+| PM01.02.S07 | Modelli di adozione | task | completed | PM01.02 | PM01.02.S06 | PM01 | Non determinabile | accepted_with_reservations | [Piano evolutivo](piani/evoluzione-metodo.md) |
+| PM01.02.S08 | Validazione incrociata finale dei Master | task | completed | PM01.02 | PM01.02.S07 | PM01 | Non determinabile | accepted_with_reservations | [Piano evolutivo](piani/evoluzione-metodo.md) |
+| PM01.02.S09 | Consolidamento candidato metodologico | task | completed | PM01.02 | PM01.02.S08 | PM01 | Non determinabile | accepted_with_reservations | [Piano evolutivo](piani/evoluzione-metodo.md) |
+| PM00.06 | Applicazione pilota del metodo a Project Monitor | task | in_progress | v0.5 | PM01.02.S06 | PM00 | Non determinabile | not_submitted | [Piano evolutivo](piani/evoluzione-metodo.md) |
 | PM00.07 | Adozione progressiva nei progetti esterni | task | planned | v0.5 | PM00.06 | PM00 | Non determinabile | not_submitted | [Piano evolutivo](piani/evoluzione-metodo.md) |
 | PM02.04 | Integrazione pilota Home Assistant | task | in_progress | v0.7 | PM00.05 | PM02 | high | not_submitted | [Piano evolutivo](piani/evoluzione-metodo.md) |
 | PM02.04.A | Accessibilità e sicurezza | task | in_progress | PM02.04 | PM00.05 | PM02 | Non determinabile | not_submitted | [Piano evolutivo](piani/evoluzione-metodo.md) |
@@ -46,6 +46,8 @@ Fonte primaria dello stato di avanzamento. Identificativi univoci nel namespace 
 | PM02.05 | Evoluzione del motore secondo il contratto informativo | task | planned | v0.8 | PM01.02.S09 | PM02 | Non determinabile | not_submitted | [Piano evolutivo](piani/evoluzione-metodo.md) |
 | PM03.02 | Evoluzione delle viste di governo | task | planned | v0.8 | PM02.05 | PM03 | Non determinabile | not_submitted | [Piano evolutivo](piani/evoluzione-metodo.md) |
 
+| PM01.03 | Specifica tecnica versionata PMDS v0.2 | task | planned | v0.5 | PM01.02.S09 | PM01 | Non determinabile | not_submitted | [Mandato](piani/pm01.03.md) |
+
 ## Condizioni e limiti
 - Priorità alta di PM02.01 coerente con la priorità dell'automonitoraggio; PM02.02 alta secondo mandato PM00/Daniele; non attribuire livelli alle altre attività senza decisione esplicita. Il caso privato non blocca audit e aggregazione generici.
 - PM00.03 è limitato al collaudo preliminare riferito da Daniele; nessuna verifica indipendente dei log CI né test browser dettagliati. Non equivale ad accettazione completa.
@@ -54,4 +56,4 @@ Fonte primaria dello stato di avanzamento. Identificativi univoci nel namespace 
 - Adeguamenti esterni: i Master AC00/HA00 operano in parallelo previa autorizzazione locale; nessuna modifica diretta a repository esterni. Integrazione privata separata.
 - Modelli: Instant per coordinamento/documentazione/collaudo; PM02 Instant per blocchi semplici, Medium per sviluppo ordinario, High solo per criticità trasversali documentate.
 
-- Dal 30 dicembre 2026: due percorsi paralleli, metodo generale e strumento di governo. Consultazioni intermedie S03–S05, pilota PM00.06 dopo S06 e adozione progressiva PM00.07; S08 resta validazione finale. Le dipendenze indicano condizioni minime, non autorizzazioni automatiche. PM02.04.A è l'unico blocco HA autorizzato; PM01.02.S01.A è il punto iniziale del mandato metodologico. Nessuna integrazione privata o modifica esterna autorizzata. [Piano evolutivo](piani/evoluzione-metodo.md).
+- Dal 30 dicembre 2026: due percorsi paralleli, metodo generale e strumento di governo. Consultazioni intermedie S03–S05, pilota PM00.06 dopo S06 e adozione progressiva PM00.07; S08 resta validazione finale. Le dipendenze indicano condizioni minime, non autorizzazioni automatiche. PM02.04.A è l'unico blocco HA autorizzato; PM01.02 è completata e accettata con riserve (D23–D24); PM00.06 A–B autorizzati, PM01.03 autorizzata per sola specifica (D25–D26). Nessuna integrazione privata o modifica esterna autorizzata. [Piano evolutivo](piani/evoluzione-metodo.md).

@@ -7,10 +7,10 @@
 | Versione applicativa | v0.6 sperimentale (milestone; collaudo Pages positivo) |
 | Baseline applicativa | main 39a77521254997aff0157256549af46395ddf158 |
 | Contratto sperimentale | [PMDS v0.1](https://github.com/dannyb78/project-monitor/blob/751dcea6749411aebf306661d313c538315664a3/docs/standards/pmds-v0.1.md) |
-| Ultimo blocco | Riorganizzazione strategica e roadmap D13–D22; PM00.05 resta accettato con riserve |
-| Prossimo punto di ripresa | PM01.02.S01.A e PM02.04.A (mandati paralleli); PM02.03 sospesa; osservazione ordinaria sincronizzazione |
+| Ultimo blocco | PM01.02 accettato con riserve D23–D24; audit e proposta PM00.06 A–B consegnati per valutazione |
+| Prossimo punto di ripresa | Valutazione PM00.06 A–B; trasmissione mandato PM01.03; PM02.04.A invariata; PM02.03 sospesa |
 | Criticità | Causa storica HTTP 403 ignota; riduzione non misurata su traffico reale prolungato; fallback senza Web Locks non atomico, nessun coordinamento fra dispositivi; priorità Issue non associate, leggibilità diagnostica; tracciabilità SD e catalogo V incompleti |
-| Autorizzazioni pendenti | Conferme per sottoblocchi PM01; PM02.04.B–D e integrazione privata non autorizzate; adeguamenti esterni con autorizzazioni locali |
+| Autorizzazioni pendenti | PM00.06 C–F, ratifica definitiva, implementazione v0.2, PM02.04.B–D e adeguamenti esterni non autorizzati |
 
 ## Evidenze e contesto
 - D10: squash PR #1 riuscito; precedente collaudo Pages con due progetti navigabili riferito positivo da Daniele, problema di sincronizzazione successivamente affrontato da PM02.02.
@@ -22,3 +22,5 @@
 - Consultare [roadmap](docs/roadmap.md), [decisioni](docs/decisions.md), [rapporto PM02.01](docs/piani/pm02.01-d.md) e [rapporto PM02.02](docs/piani/pm02.02.md).
 
 - D13–D22: metodo generale indipendente da piattaforme e collaboratori, Project Monitor strumento di governo; consultazioni anticipate e adozione iterativa. [Piano evolutivo](docs/piani/evoluzione-metodo.md). Nessun cambiamento applicativo.
+
+- D23–D27: candidato S09 acquisito, 12 documenti; tracciabilità MET/ORG/SD non certificata, S01–S02 integrali mancanti. Archivio integrale non pubblicato per prudenza (riferimenti a fonti private). [Audit e proposta](docs/piani/pm00.06-ab.md).
