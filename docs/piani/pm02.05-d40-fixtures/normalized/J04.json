@@ -1,0 +1,25 @@
+{
+  "scenarioId": "J04",
+  "variant": "D40-normalized-integration",
+  "source": {
+    "scenarioPath": "docs/standards/pmds-v0.2/corpus/cases/J04.json",
+    "sourceBlob": "a4532f2e3f47aa247c90ae5fcc9599c33e67f209",
+    "oraclePath": "docs/standards/pmds-v0.2/corpus/attesi/J04.json"
+  },
+  "transformation": "D39 supplement() snapshot, materialized without changing originals",
+  "projectId": "demo",
+  "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "at": "2026-12-30T12:00:00+01:00",
+  "config": {
+    "declaredCapabilities": [
+      "N0"
+    ]
+  },
+  "events": [],
+  "docs": {
+    "README.md": "## Standard documentale\n| Campo | Valore |\n|---|---|\n| Identificativo progetto | demo |\n| Standard | PMDS |\n| Versione standard | 0.2 |\n| Profilo di scambio | markdown-git |\n| Versione profilo | 1 |\n| Lingua | it |\n\n## Fonti ufficiali\n| Ruolo | Documento | Namespace | Sezione | Competenza |\n|---|---|---|---|---|\n| roadmap | [R](roadmap.md) | default | Record roadmap | advancement |\n| decisions | [D](decisions.md) | default | Record decisioni | decision |\n| status | [S](STATUS.md) | default | Checkpoint | checkpoint |\n| issue_links | [R](roadmap.md) | default | Associazioni Issue | issue_links |\n\n## Capacità richieste\n| Capacità | Ambito | Necessaria |\n|---|---|---|\n| E9 | project | true |",
+    "roadmap.md": "## Record roadmap\n| ID | Titolo | Tipo | Stato | Genitore | Dipende da |\n|---|---|---|---|---|---|\n| M | Milestone | milestone | in_progress | | |\n| A | Primo | task | completed | M | |\n| B | Secondo | task | planned | M | A |\n\n## Associazioni Issue\n| ID | Attività | Repository | Issue | Ambito |\n|---|---|---|---|---|\n| L1 | A | example/repo | 01 | |",
+    "decisions.md": "## Record decisioni\n| ID | Titolo | Tipo | Stato | Contenuto | Data | Autorità |\n|---|---|---|---|---|---|---|\n| D | Decisione | decision | approved | Test | 2026-12-30 | Responsabile |\n",
+    "STATUS.md": "## Checkpoint\n| Campo | Valore |\n|---|---|\n| Data | 2026-12-30 |\n| Baseline | SHA sintetico |\n| Attività correnti | B |\n| Prossimo punto di ripresa | B |\n"
+  }
+}
