@@ -29,10 +29,22 @@ check('B00 N0 genuine corpus',()=>{
 });
 for(const [id,valid,code] of [['G01',true,null],['G03',false,'RECORD_INVALID'],['G05',true,null],
   ['G06',true,null],['G07',false,'SECTION_AMBIGUOUS'],['G08',false,'RECORD_INVALID'],
-  ['G10',false,'ALIAS_COLLISION'],['G11',true,'FIELD_UNKNOWN']]){
+  ['G10',false,'ALIAS_COLLISION'],['G11',true,null]]){
   check('corpus '+id,()=>{const r=run(scenario(id));ensure(r,valid);
     if(code)assert(r.diagnostics.some(x=>x.code===code),id+' missing '+code);});
 }
+check('unknown extra table column is retained without inference',()=>{
+  const x=scenario('B00');
+  x.docs['roadmap.md']=x.docs['roadmap.md']
+    .replaceAll('Genitore | Dipende da |','Genitore | Dipende da | X |')
+    .replaceAll('---|---|---|---|---|---|','---|---|---|---|---|---|---|')
+    .replaceAll('in_progress | | |','in_progress | | | note |')
+    .replaceAll('completed | M | |','completed | M | | note |')
+    .replaceAll('planned | M | A |','planned | M | A | note |');
+  const r=run(x);ensure(r,true);
+  assert(r.diagnostics.some(d=>d.code==='FIELD_UNKNOWN'));
+  assert.equal(r.records.get('demo:default:A').extra.x,'note');
+});
 check('explicit version separation',()=>{
   let x=scenario('B00');x.docs['README.md']=x.docs['README.md'].replace('Versione standard | 0.2','Versione standard | 0.3');
   ensure(run(x),false);assert(run(x).diagnostics.some(d=>d.code==='VERSION_UNSUPPORTED'));
