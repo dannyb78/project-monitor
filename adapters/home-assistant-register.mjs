@@ -1,6 +1,17 @@
 // Temporary, isolated register interpreter. No private source data embedded.
 const header=['ID','ID originali','Intervento','Responsabile','Priorità','Beneficio','Rischio','Impegno','Tipo','Nuovo HW','Stato','Dipendenze','Accettazione / note'];
 const states=new Map([['completata','completed'],['da avviare','planned'],['da pianificare','planned'],['da collaudare','in_review'],['rinviata','deferred'],['sospesa','suspended'],['in implementazione','in_progress'],['in collaudo','in_review']]);
+export function normalizeHomeAssistantState(raw){
+ const s=raw.trim().toLowerCase();
+ if(states.has(s))return states.get(s);
+ if(/^da (valutare|progettare|analizzare|definire|approfondire)(?:$|[ ,;])/.test(s))return 'planned';
+ if(/^da verificare$/.test(s))return 'in_review';
+ if(/^bloccata(?:$| da )/.test(s))return 'blocked';
+ if(/^parziale:/.test(s))return 'in_progress';
+ if(/^implementata(?:$|[ ;])/.test(s)&&/collaud[oi]|osservazione funzionale residua/.test(s))return 'in_review';
+ if(/^completata \(s\d+, \d{2}\/\d{2}\/\d{4}\)$/.test(s))return 'completed';
+ return 'unknown';
+}
 function cells(line){return line.trim().slice(1,-1).split(/(?<!\\)\|/).map(x=>x.trim().replace(/\\\|/g,'|'))}
 export function parseHomeAssistantRegister(markdown){
  if(typeof markdown!=='string')throw Error('Registro non valido');
@@ -16,7 +27,7 @@ export function parseHomeAssistantRegister(markdown){
   if(c.length!==header.length||! /^(B|M)\d+$/.test(c[0])||!c[2]||!c[10])throw Error('Riga registro non valida: '+(index+1));
   if(seen.has(c[0]))throw Error('ID gruppo duplicato');seen.add(c[0]);
   const [id,originalsRaw,name,responsible,priority,benefit,risk,effort,type,hardware,statusRaw,dependenciesRaw,acceptanceRaw]=c;
-  const state=states.get(statusRaw.toLowerCase())??'unknown';
+  const state=normalizeHomeAssistantState(statusRaw);
   if(state==='unknown')warnings.push({id,code:'unmapped_state',line:index+1});
   records.push({id,phaseId:phase.id,originalsRaw,name,responsible,priority,benefit,risk,effort,type,hardware,statusRaw,state,dependenciesRaw,acceptanceRaw,line:index+1});
  }
