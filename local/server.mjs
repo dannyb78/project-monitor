@@ -28,7 +28,7 @@ export async function createLocalServer({publicRoot,privateRoot,port=8765,projec
    }
    if(serveStatic&&req.method==='GET'){
     const asset=await readStatic(pub,req.url);
-    if(asset){res.writeHead(200,{'Content-Type':asset.type,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Cross-Origin-Resource-Policy':'same-origin','Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"});return res.end(asset.body)}
+    if(asset){res.writeHead(200,{'Content-Type':asset.type,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Cross-Origin-Resource-Policy':'same-origin','Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; connect-src 'self' https://api.github.com https://raw.githubusercontent.com; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"});return res.end(asset.body)}
    }
    if(req.method!=='GET')return send(405,{error:'Metodo non consentito'});
    return send(404,{error:'Risorsa non disponibile'});
