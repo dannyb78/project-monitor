@@ -1,6 +1,7 @@
 import {fileURLToPath} from 'node:url';
 import {readPrivateConfig} from './config.mjs';
 import {createPrivateProject} from './private-project.mjs';
+import {createLocalSession} from './session.mjs';
 import {createLocalServer} from './server.mjs';
 async function secret(){
  if(!process.stdin.isTTY||!process.stdout.isTTY)throw Error('Terminale interattivo richiesto');
@@ -24,7 +25,9 @@ try{
   const {sources,...identity}=p;
   projects.push(await createPrivateProject({...cfg,identity,sources,token:await secret()}));
  }
- const server=await createLocalServer({...cfg,projects});
+ const session=createLocalSession();
+ const server=await createLocalServer({...cfg,projects,session});
+ console.log('Codice monouso locale (5 minuti): '+session.code);
  console.log('Servizio locale: http://127.0.0.1:8765/api/health');
  process.once('SIGINT',()=>server.close());
 }catch{console.error('Avvio locale non riuscito o annullato');process.exitCode=1}

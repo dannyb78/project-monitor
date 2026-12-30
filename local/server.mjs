@@ -2,7 +2,7 @@ import {readStatic} from './static.mjs';
 import http from 'node:http';
 import { realpath, stat } from 'node:fs/promises';
 import { relative, isAbsolute, sep } from 'node:path';
-export async function createLocalServer({publicRoot,privateRoot,port=8765,projects=[],serveStatic=false}) {
+export async function createLocalServer({publicRoot,privateRoot,port=8765,projects=[],serveStatic=false,session=null}) {
  const pub=await realpath(publicRoot), priv=await realpath(privateRoot);
  const inside=(a,b)=>{const r=relative(a,b);return r===''||(!isAbsolute(r)&&r!=='..'&&!r.startsWith('..'+sep))};
  if(inside(pub,priv)||inside(priv,pub)||!(await stat(pub)).isDirectory()||!(await stat(priv)).isDirectory())throw Error('Directory non isolate');
@@ -12,11 +12,21 @@ export async function createLocalServer({publicRoot,privateRoot,port=8765,projec
   registry.set(p.id,{load:p.load,refresh:p.refresh});
  }
  const server=http.createServer(async(req,res)=>{
-  const send=(status,body)=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Cross-Origin-Resource-Policy':'same-origin','Content-Security-Policy':"default-src 'none'; frame-ancestors 'none'"});res.end(JSON.stringify(body))};
+  const send=(status,body,extra={})=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Cross-Origin-Resource-Policy':'same-origin','Content-Security-Policy':"default-src 'none'; frame-ancestors 'none'",...extra});res.end(JSON.stringify(body))};
   const host=`127.0.0.1:${server.address().port}`, origin=`http://${host}`;
   if(req.headers.host!==host|| (req.headers.origin!==undefined&&req.headers.origin!==origin)||['cross-site','same-site'].includes(req.headers['sec-fetch-site']))return send(403,{error:'Accesso negato'});
   try{
    if(req.method==='GET'&&req.url==='/api/health')return send(200,{status:'ok'});
+   if(req.url==='/api/session'&&req.method==='POST'){
+    if(!session||req.headers.origin!==origin||req.headers['x-pm-local']!=='session'||req.headers['content-type']!=='text/plain'||req.headers['transfer-encoding']||Number(req.headers['content-length'])!==64)return send(403,{error:'Accesso negato'});
+    let code='';for await(const chunk of req){code+=chunk.toString('utf8');if(code.length>64)return send(403,{error:'Accesso negato'})}
+    const value=session.exchange(code);if(!value)return send(403,{error:'Accesso negato'});
+    return send(200,{status:'ok'},{'Set-Cookie':'pm_session='+value+'; HttpOnly; SameSite=Strict; Path=/api'});
+   }
+   if(req.url==='/api/projects'||req.url.startsWith('/api/projects/')){
+    const cookies=(req.headers.cookie||'').split(';').map(x=>x.trim()).filter(x=>x.startsWith('pm_session='));
+    if(cookies.length!==1||!session?.valid(cookies[0].slice(11)))return send(403,{error:'Accesso negato'});
+   }
    if(req.method==='GET'&&req.url==='/api/projects'&&registry.size)return send(200,{projects:[...registry.keys()].map(id=>({id}))});
    const match=/^\/api\/projects\/([a-z0-9][a-z0-9-]*)\/(snapshot|refresh)$/.exec(req.url);
    const p=match&&registry.get(match[1]);
@@ -34,5 +44,5 @@ export async function createLocalServer({publicRoot,privateRoot,port=8765,projec
    return send(404,{error:'Risorsa non disponibile'});
   }catch{return send(503,{error:'Operazione locale non riuscita'})}
  });
- await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(port,'127.0.0.1',resolve)});return server;
+ await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(port,'127.0.0.1',resolve)});server.once('close',()=>session?.revoke());return server;
 }
