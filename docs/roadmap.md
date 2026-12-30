@@ -38,11 +38,11 @@ Il percorso METODO comprende standard storico v0.5, metodo generale, piloti e sp
 | PM02.02 | Affidabilità e ottimizzazione della sincronizzazione | task | completed | v0.6 | PM02.01 | PM02 | high | accepted_with_reservations | [Rapporto](piani/pm02.02.md) |
 | PM02.03 | Associazione esplicita priorità e Issue | task | suspended | v0.6 | PM02.01 | PM02 | medium | not_submitted | [Rapporto](piani/pm02.01-d.md) |
 | PM03.01 | Leggibilità diagnostica | task | planned | v0.6 | PM02.01 | PM03 | low | not_submitted | [Rapporto](piani/pm02.01-d.md) |
-| v0.7 | Integrazione Home Assistant | milestone | in_progress | — | PM00.05 | PM00 | Non determinabile | not_submitted | [Registro decisioni](decisions.md) |
+| v0.7 | Integrazione Home Assistant | milestone | completed | — | PM00.05 | PM00 | Non determinabile | accepted_with_reservations | [Chiusura D35](piani/pm02.04-d35-closure.md) |
 | v0.8 | Audit e panoramica aggregata | milestone | planned | — | v0.6 | PM00 | Non determinabile | not_submitted | — |
 | v0.9 | Consolidamento e regressioni | milestone | planned | — | v0.8 | PM00 | Non determinabile | not_submitted | — |
 | v1.0 | Prima release stabile e riutilizzabile | milestone | planned | — | v0.9 | PM00 | Non determinabile | not_submitted | — |
-| PM02.04 | Integrazione pilota Home Assistant | task | completed | v0.7 | PM00.05 | PM02 | high | accepted_with_reservations | [Accettazione D31](piani/pm02.04-d31.md) |
+| PM02.04 | Integrazione pilota Home Assistant | task | completed | v0.7 | PM00.05 | PM02 | high | accepted_with_reservations | [Chiusura D35](piani/pm02.04-d35-closure.md) |
 | PM02.04.A | Accessibilità e sicurezza | task | completed | PM02.04 | PM00.05 | PM02 | Non determinabile | accepted_with_reservations | [Accettazione D31](piani/pm02.04-d31.md) |
 | PM02.04.B | Compatibilità documentale | task | completed | PM02.04 | PM02.04.A | PM02 | Non determinabile | accepted_with_reservations | [Accettazione D31](piani/pm02.04-d31.md) |
 | PM02.04.C | Integrazione minima reversibile | task | completed | PM02.04 | PM02.04.B | PM02 | Non determinabile | accepted_with_reservations | [Accettazione D31](piani/pm02.04-d31.md) |
@@ -65,3 +65,5 @@ Il percorso METODO comprende standard storico v0.5, metodo generale, piloti e sp
 - D34: A–F HA00 accettati con riserve; integrazione documentale privata autorizzata a HA00. PM00.07 resta aperta fino al riscontro; altri percorsi sospesi.
 
 - Riscontro D34: mandato HA00 chiuso con riserve sulla base del rapporto conclusivo; ulteriori adozioni esterne rinviate, non completate. Nessuna ripresa automatica dei percorsi sospesi.
+
+- Chiusura D35 successiva al mandato preparatorio: [PR #4](https://github.com/dannyb78/project-monitor/pull/4) integrata e Pages riuscito in main `9541ce2`; collaudo funzionale riferito positivo, riserve residue accettate. Le indicazioni storiche di sospensione e di assenza di autorizzazione precedente descrivono le fasi anteriori, non lo stato corrente. PM02.03, PM01.03 e PM03 non riattivate. [Rapporto](piani/pm02.04-d35-closure.md).
