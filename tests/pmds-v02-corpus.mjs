@@ -66,7 +66,13 @@ for(const id of ids){
  const d={sha:x.sha,at:x.at,docs:structuredClone(x.documents)},p={id:x.projectId,...x.config},opts={};
  const raw=interpretV02(d,p),[a,b]=x.events;
  let kind='original';
- if(supplements.includes(id)){kind='supplement';supplement(id,d,x.events);}
+ if(supplements.includes(id)){
+  kind='supplement';supplement(id,d,x.events);
+  const frozen=JSON.parse(readFileSync(new URL('../../../piani/pm02.05-d40-fixtures/normalized/'+id+'.json',root),'utf8'));
+  assert.equal(frozen.scenarioId,id);
+  assert.deepEqual(d.docs,frozen.docs,id+' materialized normalization drift');
+  assert.deepEqual(x.events,frozen.events,id+' event provenance');
+}
  else if(flow.includes(id))kind='flow';
  else if(['CT-ORG-01','A05','G02'].includes(id))kind='reserve';
  else if(x.events.length)kind='event';
