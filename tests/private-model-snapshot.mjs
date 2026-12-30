@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+const ctx=vm.createContext({});
+vm.runInContext(readFileSync(new URL('../core/model.js',import.meta.url),'utf8'),ctx);
+const p={id:'synthetic',repository:'example/test',branch:'main',sources:[{path:'docs/a.md'}]};
+const sha='a'.repeat(40),at='2026-01-01T00:00:00Z';
+const d={schemaVersion:1,kind:'private-documents',sha,at,documentsAt:at,identity:{projectId:p.id,repository:p.repository,branch:p.branch},docs:{'docs/a.md':'Synthetic'},sourceResults:{'docs/a.md':{revision:sha,status:'acquired'}},availability:{issues:'not_acquired',prs:'not_acquired'}};
+assert.equal(ctx.validatePrivateSnapshot(d,p),d);
+for(const bad of [{...d,issues:[]},{...d,identity:{...d.identity,branch:'other'}},{...d,sourceResults:{'docs/a.md':{revision:'b'.repeat(40),status:'acquired'}}},{...d,docs:{...d.docs,'extra.md':'extra'}},{...d,availability:{issues:'acquired',prs:'not_acquired'}}])assert.throws(()=>ctx.validatePrivateSnapshot(bad,p),/privato/);
+assert.throws(()=>ctx.validateSnapshot(d,p),/snapshot/);
+console.log('PASS private model snapshot: identity, revision, allowlist, availability, public isolation');

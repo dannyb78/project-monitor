@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {createLocalSession} from '../local/session.mjs';
+let time=1000;
+const opts={now:()=>time,codeLifetime:100,sessionLifetime:500};
+const a=createLocalSession(opts),b=createLocalSession(opts),code=a.code;
+assert.match(code,/^[a-f0-9]{64}$/);assert.notEqual(code,b.code);
+assert.equal(a.exchange('wrong'),null);assert.equal(a.exchange(b.code),null);
+const session=a.exchange(code);assert.match(session,/^[a-f0-9]{64}$/);assert.notEqual(session,code);
+assert.equal(a.code,null);assert.equal(a.exchange(code),null);
+assert.equal(a.valid(session),true);assert.equal(b.valid(session),false);assert.equal(a.valid(code),false);
+time+=100;assert.equal(b.exchange(b.code),null);assert.equal(a.valid(session),true);
+time+=400;assert.equal(a.valid(session),false);
+const c=createLocalSession(opts),s=c.exchange(c.code);c.revoke();assert.equal(c.valid(s),false);
+console.log('PASS local session: random secrets, single use, expiration, isolation, revocation');

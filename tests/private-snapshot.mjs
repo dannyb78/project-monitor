@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {createPrivateAcquirer} from '../local/private-snapshot.mjs';
+const a='a'.repeat(40),b='b'.repeat(40);
+let heads=0,reads=0,revision=a,changed=false,fail=false;
+const reader={async head(){heads++;return {sha:changed&&heads%2===0?b:revision}},async document(path,sha){reads++;assert.equal(sha,revision);if(fail)throw Error('HTTP 404');return 'synthetic '+path}};
+const config={reader,projectId:'synthetic',repository:'example/private',branch:'master',sources:['docs/a.md','docs/b.md']};
+const acquire=createPrivateAcquirer(config);
+const first=await acquire();assert.equal(heads,2);assert.equal(reads,2);assert.equal(first.sha,a);assert.equal(first.sourceResults['docs/a.md'].revision,a);assert.equal(first.availability.issues,'not_acquired');assert.equal(first.availability.prs,'not_acquired');
+const second=await acquire(first);assert.equal(heads,3);assert.equal(reads,2);assert.equal(second.documentsAt,first.documentsAt);
+revision=b;const third=await acquire(second);assert.equal(reads,4);assert.equal(third.sha,b);
+const original=JSON.stringify(third);revision=a;fail=true;await assert.rejects(acquire(third),/404/);assert.equal(JSON.stringify(third),original);fail=false;
+heads=0;changed=true;await assert.rejects(acquire(third),/Branch cambiato/);assert.equal(JSON.stringify(third),original);changed=false;
+const empty=createPrivateAcquirer({...config,reader:{head:async()=>({sha:a}),document:async()=>''}});await assert.rejects(empty(),/Fonte obbligatoria/);
+const other=createPrivateAcquirer({...config,projectId:'other'});reads=0;await other(first);assert.equal(reads,2);
+console.log('PASS private snapshot: pinned sources, reuse, head change, failure, project isolation, explicit unavailable lists');

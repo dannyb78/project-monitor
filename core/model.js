@@ -27,3 +27,15 @@ function validateModel(m){
  if(m.mode==='pmds'&&m.edges.some(e=>!m.records.has(e[0])||!m.records.has(e[1])))throw Error('Relazione PMDS non valida');
  return m;
 }
+
+// Explicit local-only contract; public snapshot validation remains unchanged.
+function validatePrivateSnapshot(d,p){
+ const fail=()=>{throw Error('Formato snapshot privato non valido')};
+ if(!d||d.schemaVersion!==1||d.kind!=='private-documents'||!/^[a-f0-9]{40}$/.test(d.sha)||!Number.isFinite(Date.parse(d.at))||!Number.isFinite(Date.parse(d.documentsAt))||Date.parse(d.documentsAt)>Date.parse(d.at))fail();
+ const identity={projectId:p.id,repository:p.repository,branch:p.branch};
+ if(!Object.entries(identity).every(([k,v])=>d.identity?.[k]===v)||d.availability?.issues!=='not_acquired'||d.availability?.prs!=='not_acquired'||Object.hasOwn(d,'issues')||Object.hasOwn(d,'prs'))fail();
+ const paths=p.sources.map(s=>s.path);
+ if(!paths.length||new Set(paths).size!==paths.length||!d.docs||!d.sourceResults||Object.keys(d.docs).length!==paths.length||Object.keys(d.sourceResults).length!==paths.length)fail();
+ for(const path of paths)if(!Object.hasOwn(d.docs,path)||typeof d.docs[path]!=='string'||!d.docs[path].trim()||!Object.hasOwn(d.sourceResults,path)||d.sourceResults[path]?.revision!==d.sha||d.sourceResults[path]?.status!=='acquired')fail();
+ return d;
+}
