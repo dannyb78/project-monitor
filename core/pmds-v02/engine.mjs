@@ -299,6 +299,10 @@ function processCandidate(snapshot,project,options={}){
       if(f.qualification&&!['declared','inferred','potential','excluded'].includes(f.qualification))throw Error('RECORD_INVALID');
       if(f.qualification==='inferred'&&(!f.origin||!f.rule))throw Error('RECORD_INVALID');
       checkDate(f.valid_from);checkDate(f.valid_until);
+      if(f.valid_from&&f.valid_until&&
+        ((f.valid_from.length===10&&f.valid_until.length===10&&f.valid_from>f.valid_until)||
+         (f.valid_from.includes('T')&&f.valid_until.includes('T')&&Date.parse(f.valid_from)>Date.parse(f.valid_until))))
+        throw Error('RECORD_INVALID');
       const tuple=[a.key,f.predicate,b.key,f.scope||null,f.valid_from||null,f.valid_until||null,f.qualification||'declared'].join('|');
       if(relationTuples.has(tuple)){report('RELATION_DUPLICATE','warning',{path:s.path,line:row.line});continue;}
       relationTuples.add(tuple);
@@ -307,6 +311,23 @@ function processCandidate(snapshot,project,options={}){
         effective:relationEffective(f.valid_from||null,f.valid_until||null,snapshot.at),
         origin:f.origin||null,rule:f.rule||null,sourceRef:{path:s.path,line:row.line,revision}});
     }catch(e){fail(e,{path:s.path,line:row.line});}}
+    // The E2 consolidation graph is not a hierarchy and never computes an
+    // aggregate, but its explicit directed cycles are structurally invalid.
+    const consolidationGraph=new Map();
+    for(const rel of result.relations)if(rel.predicate==='consolidates'&&
+      rel.source.resolved&&rel.target.resolved){
+      if(!consolidationGraph.has(rel.source.key))consolidationGraph.set(rel.source.key,[]);
+      consolidationGraph.get(rel.source.key).push(rel.target.key);
+    }
+    const visiting=new Set(),visited=new Set();
+    function visitConsolidation(key){
+      if(visiting.has(key)){report('CONSOLIDATION_CYCLE','error',{record:key});return;}
+      if(visited.has(key))return;
+      visiting.add(key);
+      for(const to of consolidationGraph.get(key)||[])visitConsolidation(to);
+      visiting.delete(key);visited.add(key);
+    }
+    for(const key of consolidationGraph.keys())visitConsolidation(key);
     // E9 links and direct Issue priority never create or modify task records.
     const issueTuples=new Set(),issuePriorityKeys=new Set();
     for(const {s,row} of rowsByRole('issue_links')){const f=row.fields;try{
