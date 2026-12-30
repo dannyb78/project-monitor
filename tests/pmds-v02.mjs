@@ -114,7 +114,7 @@ const read=async p=>base.docs[p];
 const data=await acquireV02Documents({sha:base.sha,project:config,read});
 check('allowlisted single-SHA acquisition',()=>{assert.equal(Object.keys(data.docs).length,4);
   assert(Object.values(data.sourceResults).every(x=>x.revision===base.sha&&x.status==='acquired'));
-  ensure(interpretV02({sha:base.sha,at:base.at,...data},config.pmds02),true);
+  ensure(interpretV02({sha:base.sha,at:base.at,...data},{...config.pmds02,id:config.id}),true);
 });
 const denied={...config,pmds02:{...config.pmds02,allowedPaths:['README.md']}};
 await assert.rejects(acquireV02Documents({sha:base.sha,project:denied,read}),/PATH_INVALID/);
