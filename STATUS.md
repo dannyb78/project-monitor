@@ -8,7 +8,7 @@
 | Baseline applicativa | main 39a77521254997aff0157256549af46395ddf158 |
 | Contratto sperimentale | [PMDS v0.1](https://github.com/dannyb78/project-monitor/blob/751dcea6749411aebf306661d313c538315664a3/docs/standards/pmds-v0.1.md) |
 | Ultimo blocco | PM00.06 completata, accettata con riserve D28 e integrata D29 (PR #3) |
-| Prossimo punto di ripresa | D34: pilota metodologico HA00 concluso con riserve; attendere disposizione PM00/Daniele per ripresa dei percorsi sospesi |
+| Prossimo punto di ripresa | D35: ripresa esclusiva PM02.04 I01.1–I03; altri percorsi sospesi |
 | Criticità | Causa storica HTTP 403 ignota; riduzione non misurata su traffico reale prolungato; fallback senza Web Locks non atomico, nessun coordinamento fra dispositivi; priorità Issue non associate, leggibilità diagnostica; tracciabilità SD e catalogo V incompleti |
 | Autorizzazioni pendenti | Ratifica definitiva, implementazione v0.2, integrazione/pubblicazione pilota privato e adeguamenti esterni non autorizzati |
 
@@ -40,3 +40,5 @@
 - D34: [mandato di integrazione documentale HA00](docs/piani/pm00.07-d34.md). Nessuna modifica esterna eseguita da PM00.
 
 - Riscontro D34: integrazione privata riferita positiva da HA00, mandato metodologico chiuso con riserve; nessuna verifica indipendente PM00. Ulteriori piloti rinviati.
+
+- D35: [ripresa preparazione PM02.04](docs/piani/pm02.04-d35.md); nessun merge o pubblicazione autorizzati.
