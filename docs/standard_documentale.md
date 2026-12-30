@@ -14,3 +14,6 @@ Verificare baseline e mandato prima dei blocchi. Master coordina e consolida dec
 
 ## Riservatezza e conformità
 Portale pubblico; solo fonti pubbliche autorizzate. Nessun dato interno di repository privato. Obiettivo conformità nativa nel perimetro testato; L2/L3 non dichiarati. Tracciare deroghe, diagnostica e verifiche; SD/V e fixture ancora da completare. PM00.03 è collaudo preliminare riferito, non accettazione completa. Adeguamenti successivi e nuove versioni richiedono ratifica.
+
+## Sperimentazione metodologica locale
+D23–D25 ammettono S09 alla sperimentazione, non ratificano PMDS v0.2. Percorso METODO distinto dalle milestone software; v0.5 conserva ID storico. Una sola gerarchia primaria, dipendenze trasversali esplicite. I criteri dei traguardi sono nella roadmap; le verifiche di revisione nei rapporti competenti. Non introdurre nuovi campi obbligatori o sintassi v0.2. Le facoltà sono nei mandati e nelle decisioni, non inferite dagli stati. In caso di conflitto segnalare fonte e revisione, non risolvere automaticamente.
