@@ -1,3 +1,4 @@
+import {aggregateHomeAssistant} from './home-assistant-aggregation.mjs';
 import {parseHomeAssistantRegister} from './home-assistant-register.mjs';
 import {reconcileOriginals} from './home-assistant-originals.mjs';
 import {interpretDependencies} from './home-assistant-dependencies.mjs';
@@ -24,6 +25,8 @@ export function interpret(d,project){
  }
  for(const e of dep.relations){const from=key('intervention',e.from),to=key('intervention',e.to);if(e.kind==='dependency'){edges.push([to,from,'prerequisito']);(blockers[from]??=[]).push(to)}else edges.push([from,to,'riferimento'])}
  const nodes=[...records.values()].map((r,i)=>[r.id,r.name,r.type,r.state,r.url,100+180*(i%5),70+100*Math.floor(i/5)]);
+ const activitySummary=aggregateHomeAssistant(p.records);
+ const phaseSummaries=Object.fromEntries(p.phases.map(f=>[key('phase',f.id),aggregateHomeAssistant(p.records.filter(r=>r.phaseId===f.id))]));
  const diagnostics=[...p.warnings,...o.warnings,...dep.warnings];
- return {mode:'pmds',records,children,edges,nodes,groups,groupLabels,milestones:roots.map(k=>[k,records.get(k).name,records.get(k).state]),defaultGroup:'overview',defaultSelection:roots[0],evidence,blockers,issues:[],prs:[],availability:d.availability,priorities:{},warnings:diagnostics.map(x=>x.code+' · '+(x.id??x.groupId??'')),diagnostics,release:'Non rilevata',releaseLabel:'Release documentata',phase:'Non determinabile',checkpoint:[],sourceList:[],aggregations:{},dependencyNotes:dep.notes};
+ return {mode:'pmds',records,children,edges,nodes,groups,groupLabels,milestones:roots.map(k=>[k,records.get(k).name,records.get(k).state]),defaultGroup:'overview',defaultSelection:roots[0],evidence,blockers,issues:[],prs:[],availability:d.availability,priorities:{},warnings:diagnostics.map(x=>x.code+' · '+(x.id??x.groupId??'')),diagnostics,release:'Non rilevata',releaseLabel:'Release documentata',phase:'Non determinabile',checkpoint:[],sourceList:[],aggregations:{},activitySummary,phaseSummaries,dependencyNotes:dep.notes};
 }
