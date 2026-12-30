@@ -1,0 +1,16 @@
+{
+  "scenarioId": "C04",
+  "diagnosticsExpected": [
+    {
+      "code": "CONDITION_UNKNOWN",
+      "severity": "warning"
+    }
+  ],
+  "candidatePromotion": "promote_with_warning",
+  "semanticAssertions": "scope x does not satisfy y",
+  "sourceRefs": [
+    "C04"
+  ],
+  "oracleStatus": "candidate; some cases require simulated reader, sync, UI or policy harness",
+  "executed": false
+}

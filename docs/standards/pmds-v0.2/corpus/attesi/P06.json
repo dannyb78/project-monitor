@@ -1,0 +1,16 @@
+{
+  "scenarioId": "P06",
+  "diagnosticsExpected": [
+    {
+      "code": "DECISION_SUPERSEDED_REFERENCE",
+      "severity": "warning"
+    }
+  ],
+  "candidatePromotion": "promote_with_warning",
+  "semanticAssertions": "operational superseded reference warning, historical reference allowed",
+  "sourceRefs": [
+    "P06"
+  ],
+  "oracleStatus": "candidate; some cases require simulated reader, sync, UI or policy harness",
+  "executed": false
+}

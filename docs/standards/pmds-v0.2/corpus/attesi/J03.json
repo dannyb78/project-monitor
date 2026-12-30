@@ -1,0 +1,16 @@
+{
+  "scenarioId": "J03",
+  "diagnosticsExpected": [
+    {
+      "code": "ISSUE_NOT_ACQUIRED",
+      "severity": "warning"
+    }
+  ],
+  "candidatePromotion": "promote_with_warning",
+  "semanticAssertions": "404 not proof nonexistent",
+  "sourceRefs": [
+    "J03"
+  ],
+  "oracleStatus": "candidate; some cases require simulated reader, sync, UI or policy harness",
+  "executed": false
+}

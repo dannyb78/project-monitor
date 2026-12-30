@@ -1,0 +1,8 @@
+{
+  "id": "FT03",
+  "originalCriterion": "extended pronouncements",
+  "fixture": "C05",
+  "materialization": "scenario-reference",
+  "expected": "as catalogued; requires reader execution",
+  "executed": false
+}

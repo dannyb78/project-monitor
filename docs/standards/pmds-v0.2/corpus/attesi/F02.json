@@ -1,0 +1,11 @@
+{
+  "scenarioId": "F02",
+  "diagnosticsExpected": [],
+  "candidatePromotion": "promote_or_not_applicable",
+  "semanticAssertions": "do not fetch ordinary out-of-root links",
+  "sourceRefs": [
+    "F02"
+  ],
+  "oracleStatus": "candidate; some cases require simulated reader, sync, UI or policy harness",
+  "executed": false
+}

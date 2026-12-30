@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "contractVersion",
+    "profileId",
+    "profileVersion",
+    "readerId",
+    "readerVersion",
+    "capabilities"
+  ],
+  "properties": {
+    "contractVersion": {
+      "const": "0.2"
+    },
+    "profileId": {
+      "const": "markdown-git"
+    },
+    "profileVersion": {
+      "const": "1"
+    },
+    "readerId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "readerVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "capabilityId",
+          "support",
+          "coverage",
+          "verificationReference",
+          "acquisitionScope",
+          "access",
+          "use",
+          "disclosure"
+        ],
+        "properties": {
+          "capabilityId": {
+            "enum": [
+              "N0",
+              "E1",
+              "E2",
+              "E3",
+              "E4",
+              "E5",
+              "E6",
+              "E7",
+              "E8",
+              "E9",
+              "E10"
+            ]
+          },
+          "support": {
+            "enum": [
+              "supported",
+              "partial",
+              "unsupported",
+              "not_evaluated"
+            ]
+          },
+          "coverage": {
+            "type": "object",
+            "required": [
+              "included",
+              "excluded"
+            ],
+            "properties": {
+              "included": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true
+              },
+              "excluded": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true
+              }
+            },
+            "additionalProperties": false
+          },
+          "verificationReference": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "acquisitionScope": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "const": "project"
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "path",
+                    "namespace",
+                    "section",
+                    "competence"
+                  ],
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "namespace": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "section": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "competence": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "access": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "use": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "disclosure": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

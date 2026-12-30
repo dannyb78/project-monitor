@@ -1,0 +1,9 @@
+{
+  "scenarioId": "CT-ORG-01",
+  "diagnosticsExpected": [],
+  "candidatePromotion": "promote",
+  "semanticAssertions": "Due linee, tre revisioni prodotto come configurazione distinta, no media arbitraria",
+  "sourceRefs": [],
+  "oracleStatus": "conceptual; workstream parent needs explicit v0.2 support",
+  "executed": false
+}

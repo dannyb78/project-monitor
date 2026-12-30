@@ -1,0 +1,16 @@
+{
+  "scenarioId": "C07",
+  "diagnosticsExpected": [
+    {
+      "code": "CONDITION_TYPE_INVALID",
+      "severity": "error"
+    }
+  ],
+  "candidatePromotion": "reject",
+  "semanticAssertions": "approved predicate incompatible with task",
+  "sourceRefs": [
+    "C07"
+  ],
+  "oracleStatus": "candidate; some cases require simulated reader, sync, UI or policy harness",
+  "executed": false
+}

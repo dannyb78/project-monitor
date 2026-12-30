@@ -1,0 +1,14 @@
+{
+  "scenarioId": "F01",
+  "diagnosticsExpected": [
+    {
+      "code": "PATH_INVALID",
+      "severity": "error"
+    }
+  ],
+  "candidatePromotion": "reject",
+  "semanticAssertions": "Zero richieste fuori root",
+  "sourceRefs": [],
+  "oracleStatus": "specified",
+  "executed": false
+}

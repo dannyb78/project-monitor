@@ -1,0 +1,16 @@
+{
+  "scenarioId": "V27",
+  "diagnosticsExpected": [
+    {
+      "code": "DECISION_SUPERSEDED_REFERENCE",
+      "severity": "warning"
+    }
+  ],
+  "candidatePromotion": "promote_with_warning",
+  "semanticAssertions": "Riferimento operativo a D2 superata da introdurre in scenario",
+  "sourceRefs": [
+    "V27"
+  ],
+  "oracleStatus": "advanced candidate",
+  "executed": false
+}

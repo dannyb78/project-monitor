@@ -1,0 +1,9 @@
+{
+  "scenarioId": "G06",
+  "diagnosticsExpected": [],
+  "candidatePromotion": "promote",
+  "semanticAssertions": "Sottosezione non dichiarata esclusa",
+  "sourceRefs": [],
+  "oracleStatus": "specified",
+  "executed": false
+}

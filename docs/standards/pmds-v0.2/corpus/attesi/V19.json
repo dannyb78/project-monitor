@@ -1,0 +1,16 @@
+{
+  "scenarioId": "V19",
+  "diagnosticsExpected": [
+    {
+      "code": "CONDITION_UNKNOWN",
+      "severity": "warning"
+    }
+  ],
+  "candidatePromotion": "promote_with_warning",
+  "semanticAssertions": "Narrazione senza attestazione strutturata è unknown",
+  "sourceRefs": [
+    "V19"
+  ],
+  "oracleStatus": "advanced candidate",
+  "executed": false
+}

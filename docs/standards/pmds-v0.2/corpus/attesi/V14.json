@@ -1,0 +1,16 @@
+{
+  "scenarioId": "V14",
+  "diagnosticsExpected": [
+    {
+      "code": "HIERARCHY_INVALID",
+      "severity": "error"
+    }
+  ],
+  "candidatePromotion": "reject",
+  "semanticAssertions": "Genitore multiplo",
+  "sourceRefs": [
+    "V14"
+  ],
+  "oracleStatus": "specified",
+  "executed": false
+}

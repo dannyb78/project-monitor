@@ -1,0 +1,16 @@
+{
+  "scenarioId": "V28",
+  "diagnosticsExpected": [
+    {
+      "code": "EVIDENCE_UNVERIFIABLE",
+      "severity": "warning"
+    }
+  ],
+  "candidatePromotion": "promote_with_warning",
+  "semanticAssertions": "Evidenza non acquisita non prova fallimento",
+  "sourceRefs": [
+    "V28"
+  ],
+  "oracleStatus": "advanced candidate",
+  "executed": false
+}

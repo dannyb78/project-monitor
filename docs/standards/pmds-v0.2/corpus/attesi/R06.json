@@ -1,0 +1,14 @@
+{
+  "scenarioId": "R06",
+  "diagnosticsExpected": [
+    {
+      "code": "RECORD_INVALID",
+      "severity": "error"
+    }
+  ],
+  "candidatePromotion": "reject",
+  "semanticAssertions": "parent non può essere E2",
+  "sourceRefs": [],
+  "oracleStatus": "advanced candidate",
+  "executed": false
+}

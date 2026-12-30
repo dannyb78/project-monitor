@@ -1,0 +1,9 @@
+{
+  "scenarioId": "J02",
+  "diagnosticsExpected": [],
+  "candidatePromotion": "promote",
+  "semanticAssertions": "Priorità diretta non crea task",
+  "sourceRefs": [],
+  "oracleStatus": "advanced candidate",
+  "executed": false
+}

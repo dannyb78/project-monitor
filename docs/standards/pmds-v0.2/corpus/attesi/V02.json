@@ -1,0 +1,16 @@
+{
+  "scenarioId": "V02",
+  "diagnosticsExpected": [
+    {
+      "code": "VERSION_UNSUPPORTED",
+      "severity": "critical"
+    }
+  ],
+  "candidatePromotion": "reject",
+  "semanticAssertions": "Versione non riconosciuta, no fallback",
+  "sourceRefs": [
+    "V02"
+  ],
+  "oracleStatus": "specified",
+  "executed": false
+}

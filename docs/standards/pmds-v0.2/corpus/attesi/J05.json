@@ -1,0 +1,11 @@
+{
+  "scenarioId": "J05",
+  "diagnosticsExpected": [],
+  "candidatePromotion": "promote_or_not_applicable",
+  "semanticAssertions": "scope omitted distinct from explicit",
+  "sourceRefs": [
+    "J05"
+  ],
+  "oracleStatus": "candidate; some cases require simulated reader, sync, UI or policy harness",
+  "executed": false
+}

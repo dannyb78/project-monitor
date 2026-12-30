@@ -1,0 +1,16 @@
+{
+  "scenarioId": "R01",
+  "diagnosticsExpected": [
+    {
+      "code": "HIERARCHY_INVALID",
+      "severity": "error"
+    }
+  ],
+  "candidatePromotion": "reject",
+  "semanticAssertions": "reject multiple parent",
+  "sourceRefs": [
+    "R01"
+  ],
+  "oracleStatus": "candidate; some cases require simulated reader, sync, UI or policy harness",
+  "executed": false
+}

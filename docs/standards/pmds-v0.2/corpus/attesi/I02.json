@@ -1,0 +1,16 @@
+{
+  "scenarioId": "I02",
+  "diagnosticsExpected": [
+    {
+      "code": "RECORD_INVALID",
+      "severity": "error"
+    }
+  ],
+  "candidatePromotion": "reject",
+  "semanticAssertions": "reject %-encoded ID",
+  "sourceRefs": [
+    "I02"
+  ],
+  "oracleStatus": "candidate; some cases require simulated reader, sync, UI or policy harness",
+  "executed": false
+}

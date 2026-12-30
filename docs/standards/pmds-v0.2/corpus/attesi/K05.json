@@ -1,0 +1,16 @@
+{
+  "scenarioId": "K05",
+  "diagnosticsExpected": [
+    {
+      "code": "PRIORITY_UNMAPPED",
+      "severity": "warning"
+    }
+  ],
+  "candidatePromotion": "promote_with_warning",
+  "semanticAssertions": "many-to-one mapping accepted, conflicting override invalid",
+  "sourceRefs": [
+    "K05"
+  ],
+  "oracleStatus": "candidate; some cases require simulated reader, sync, UI or policy harness",
+  "executed": false
+}

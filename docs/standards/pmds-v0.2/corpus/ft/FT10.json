@@ -1,0 +1,8 @@
+{
+  "id": "FT10",
+  "originalCriterion": "restricted access",
+  "fixture": "V31",
+  "materialization": "scenario-reference",
+  "expected": "as catalogued; requires reader execution",
+  "executed": false
+}

@@ -1,0 +1,16 @@
+{
+  "scenarioId": "R02",
+  "diagnosticsExpected": [
+    {
+      "code": "DEPENDENCY_CYCLE",
+      "severity": "error"
+    }
+  ],
+  "candidatePromotion": "reject",
+  "semanticAssertions": "reject self dependency",
+  "sourceRefs": [
+    "R02"
+  ],
+  "oracleStatus": "candidate; some cases require simulated reader, sync, UI or policy harness",
+  "executed": false
+}

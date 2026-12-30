@@ -1,0 +1,14 @@
+{
+  "scenarioId": "S01",
+  "diagnosticsExpected": [
+    {
+      "code": "RECORD_INVALID",
+      "severity": "error"
+    }
+  ],
+  "candidatePromotion": "retain_authorized_snapshot",
+  "semanticAssertions": "Acquisizione riuscita, interpretazione fallita",
+  "sourceRefs": [],
+  "oracleStatus": "state-machine scenario",
+  "executed": false
+}

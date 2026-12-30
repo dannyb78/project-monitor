@@ -1,0 +1,16 @@
+{
+  "scenarioId": "V20",
+  "diagnosticsExpected": [
+    {
+      "code": "CAPABILITY_LIMIT",
+      "severity": "error"
+    }
+  ],
+  "candidatePromotion": "reject",
+  "semanticAssertions": "Validatore E6 avanzato rinviato: non presentare controllo come implementato; preservare validatore storico v0.1",
+  "sourceRefs": [
+    "V20"
+  ],
+  "oracleStatus": "deferred first profile",
+  "executed": false
+}

@@ -1,0 +1,56 @@
+[
+  {
+    "a": "true",
+    "b": "true",
+    "and": "true",
+    "or": "true"
+  },
+  {
+    "a": "true",
+    "b": "false",
+    "and": "false",
+    "or": "true"
+  },
+  {
+    "a": "true",
+    "b": "unknown",
+    "and": "unknown",
+    "or": "true"
+  },
+  {
+    "a": "false",
+    "b": "true",
+    "and": "false",
+    "or": "true"
+  },
+  {
+    "a": "false",
+    "b": "false",
+    "and": "false",
+    "or": "false"
+  },
+  {
+    "a": "false",
+    "b": "unknown",
+    "and": "false",
+    "or": "unknown"
+  },
+  {
+    "a": "unknown",
+    "b": "true",
+    "and": "unknown",
+    "or": "true"
+  },
+  {
+    "a": "unknown",
+    "b": "false",
+    "and": "false",
+    "or": "unknown"
+  },
+  {
+    "a": "unknown",
+    "b": "unknown",
+    "and": "unknown",
+    "or": "unknown"
+  }
+]

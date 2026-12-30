@@ -1,0 +1,9 @@
+{
+  "scenarioId": "G11",
+  "diagnosticsExpected": [],
+  "candidatePromotion": "promote",
+  "semanticAssertions": "Narrazione fuori tabella non è record",
+  "sourceRefs": [],
+  "oracleStatus": "specified",
+  "executed": false
+}

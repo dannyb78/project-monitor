@@ -1,0 +1,16 @@
+{
+  "scenarioId": "V15",
+  "diagnosticsExpected": [
+    {
+      "code": "HIERARCHY_INVALID",
+      "severity": "error"
+    }
+  ],
+  "candidatePromotion": "reject",
+  "semanticAssertions": "Ciclo parent M-A",
+  "sourceRefs": [
+    "V15"
+  ],
+  "oracleStatus": "specified",
+  "executed": false
+}

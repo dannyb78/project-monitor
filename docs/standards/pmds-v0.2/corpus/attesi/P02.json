@@ -1,0 +1,16 @@
+{
+  "scenarioId": "P02",
+  "diagnosticsExpected": [
+    {
+      "code": "PRONOUNCEMENT_CONFLICT",
+      "severity": "error"
+    }
+  ],
+  "candidatePromotion": "reject",
+  "semanticAssertions": "conflicting pronouncements same key",
+  "sourceRefs": [
+    "P02"
+  ],
+  "oracleStatus": "candidate; some cases require simulated reader, sync, UI or policy harness",
+  "executed": false
+}

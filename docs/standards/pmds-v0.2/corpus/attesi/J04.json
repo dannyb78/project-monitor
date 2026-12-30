@@ -1,0 +1,14 @@
+{
+  "scenarioId": "J04",
+  "diagnosticsExpected": [
+    {
+      "code": "RECORD_INVALID",
+      "severity": "error"
+    }
+  ],
+  "candidatePromotion": "reject",
+  "semanticAssertions": "Issue con zero iniziale non valida",
+  "sourceRefs": [],
+  "oracleStatus": "advanced candidate",
+  "executed": false
+}

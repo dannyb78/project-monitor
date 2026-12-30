@@ -1,0 +1,8 @@
+{
+  "id": "FT02",
+  "originalCriterion": "delegated structured",
+  "fixture": "K01",
+  "materialization": "scenario-reference",
+  "expected": "as catalogued; requires reader execution",
+  "executed": false
+}

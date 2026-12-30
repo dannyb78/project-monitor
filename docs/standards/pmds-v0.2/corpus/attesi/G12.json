@@ -1,0 +1,16 @@
+{
+  "scenarioId": "G12",
+  "diagnosticsExpected": [
+    {
+      "code": "RECORD_INVALID",
+      "severity": "error"
+    }
+  ],
+  "candidatePromotion": "reject",
+  "semanticAssertions": "reject empty ID list tokens",
+  "sourceRefs": [
+    "G12"
+  ],
+  "oracleStatus": "candidate; some cases require simulated reader, sync, UI or policy harness",
+  "executed": false
+}

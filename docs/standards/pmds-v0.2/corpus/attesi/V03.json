@@ -1,0 +1,16 @@
+{
+  "scenarioId": "V03",
+  "diagnosticsExpected": [
+    {
+      "code": "REQUIRED_SOURCE_UNAVAILABLE",
+      "severity": "critical"
+    }
+  ],
+  "candidatePromotion": "reject",
+  "semanticAssertions": "Roadmap necessaria non acquisita",
+  "sourceRefs": [
+    "V03"
+  ],
+  "oracleStatus": "specified",
+  "executed": false
+}

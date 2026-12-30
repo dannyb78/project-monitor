@@ -1,0 +1,9 @@
+{
+  "scenarioId": "C01",
+  "diagnosticsExpected": [],
+  "candidatePromotion": "promote",
+  "semanticAssertions": "Tabella di verità trivalente completa in file separato",
+  "sourceRefs": [],
+  "oracleStatus": "formal oracle",
+  "executed": false
+}

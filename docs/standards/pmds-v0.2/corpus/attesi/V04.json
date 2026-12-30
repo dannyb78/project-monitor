@@ -1,0 +1,16 @@
+{
+  "scenarioId": "V04",
+  "diagnosticsExpected": [
+    {
+      "code": "DELEGATION_CYCLE",
+      "severity": "error"
+    }
+  ],
+  "candidatePromotion": "reject",
+  "semanticAssertions": "Delega riflessiva sulla stessa sezione; conflitto di competenza",
+  "sourceRefs": [
+    "V04"
+  ],
+  "oracleStatus": "requires full resolver",
+  "executed": false
+}

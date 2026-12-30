@@ -1,0 +1,16 @@
+{
+  "scenarioId": "V33",
+  "diagnosticsExpected": [
+    {
+      "code": "REVISION_INCONSISTENT",
+      "severity": "critical"
+    }
+  ],
+  "candidatePromotion": "reject",
+  "semanticAssertions": "Documenti acquisiti a due SHA diversi, non promuovere",
+  "sourceRefs": [
+    "V33"
+  ],
+  "oracleStatus": "acquisition scenario",
+  "executed": false
+}

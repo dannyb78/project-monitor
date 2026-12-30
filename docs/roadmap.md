@@ -26,7 +26,7 @@ Il percorso METODO comprende standard storico v0.5, metodo generale, piloti e sp
 | PM00.06 | Applicazione pilota del metodo a Project Monitor | task | completed | METODO | PM01.02.S06 | PM00 | Non determinabile | accepted_with_reservations | [Rapporto conclusivo F](piani/pm00.06-f.md) |
 | PM00.07 | Adozione progressiva nei progetti esterni (pilota HA00) | task | completed | METODO | PM00.06 | PM00 | Non determinabile | accepted_with_reservations | [D34](piani/pm00.07-d34.md) |
 | PM01.03 | Specifica tecnica versionata PMDS v0.2 | task | completed | METODO | PM01.02.S09 | PM01 | Non determinabile | accepted_with_reservations | [D37](piani/pm01.03-d37.md) |
-| PM01.04 | Preparazione export pubblico PMDS v0.2 | task | in_progress | METODO | PM01.03 | PM01 | Non determinabile | not_submitted | [D37](piani/pm01.03-d37.md) |
+| PM01.04 | Preparazione export pubblico PMDS v0.2 | task | completed | METODO | PM01.03 | PM01 | Non determinabile | accepted_with_reservations | [D39](piani/pm02.05-d39.md) |
 | v0.1-v0.3.1 | Prototipi grafici e roadmap gerarchica | milestone | completed | — | Non determinabile | PM00 | Non determinabile | unknown | [Roadmap precedente](https://github.com/dannyb78/project-monitor/blob/9c6ec1bfecd21ef4bac157dfa16897d55eabfd0d/docs/roadmap.md) |
 | v0.4.1 | Sincronizzazione e diagnostica | milestone | completed | — | v0.1-v0.3.1 | PM00 | Non determinabile | unknown | Roadmap storica |
 | v0.4.2 | Fondazione multiprogetto | milestone | completed | — | v0.4.1 | PM00 | Non determinabile | unknown | [Architettura v0.4.2](architecture.md) |
@@ -37,7 +37,7 @@ Il percorso METODO comprende standard storico v0.5, metodo generale, piloti e sp
 | PM02.01 | Interprete generico e automonitoraggio | task | completed | v0.6 | PM00.04 | PM02 | high | accepted_with_reservations | [Rapporto](piani/pm02.01-d.md) |
 | PM00.05 | Collaudo multiprogetto e valutazione sperimentale | task | completed | v0.6 | PM02.01 | PM00 | Non determinabile | accepted_with_reservations | [D12](decisions.md) |
 | PM02.02 | Affidabilità e ottimizzazione della sincronizzazione | task | completed | v0.6 | PM02.01 | PM02 | high | accepted_with_reservations | [Rapporto](piani/pm02.02.md) |
-| PM02.03 | Associazione esplicita priorità e Issue | task | suspended | v0.6 | PM02.01 | PM02 | medium | not_submitted | [Rapporto](piani/pm02.01-d.md) |
+| PM02.03 | Associazione esplicita priorità e Issue | task | suspended | v0.6 | PM02.01 | PM02 | medium | not_submitted | [D39: requisiti ricompresi in PM02.05](piani/pm02.05-d39.md) |
 | PM03.01 | Leggibilità diagnostica | task | planned | v0.6 | PM02.01 | PM03 | low | not_submitted | [Rapporto](piani/pm02.01-d.md) |
 | v0.7 | Integrazione Home Assistant | milestone | completed | — | PM00.05 | PM00 | Non determinabile | accepted_with_reservations | [Chiusura D35](piani/pm02.04-d35-closure.md) |
 | v0.8 | Audit e panoramica aggregata | milestone | planned | — | v0.6 | PM00 | Non determinabile | not_submitted | — |
@@ -48,7 +48,7 @@ Il percorso METODO comprende standard storico v0.5, metodo generale, piloti e sp
 | PM02.04.B | Compatibilità documentale | task | completed | PM02.04 | PM02.04.A | PM02 | Non determinabile | accepted_with_reservations | [Accettazione D31](piani/pm02.04-d31.md) |
 | PM02.04.C | Integrazione minima reversibile | task | completed | PM02.04 | PM02.04.B | PM02 | Non determinabile | accepted_with_reservations | [Accettazione D31](piani/pm02.04-d31.md) |
 | PM02.04.D | Collaudo e sincronizzazione | task | completed | PM02.04 | PM02.04.C | PM02 | Non determinabile | accepted_with_reservations | [Accettazione D31](piani/pm02.04-d31.md) |
-| PM02.05 | Evoluzione del motore secondo il contratto informativo | task | planned | v0.8 | PM01.03 | PM02 | Non determinabile | not_submitted | [Piano evolutivo](piani/evoluzione-metodo.md) |
+| PM02.05 | Evoluzione del motore secondo il contratto informativo | task | in_progress | v0.8 | PM01.04 | PM02 | Non determinabile | not_submitted | [D39](piani/pm02.05-d39.md) |
 | PM03.02 | Evoluzione delle viste di governo | task | planned | v0.8 | PM02.05 | PM03 | Non determinabile | not_submitted | [Piano evolutivo](piani/evoluzione-metodo.md) |
 | PM03.03 | Riepilogo immediato dei fronti aperti | task | planned | v0.8 | PM02.04 | PM03 | medium | not_submitted | [D36](piani/pm01.03-d36.md) |
 | PM03.04 | Icona progetto, favicon e identità grafica | task | planned | v0.8 | Nessuno | PM03 | low | not_submitted | [D36](piani/pm01.03-d36.md) |
@@ -74,3 +74,5 @@ Il percorso METODO comprende standard storico v0.5, metodo generale, piloti e sp
 - D36: PM01.03 ripresa esclusiva. PM03.03 da includere nella prossima versione applicativa pubblicata, anche prima del completamento di PM02.05; PM03.04 accorpare opportunisticamente a future modifiche grafiche, collocazione v0.8 indicativa non vincolante. Nessun mandato implementativo.
 
 - D37: ratifica normativa v0.2 e chiusura PM01.03 con riserve; PM01.04 unico mandato attivo, preparazione export senza pubblicazione. PMDS v0.1 operativo. Nessuna autorizzazione implementativa implicita.
+
+- D39: PM01.04 accettata con riserve; export pubblico soltanto, immutato; PM02.05 unico mandato attivo dopo verifica del consolidamento, con requisiti PM02.03 ricompresi (nessuna ripresa separata). V0.1 operativo, nessuna migrazione o autorizzazione al rilascio applicativo. PM03 resta pianificata; PM03.03 richiesto nella prossima versione applicativa. [Mandato](piani/pm02.05-d39.md).

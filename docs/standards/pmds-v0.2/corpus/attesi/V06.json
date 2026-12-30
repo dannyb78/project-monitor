@@ -1,0 +1,16 @@
+{
+  "scenarioId": "V06",
+  "diagnosticsExpected": [
+    {
+      "code": "OPTIONAL_SOURCE_UNAVAILABLE",
+      "severity": "warning"
+    }
+  ],
+  "candidatePromotion": "promote_with_warning",
+  "semanticAssertions": "Fonte facoltativa non acquisita",
+  "sourceRefs": [
+    "V06"
+  ],
+  "oracleStatus": "specified",
+  "executed": false
+}

@@ -1,0 +1,14 @@
+{
+  "scenarioId": "A02",
+  "diagnosticsExpected": [
+    {
+      "code": "ACCESS_UNCERTAIN",
+      "severity": "critical"
+    }
+  ],
+  "candidatePromotion": "suppress",
+  "semanticAssertions": "Ritorno da tab nascosta con sessione scaduta",
+  "sourceRefs": [],
+  "oracleStatus": "security scenario",
+  "executed": false
+}

@@ -1,0 +1,14 @@
+{
+  "scenarioId": "I04",
+  "diagnosticsExpected": [
+    {
+      "code": "MAPPING_COLLISION",
+      "severity": "error"
+    }
+  ],
+  "candidatePromotion": "reject",
+  "semanticAssertions": "Due ID originari distinti mappano sullo stesso canonico",
+  "sourceRefs": [],
+  "oracleStatus": "advanced candidate",
+  "executed": false
+}

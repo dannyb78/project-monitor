@@ -1,0 +1,8 @@
+{
+  "id": "FT04",
+  "originalCriterion": "namespaces",
+  "fixture": "I01",
+  "materialization": "scenario-reference",
+  "expected": "as catalogued; requires reader execution",
+  "executed": false
+}

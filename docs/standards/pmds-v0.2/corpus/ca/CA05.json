@@ -1,0 +1,8 @@
+{
+  "id": "CA05",
+  "originalCriterion": "namespace",
+  "fixture": "I01",
+  "materialization": "scenario-reference",
+  "expected": "verificare per livello di supporto dichiarato, non certificare senza esecuzione",
+  "executed": false
+}

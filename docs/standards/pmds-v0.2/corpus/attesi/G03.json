@@ -1,0 +1,14 @@
+{
+  "scenarioId": "G03",
+  "diagnosticsExpected": [
+    {
+      "code": "RECORD_INVALID",
+      "severity": "error"
+    }
+  ],
+  "candidatePromotion": "reject",
+  "semanticAssertions": "Pipe in code span non supportata nel primo profilo",
+  "sourceRefs": [],
+  "oracleStatus": "specified",
+  "executed": false
+}

@@ -1,0 +1,16 @@
+{
+  "scenarioId": "V29",
+  "diagnosticsExpected": [
+    {
+      "code": "DOCUMENTED_OBSERVED_DIVERGENCE",
+      "severity": "warning"
+    }
+  ],
+  "candidatePromotion": "promote_with_warning",
+  "semanticAssertions": "Stato documentato planned, osservato completed, conservare entrambi con fonte",
+  "sourceRefs": [
+    "V29"
+  ],
+  "oracleStatus": "advanced candidate",
+  "executed": false
+}

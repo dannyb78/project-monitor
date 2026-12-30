@@ -1,0 +1,16 @@
+{
+  "scenarioId": "A04",
+  "diagnosticsExpected": [
+    {
+      "code": "ACCESS_UNCERTAIN",
+      "severity": "critical"
+    }
+  ],
+  "candidatePromotion": "suppress",
+  "semanticAssertions": "no private unauthorized fetch",
+  "sourceRefs": [
+    "A04"
+  ],
+  "oracleStatus": "candidate; some cases require simulated reader, sync, UI or policy harness",
+  "executed": false
+}

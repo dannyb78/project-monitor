@@ -1,0 +1,21 @@
+{
+  "scenarioId": "G01",
+  "kind": "grammar",
+  "contract": "PMDS 0.2 candidate",
+  "profile": "markdown-git/1",
+  "projectId": "demo",
+  "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "at": "2026-12-30T12:00:00+01:00",
+  "documents": {
+    "README.md": "﻿## Standard documentale\r\n| Campo | Valore |\r\n|---|---|\r\n| Identificativo progetto | demo |\r\n| Standard | PMDS |\r\n| Versione standard | 0.2 |\r\n| Profilo di scambio | markdown-git |\r\n| Versione profilo | 1 |\r\n| Lingua | it |\r\n\r\n## Fonti ufficiali\r\n| Ruolo | Documento | Namespace | Sezione | Competenza |\r\n|---|---|---|---|---|\r\n| roadmap | [R](roadmap.md) | default | Record roadmap | advancement |\r\n| decisions | [D](decisions.md) | default | Record decisioni | decision |\r\n| status | [S](STATUS.md) | default | Checkpoint | checkpoint |\r\n",
+    "roadmap.md": "## Record roadmap\r\n| ID | Titolo | Tipo | Stato | Genitore | Dipende da |\r\n|---|---|---|---|---|---|\r\n| M | Milestone | milestone | in_progress | | |\r\n| A | Primo | task | completed | M | |\r\n| B | Secondo | task | planned | M | A |\r\n",
+    "decisions.md": "## Record decisioni\n| ID | Titolo | Tipo | Stato | Contenuto | Data | Autorità |\n|---|---|---|---|---|---|---|\n| D | Decisione | decision | approved | Test | 2026-12-30 | Responsabile |\n",
+    "STATUS.md": "## Checkpoint\n| Campo | Valore |\n|---|---|\n| Data | 2026-12-30 |\n| Baseline | SHA sintetico |\n| Attività correnti | B |\n| Prossimo punto di ripresa | B |\n"
+  },
+  "events": [],
+  "config": {
+    "declaredCapabilities": [
+      "N0"
+    ]
+  }
+}

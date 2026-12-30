@@ -1,0 +1,11 @@
+{
+  "scenarioId": "C06",
+  "diagnosticsExpected": [],
+  "candidatePromotion": "promote_or_not_applicable",
+  "semanticAssertions": "OR unknown and true -> true, no implicit authorization",
+  "sourceRefs": [
+    "C06"
+  ],
+  "oracleStatus": "candidate; some cases require simulated reader, sync, UI or policy harness",
+  "executed": false
+}

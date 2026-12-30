@@ -1,0 +1,8 @@
+{
+  "id": "FT09",
+  "originalCriterion": "legacy adapter",
+  "fixture": "L-LEGACY",
+  "materialization": "legacy-source-reference",
+  "expected": "as catalogued; requires reader execution",
+  "executed": false
+}

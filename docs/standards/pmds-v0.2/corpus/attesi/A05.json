@@ -1,0 +1,11 @@
+{
+  "scenarioId": "A05",
+  "diagnosticsExpected": [],
+  "candidatePromotion": "promote_or_not_applicable",
+  "semanticAssertions": "cannot revoke already-distributed copies",
+  "sourceRefs": [
+    "A05"
+  ],
+  "oracleStatus": "candidate; some cases require simulated reader, sync, UI or policy harness",
+  "executed": false
+}

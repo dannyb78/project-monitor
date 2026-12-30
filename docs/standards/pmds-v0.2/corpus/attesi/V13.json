@@ -1,0 +1,16 @@
+{
+  "scenarioId": "V13",
+  "diagnosticsExpected": [
+    {
+      "code": "ID_DUPLICATE",
+      "severity": "error"
+    }
+  ],
+  "candidatePromotion": "reject",
+  "semanticAssertions": "Doppia definizione",
+  "sourceRefs": [
+    "V13"
+  ],
+  "oracleStatus": "specified",
+  "executed": false
+}

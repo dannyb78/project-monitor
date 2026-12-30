@@ -1,0 +1,16 @@
+{
+  "scenarioId": "V05",
+  "diagnosticsExpected": [
+    {
+      "code": "SECTION_MISSING",
+      "severity": "error"
+    }
+  ],
+  "candidatePromotion": "reject",
+  "semanticAssertions": "Sezione dichiarata inesistente",
+  "sourceRefs": [
+    "V05"
+  ],
+  "oracleStatus": "specified",
+  "executed": false
+}

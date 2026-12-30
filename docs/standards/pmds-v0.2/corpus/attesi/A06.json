@@ -1,0 +1,9 @@
+{
+  "scenarioId": "A06",
+  "diagnosticsExpected": [],
+  "candidatePromotion": "promote",
+  "semanticAssertions": "Contatori richieste: nessuna API supplementare",
+  "sourceRefs": [],
+  "oracleStatus": "policy scenario",
+  "executed": false
+}

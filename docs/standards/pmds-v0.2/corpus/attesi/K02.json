@@ -1,0 +1,14 @@
+{
+  "scenarioId": "K02",
+  "diagnosticsExpected": [
+    {
+      "code": "PRIMARY_CONFLICT",
+      "severity": "error"
+    }
+  ],
+  "candidatePromotion": "reject",
+  "semanticAssertions": "Stesso contributo privo di delega",
+  "sourceRefs": [],
+  "oracleStatus": "advanced candidate",
+  "executed": false
+}

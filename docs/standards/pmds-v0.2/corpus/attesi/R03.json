@@ -1,0 +1,9 @@
+{
+  "scenarioId": "R03",
+  "diagnosticsExpected": [],
+  "candidatePromotion": "promote",
+  "semanticAssertions": "Archi orientati, non cycle blocking",
+  "sourceRefs": [],
+  "oracleStatus": "advanced candidate",
+  "executed": false
+}

@@ -1,0 +1,16 @@
+{
+  "scenarioId": "P04",
+  "diagnosticsExpected": [
+    {
+      "code": "CONDITION_UNKNOWN",
+      "severity": "warning"
+    }
+  ],
+  "candidatePromotion": "promote_with_warning",
+  "semanticAssertions": "no extrapolation sample x to y",
+  "sourceRefs": [
+    "P04"
+  ],
+  "oracleStatus": "candidate; some cases require simulated reader, sync, UI or policy harness",
+  "executed": false
+}

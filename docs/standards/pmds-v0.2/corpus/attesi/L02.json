@@ -1,0 +1,11 @@
+{
+  "scenarioId": "L02",
+  "diagnosticsExpected": [],
+  "candidatePromotion": "promote_or_not_applicable",
+  "semanticAssertions": "Golden sintetico dell’adattatore legacy; esecuzione pendente",
+  "sourceRefs": [
+    "L02"
+  ],
+  "oracleStatus": "candidate; some cases require simulated reader, sync, UI or policy harness",
+  "executed": false
+}

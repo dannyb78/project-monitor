@@ -1,0 +1,8 @@
+{
+  "id": "CA01",
+  "originalCriterion": "native reader requires execution",
+  "fixture": "B00",
+  "materialization": "scenario-reference",
+  "expected": "verificare per livello di supporto dichiarato, non certificare senza esecuzione",
+  "executed": false
+}

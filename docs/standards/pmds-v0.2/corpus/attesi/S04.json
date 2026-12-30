@@ -1,0 +1,16 @@
+{
+  "scenarioId": "S04",
+  "diagnosticsExpected": [
+    {
+      "code": "CAPABILITY_LIMIT",
+      "severity": "error"
+    }
+  ],
+  "candidatePromotion": "reject",
+  "semanticAssertions": "cache incompatible unavailable",
+  "sourceRefs": [
+    "S04"
+  ],
+  "oracleStatus": "candidate; some cases require simulated reader, sync, UI or policy harness",
+  "executed": false
+}

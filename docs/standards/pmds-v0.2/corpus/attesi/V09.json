@@ -1,0 +1,16 @@
+{
+  "scenarioId": "V09",
+  "diagnosticsExpected": [
+    {
+      "code": "REFERENCE_UNRESOLVED",
+      "severity": "warning"
+    }
+  ],
+  "candidatePromotion": "promote_with_warning",
+  "semanticAssertions": "Riferimento non risolto, prerequisito unknown",
+  "sourceRefs": [
+    "V09"
+  ],
+  "oracleStatus": "specified",
+  "executed": false
+}

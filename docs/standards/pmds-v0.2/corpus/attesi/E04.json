@@ -1,0 +1,16 @@
+{
+  "scenarioId": "E04",
+  "diagnosticsExpected": [
+    {
+      "code": "DOCUMENTED_OBSERVED_DIVERGENCE",
+      "severity": "warning"
+    }
+  ],
+  "candidatePromotion": "promote_with_warning",
+  "semanticAssertions": "Git and live facts separate",
+  "sourceRefs": [
+    "E04"
+  ],
+  "oracleStatus": "candidate; some cases require simulated reader, sync, UI or policy harness",
+  "executed": false
+}

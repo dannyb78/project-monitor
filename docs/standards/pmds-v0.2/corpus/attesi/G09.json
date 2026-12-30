@@ -1,0 +1,11 @@
+{
+  "scenarioId": "G09",
+  "diagnosticsExpected": [],
+  "candidatePromotion": "promote_or_not_applicable",
+  "semanticAssertions": "ignore unrelated table",
+  "sourceRefs": [
+    "G09"
+  ],
+  "oracleStatus": "candidate; some cases require simulated reader, sync, UI or policy harness",
+  "executed": false
+}

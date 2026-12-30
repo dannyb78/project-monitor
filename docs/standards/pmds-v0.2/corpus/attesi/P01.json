@@ -1,0 +1,9 @@
+{
+  "scenarioId": "P01",
+  "diagnosticsExpected": [],
+  "candidatePromotion": "promote",
+  "semanticAssertions": "Revoke cita grant, storico resta",
+  "sourceRefs": [],
+  "oracleStatus": "advanced candidate",
+  "executed": false
+}

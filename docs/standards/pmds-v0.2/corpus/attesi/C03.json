@@ -1,0 +1,14 @@
+{
+  "scenarioId": "C03",
+  "diagnosticsExpected": [
+    {
+      "code": "CONDITION_UNKNOWN",
+      "severity": "warning"
+    }
+  ],
+  "candidatePromotion": "promote_with_warning",
+  "semanticAssertions": "N0 prerequisito soddisfatto + E3 unknown = unknown",
+  "sourceRefs": [],
+  "oracleStatus": "advanced candidate",
+  "executed": false
+}

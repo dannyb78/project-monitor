@@ -1,0 +1,14 @@
+{
+  "scenarioId": "A01",
+  "diagnosticsExpected": [
+    {
+      "code": "ACCESS_REVOKED",
+      "severity": "critical"
+    }
+  ],
+  "candidatePromotion": "suppress",
+  "semanticAssertions": "Revoca dopo cache: sopprimere cache, links, aggregati",
+  "sourceRefs": [],
+  "oracleStatus": "security scenario",
+  "executed": false
+}

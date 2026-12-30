@@ -1,0 +1,11 @@
+{
+  "scenarioId": "L05",
+  "diagnosticsExpected": [],
+  "candidatePromotion": "promote_or_not_applicable",
+  "semanticAssertions": "UI isolation requires future harness",
+  "sourceRefs": [
+    "L05"
+  ],
+  "oracleStatus": "candidate; some cases require simulated reader, sync, UI or policy harness",
+  "executed": false
+}

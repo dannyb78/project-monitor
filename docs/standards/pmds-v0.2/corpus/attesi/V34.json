@@ -1,0 +1,16 @@
+{
+  "scenarioId": "V34",
+  "diagnosticsExpected": [
+    {
+      "code": "LINK_OUT_OF_SCOPE",
+      "severity": "warning"
+    }
+  ],
+  "candidatePromotion": "promote_with_warning",
+  "semanticAssertions": "Link narrativo esterno a root, non fetch; esposizione riservata soppressa",
+  "sourceRefs": [
+    "V34"
+  ],
+  "oracleStatus": "policy scenario",
+  "executed": false
+}

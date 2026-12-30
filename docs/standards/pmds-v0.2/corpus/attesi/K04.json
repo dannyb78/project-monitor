@@ -1,0 +1,16 @@
+{
+  "scenarioId": "K04",
+  "diagnosticsExpected": [
+    {
+      "code": "DELEGATION_CYCLE",
+      "severity": "error"
+    }
+  ],
+  "candidatePromotion": "reject",
+  "semanticAssertions": "delegation cycle invalid",
+  "sourceRefs": [
+    "K04"
+  ],
+  "oracleStatus": "candidate; some cases require simulated reader, sync, UI or policy harness",
+  "executed": false
+}

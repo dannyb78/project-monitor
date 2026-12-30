@@ -1,0 +1,14 @@
+{
+  "scenarioId": "G07",
+  "diagnosticsExpected": [
+    {
+      "code": "SECTION_AMBIGUOUS",
+      "severity": "error"
+    }
+  ],
+  "candidatePromotion": "reject",
+  "semanticAssertions": "Sezione duplicata",
+  "sourceRefs": [],
+  "oracleStatus": "specified",
+  "executed": false
+}

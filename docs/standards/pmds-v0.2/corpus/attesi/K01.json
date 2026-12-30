@@ -1,0 +1,9 @@
+{
+  "scenarioId": "K01",
+  "diagnosticsExpected": [],
+  "candidatePromotion": "promote",
+  "semanticAssertions": "Contributo competente delegato valido",
+  "sourceRefs": [],
+  "oracleStatus": "advanced candidate",
+  "executed": false
+}

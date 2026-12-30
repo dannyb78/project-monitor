@@ -1,0 +1,105 @@
+{
+  "source": "core/pmds/interpreter.mjs",
+  "sourceRevision": null,
+  "sourceBlobSha": null,
+  "status": "estratto da sorgente GitHub; nessuna esecuzione",
+  "fieldAliasesCanonicalToItalian": {
+    "id": "ID",
+    "title": "Titolo",
+    "type": "Tipo",
+    "status": "Stato",
+    "namespace": "Namespace",
+    "parent": "Genitore",
+    "depends_on": "Dipende da",
+    "priority": "Priorità",
+    "assigned_to": "Responsabile",
+    "contributors": "Collaboratori",
+    "acceptance": "Accettazione",
+    "authorization": "Autorizzazione",
+    "delivery": "Distribuzione",
+    "operativity": "Operatività",
+    "phase": "Fase",
+    "category": "Categoria",
+    "consolidates": "Consolida",
+    "includes": "Include",
+    "governed_by": "Governato da",
+    "satisfies": "Soddisfa",
+    "supersedes": "Sostituisce",
+    "evidenced_by": "Evidenza",
+    "related_to": "Correlato a",
+    "detail_source": "Piano di dettaglio",
+    "benefit": "Beneficio",
+    "execution_risk": "Rischio di esecuzione",
+    "effort": "Impegno",
+    "date": "Data",
+    "authority": "Autorità",
+    "content": "Contenuto"
+  },
+  "enumAliasesCanonicalToItalian": {
+    "advancement": {
+      "proposed": "proposto",
+      "planned": "pianificato",
+      "in_progress": "in corso",
+      "in_review": "in verifica",
+      "completed": "completato",
+      "suspended": "sospeso",
+      "cancelled": "annullato",
+      "superseded": "superato"
+    },
+    "decision": {
+      "proposed": "proposto",
+      "approved": "approvato",
+      "rejected": "respinto",
+      "suspended": "sospeso",
+      "revoked": "revocato",
+      "superseded": "superato"
+    },
+    "acceptance": {
+      "not_required": "non richiesta",
+      "not_submitted": "non sottoposta",
+      "pending": "in attesa",
+      "accepted_with_reservations": "accettata con riserva",
+      "accepted": "accettata",
+      "rejected": "respinta",
+      "unknown": "non determinabile"
+    },
+    "authorization": {
+      "not_required": "non richiesta",
+      "pending": "in attesa",
+      "granted": "concessa",
+      "denied": "negata",
+      "revoked": "revocata",
+      "unknown": "non determinabile"
+    },
+    "delivery": {
+      "local": "locale",
+      "remote_branch": "branch remoto",
+      "pull_request": "pull request",
+      "integrated": "integrato",
+      "published": "pubblicato",
+      "unknown": "non determinabile"
+    },
+    "operativity": {
+      "clear": "libero",
+      "at_risk": "a rischio",
+      "blocked": "bloccato",
+      "unknown": "non determinabile"
+    },
+    "priority": {
+      "very_high": "molto alta",
+      "high": "alta",
+      "medium": "media",
+      "low": "bassa",
+      "very_low": "molto bassa"
+    }
+  },
+  "fieldMatching": "trim + lowercase senza distinzione di maiuscole per le chiavi, come da norm() effettiva",
+  "valueMatching": "trim + lowercase, come da norm(); valori non dichiarati restano non supportati",
+  "sourceLimitations": [
+    "Parser Markdown v0.1 ristretto, non GFM completo",
+    "schede v0.1 ammesse",
+    "record Type esplicito, non tabelle generiche",
+    "eccezioni storiche D01–D04 solo config corrente",
+    "PR/Issue e privato sono percorsi separati"
+  ]
+}

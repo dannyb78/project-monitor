@@ -1,0 +1,8 @@
+{
+  "id": "CA12",
+  "originalCriterion": "no AI dependency",
+  "fixture": "A06",
+  "materialization": "scenario-reference",
+  "expected": "verificare per livello di supporto dichiarato, non certificare senza esecuzione",
+  "executed": false
+}

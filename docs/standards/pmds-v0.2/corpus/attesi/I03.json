@@ -1,0 +1,16 @@
+{
+  "scenarioId": "I03",
+  "diagnosticsExpected": [
+    {
+      "code": "ID_DUPLICATE",
+      "severity": "error"
+    }
+  ],
+  "candidatePromotion": "reject",
+  "semanticAssertions": "reject duplicate qualified key",
+  "sourceRefs": [
+    "I03"
+  ],
+  "oracleStatus": "candidate; some cases require simulated reader, sync, UI or policy harness",
+  "executed": false
+}

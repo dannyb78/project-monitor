@@ -1,0 +1,16 @@
+{
+  "scenarioId": "V22",
+  "diagnosticsExpected": [
+    {
+      "code": "RECORD_INVALID",
+      "severity": "error"
+    }
+  ],
+  "candidatePromotion": "reject",
+  "semanticAssertions": "Stato obbligatorio invalido",
+  "sourceRefs": [
+    "V22"
+  ],
+  "oracleStatus": "specified",
+  "executed": false
+}

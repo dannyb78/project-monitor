@@ -1,0 +1,11 @@
+{
+  "scenarioId": "L01",
+  "diagnosticsExpected": [],
+  "candidatePromotion": "promote_or_not_applicable",
+  "semanticAssertions": "historical source assertions, execution pending",
+  "sourceRefs": [
+    "L01"
+  ],
+  "oracleStatus": "candidate; some cases require simulated reader, sync, UI or policy harness",
+  "executed": false
+}

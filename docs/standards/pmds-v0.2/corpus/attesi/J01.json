@@ -1,0 +1,9 @@
+{
+  "scenarioId": "J01",
+  "diagnosticsExpected": [],
+  "candidatePromotion": "promote",
+  "semanticAssertions": "Issue condivisa non fonde attività",
+  "sourceRefs": [],
+  "oracleStatus": "advanced candidate",
+  "executed": false
+}

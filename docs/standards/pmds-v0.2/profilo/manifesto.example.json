@@ -1,0 +1,152 @@
+{
+  "contractVersion": "0.2",
+  "profileId": "markdown-git",
+  "profileVersion": "1",
+  "readerId": "synthetic",
+  "readerVersion": "unverified",
+  "capabilities": [
+    {
+      "capabilityId": "N0",
+      "support": "not_evaluated",
+      "coverage": {
+        "included": [],
+        "excluded": []
+      },
+      "verificationReference": null,
+      "acquisitionScope": [],
+      "access": [],
+      "use": [],
+      "disclosure": []
+    },
+    {
+      "capabilityId": "E1",
+      "support": "not_evaluated",
+      "coverage": {
+        "included": [],
+        "excluded": []
+      },
+      "verificationReference": null,
+      "acquisitionScope": [],
+      "access": [],
+      "use": [],
+      "disclosure": []
+    },
+    {
+      "capabilityId": "E2",
+      "support": "not_evaluated",
+      "coverage": {
+        "included": [],
+        "excluded": []
+      },
+      "verificationReference": null,
+      "acquisitionScope": [],
+      "access": [],
+      "use": [],
+      "disclosure": []
+    },
+    {
+      "capabilityId": "E3",
+      "support": "not_evaluated",
+      "coverage": {
+        "included": [],
+        "excluded": []
+      },
+      "verificationReference": null,
+      "acquisitionScope": [],
+      "access": [],
+      "use": [],
+      "disclosure": []
+    },
+    {
+      "capabilityId": "E4",
+      "support": "not_evaluated",
+      "coverage": {
+        "included": [],
+        "excluded": []
+      },
+      "verificationReference": null,
+      "acquisitionScope": [],
+      "access": [],
+      "use": [],
+      "disclosure": []
+    },
+    {
+      "capabilityId": "E5",
+      "support": "not_evaluated",
+      "coverage": {
+        "included": [],
+        "excluded": []
+      },
+      "verificationReference": null,
+      "acquisitionScope": [],
+      "access": [],
+      "use": [],
+      "disclosure": []
+    },
+    {
+      "capabilityId": "E6",
+      "support": "not_evaluated",
+      "coverage": {
+        "included": [],
+        "excluded": []
+      },
+      "verificationReference": null,
+      "acquisitionScope": [],
+      "access": [],
+      "use": [],
+      "disclosure": []
+    },
+    {
+      "capabilityId": "E7",
+      "support": "not_evaluated",
+      "coverage": {
+        "included": [],
+        "excluded": []
+      },
+      "verificationReference": null,
+      "acquisitionScope": [],
+      "access": [],
+      "use": [],
+      "disclosure": []
+    },
+    {
+      "capabilityId": "E8",
+      "support": "not_evaluated",
+      "coverage": {
+        "included": [],
+        "excluded": []
+      },
+      "verificationReference": null,
+      "acquisitionScope": [],
+      "access": [],
+      "use": [],
+      "disclosure": []
+    },
+    {
+      "capabilityId": "E9",
+      "support": "not_evaluated",
+      "coverage": {
+        "included": [],
+        "excluded": []
+      },
+      "verificationReference": null,
+      "acquisitionScope": [],
+      "access": [],
+      "use": [],
+      "disclosure": []
+    },
+    {
+      "capabilityId": "E10",
+      "support": "not_evaluated",
+      "coverage": {
+        "included": [],
+        "excluded": []
+      },
+      "verificationReference": null,
+      "acquisitionScope": [],
+      "access": [],
+      "use": [],
+      "disclosure": []
+    }
+  ]
+}

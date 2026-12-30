@@ -1,0 +1,16 @@
+{
+  "scenarioId": "V11",
+  "diagnosticsExpected": [
+    {
+      "code": "RECORD_INVALID",
+      "severity": "error"
+    }
+  ],
+  "candidatePromotion": "reject",
+  "semanticAssertions": "Titolo obbligatorio vuoto",
+  "sourceRefs": [
+    "V11"
+  ],
+  "oracleStatus": "specified",
+  "executed": false
+}

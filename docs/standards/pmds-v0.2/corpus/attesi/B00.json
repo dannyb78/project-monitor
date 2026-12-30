@@ -1,0 +1,12 @@
+{
+  "scenarioId": "B00",
+  "diagnosticsExpected": [],
+  "candidatePromotion": "promote",
+  "semanticAssertions": "4 record logici (M, A, B, D); A/B figli M, B depends_on A; B planned e no autorizzazione inferita; checkpoint singleton",
+  "sourceRefs": [
+    "FT01",
+    "CA01"
+  ],
+  "oracleStatus": "candidate; execution pending",
+  "executed": false
+}

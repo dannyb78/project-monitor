@@ -1,0 +1,16 @@
+{
+  "scenarioId": "S06",
+  "diagnosticsExpected": [
+    {
+      "code": "SNAPSHOT_RETAINED",
+      "severity": "warning"
+    }
+  ],
+  "candidatePromotion": "retain_authorized_snapshot",
+  "semanticAssertions": "retain compatible authorized last valid",
+  "sourceRefs": [
+    "S06"
+  ],
+  "oracleStatus": "candidate; some cases require simulated reader, sync, UI or policy harness",
+  "executed": false
+}

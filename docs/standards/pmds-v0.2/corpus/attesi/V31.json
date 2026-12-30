@@ -1,0 +1,16 @@
+{
+  "scenarioId": "V31",
+  "diagnosticsExpected": [
+    {
+      "code": "ACCESS_UNCERTAIN",
+      "severity": "critical"
+    }
+  ],
+  "candidatePromotion": "suppress",
+  "semanticAssertions": "Tentativo di lettura privato senza grant; zero fetch",
+  "sourceRefs": [
+    "V31"
+  ],
+  "oracleStatus": "security scenario",
+  "executed": false
+}

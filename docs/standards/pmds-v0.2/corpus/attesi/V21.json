@@ -1,0 +1,16 @@
+{
+  "scenarioId": "V21",
+  "diagnosticsExpected": [
+    {
+      "code": "CAPABILITY_LIMIT",
+      "severity": "error"
+    }
+  ],
+  "candidatePromotion": "reject",
+  "semanticAssertions": "Scope di conteggio sovrapposto non valutato dal profilo E6 iniziale",
+  "sourceRefs": [
+    "V21"
+  ],
+  "oracleStatus": "deferred first profile",
+  "executed": false
+}

@@ -1,0 +1,8 @@
+{
+  "id": "CA07",
+  "originalCriterion": "aggregation E6 advanced deferred; v0.1 retained",
+  "fixture": "V21",
+  "materialization": "scenario-reference",
+  "expected": "verificare per livello di supporto dichiarato, non certificare senza esecuzione",
+  "executed": false
+}

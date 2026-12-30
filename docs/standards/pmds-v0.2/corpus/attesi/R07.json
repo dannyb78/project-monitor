@@ -1,0 +1,11 @@
+{
+  "scenarioId": "R07",
+  "diagnosticsExpected": [],
+  "candidatePromotion": "promote_or_not_applicable",
+  "semanticAssertions": "partial supersession only declared scope",
+  "sourceRefs": [
+    "R07"
+  ],
+  "oracleStatus": "candidate; some cases require simulated reader, sync, UI or policy harness",
+  "executed": false
+}

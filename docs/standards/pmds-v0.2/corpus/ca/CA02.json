@@ -1,0 +1,8 @@
+{
+  "id": "CA02",
+  "originalCriterion": "legacy must stay intact",
+  "fixture": "L-LEGACY",
+  "materialization": "legacy-source-reference",
+  "expected": "verificare per livello di supporto dichiarato, non certificare senza esecuzione",
+  "executed": false
+}

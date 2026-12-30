@@ -1,0 +1,16 @@
+{
+  "scenarioId": "V30",
+  "diagnosticsExpected": [
+    {
+      "code": "PRIMARY_CONFLICT",
+      "severity": "error"
+    }
+  ],
+  "candidatePromotion": "reject",
+  "semanticAssertions": "Due fonti primarie rivendicano stato diverso",
+  "sourceRefs": [
+    "V30"
+  ],
+  "oracleStatus": "requires full resolver",
+  "executed": false
+}

@@ -1,0 +1,11 @@
+{
+  "scenarioId": "R05",
+  "diagnosticsExpected": [],
+  "candidatePromotion": "promote_or_not_applicable",
+  "semanticAssertions": "expired or potential edge does not create prerequisite",
+  "sourceRefs": [
+    "R05"
+  ],
+  "oracleStatus": "candidate; some cases require simulated reader, sync, UI or policy harness",
+  "executed": false
+}

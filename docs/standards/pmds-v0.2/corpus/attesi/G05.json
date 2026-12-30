@@ -1,0 +1,9 @@
+{
+  "scenarioId": "G05",
+  "diagnosticsExpected": [],
+  "candidatePromotion": "promote",
+  "semanticAssertions": "Seconda tabella nello stesso blocco dichiarato acquisita",
+  "sourceRefs": [],
+  "oracleStatus": "specified",
+  "executed": false
+}

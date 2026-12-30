@@ -1,0 +1,16 @@
+{
+  "scenarioId": "A03",
+  "diagnosticsExpected": [
+    {
+      "code": "DISCLOSURE_UNAUTHORIZED",
+      "severity": "critical"
+    }
+  ],
+  "candidatePromotion": "suppress",
+  "semanticAssertions": "suppress public exposure",
+  "sourceRefs": [
+    "A03"
+  ],
+  "oracleStatus": "candidate; some cases require simulated reader, sync, UI or policy harness",
+  "executed": false
+}

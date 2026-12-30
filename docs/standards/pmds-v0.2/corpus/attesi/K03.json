@@ -1,0 +1,16 @@
+{
+  "scenarioId": "K03",
+  "diagnosticsExpected": [
+    {
+      "code": "PRIMARY_CONFLICT",
+      "severity": "error"
+    }
+  ],
+  "candidatePromotion": "reject",
+  "semanticAssertions": "no temporal winner",
+  "sourceRefs": [
+    "K03"
+  ],
+  "oracleStatus": "candidate; some cases require simulated reader, sync, UI or policy harness",
+  "executed": false
+}

@@ -1,0 +1,16 @@
+{
+  "scenarioId": "V18",
+  "diagnosticsExpected": [
+    {
+      "code": "CONDITION_TYPE_INVALID",
+      "severity": "error"
+    }
+  ],
+  "candidatePromotion": "reject",
+  "semanticAssertions": "approved non applicabile a task A",
+  "sourceRefs": [
+    "V18"
+  ],
+  "oracleStatus": "advanced candidate",
+  "executed": false
+}

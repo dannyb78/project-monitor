@@ -1,0 +1,16 @@
+{
+  "scenarioId": "F03",
+  "diagnosticsExpected": [
+    {
+      "code": "PATH_INVALID",
+      "severity": "error"
+    }
+  ],
+  "candidatePromotion": "reject",
+  "semanticAssertions": "deny symlink outside allowlist",
+  "sourceRefs": [
+    "F03"
+  ],
+  "oracleStatus": "candidate; some cases require simulated reader, sync, UI or policy harness",
+  "executed": false
+}

@@ -1,0 +1,16 @@
+{
+  "scenarioId": "V07",
+  "diagnosticsExpected": [
+    {
+      "code": "ID_DUPLICATE",
+      "severity": "error"
+    }
+  ],
+  "candidatePromotion": "reject",
+  "semanticAssertions": "Nessun overwrite",
+  "sourceRefs": [
+    "V07"
+  ],
+  "oracleStatus": "specified",
+  "executed": false
+}

@@ -1,0 +1,8 @@
+{
+  "id": "FT01",
+  "originalCriterion": "minimal native; source 2 docs in original definition, base here index+three roles",
+  "fixture": "B00",
+  "materialization": "scenario-reference",
+  "expected": "as catalogued; requires reader execution",
+  "executed": false
+}

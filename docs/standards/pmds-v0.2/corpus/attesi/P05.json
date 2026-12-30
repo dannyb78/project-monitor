@@ -1,0 +1,16 @@
+{
+  "scenarioId": "P05",
+  "diagnosticsExpected": [
+    {
+      "code": "AUTHORIZATION_UNKNOWN",
+      "severity": "warning"
+    }
+  ],
+  "candidatePromotion": "promote_with_warning",
+  "semanticAssertions": "not authorized when unknown",
+  "sourceRefs": [
+    "P05"
+  ],
+  "oracleStatus": "candidate; some cases require simulated reader, sync, UI or policy harness",
+  "executed": false
+}

@@ -1,0 +1,11 @@
+{
+  "scenarioId": "L03",
+  "diagnosticsExpected": [],
+  "candidatePromotion": "promote_or_not_applicable",
+  "semanticAssertions": "v0.1 cards retained separately, not parsed in v0.2 initial",
+  "sourceRefs": [
+    "L03"
+  ],
+  "oracleStatus": "candidate; some cases require simulated reader, sync, UI or policy harness",
+  "executed": false
+}

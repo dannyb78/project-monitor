@@ -1,0 +1,16 @@
+{
+  "scenarioId": "V24",
+  "diagnosticsExpected": [
+    {
+      "code": "PRIORITY_UNMAPPED",
+      "severity": "warning"
+    }
+  ],
+  "candidatePromotion": "promote_with_warning",
+  "semanticAssertions": "Scala urgente senza mapping",
+  "sourceRefs": [
+    "V24"
+  ],
+  "oracleStatus": "specified",
+  "executed": false
+}

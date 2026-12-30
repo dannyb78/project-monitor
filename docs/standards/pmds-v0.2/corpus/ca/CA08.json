@@ -1,0 +1,8 @@
+{
+  "id": "CA08",
+  "originalCriterion": "provenance",
+  "fixture": "V29",
+  "materialization": "scenario-reference",
+  "expected": "verificare per livello di supporto dichiarato, non certificare senza esecuzione",
+  "executed": false
+}

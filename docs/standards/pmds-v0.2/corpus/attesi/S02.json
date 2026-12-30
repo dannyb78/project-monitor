@@ -1,0 +1,16 @@
+{
+  "scenarioId": "S02",
+  "diagnosticsExpected": [
+    {
+      "code": "REQUIRED_SOURCE_UNAVAILABLE",
+      "severity": "critical"
+    }
+  ],
+  "candidatePromotion": "retain_authorized_snapshot",
+  "semanticAssertions": "required source unavailable rejects",
+  "sourceRefs": [
+    "S02"
+  ],
+  "oracleStatus": "candidate; some cases require simulated reader, sync, UI or policy harness",
+  "executed": false
+}

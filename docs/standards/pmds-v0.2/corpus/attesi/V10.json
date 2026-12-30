@@ -1,0 +1,16 @@
+{
+  "scenarioId": "V10",
+  "diagnosticsExpected": [
+    {
+      "code": "REFERENCE_AMBIGUOUS",
+      "severity": "error"
+    }
+  ],
+  "candidatePromotion": "reject",
+  "semanticAssertions": "Due contribuzioni concorrenti senza disambiguazione",
+  "sourceRefs": [
+    "V10"
+  ],
+  "oracleStatus": "requires full resolver",
+  "executed": false
+}

@@ -1,0 +1,11 @@
+{
+  "scenarioId": "G04",
+  "diagnosticsExpected": [],
+  "candidatePromotion": "promote_or_not_applicable",
+  "semanticAssertions": "ignore fenced, HTML, quote, list",
+  "sourceRefs": [
+    "G04"
+  ],
+  "oracleStatus": "candidate; some cases require simulated reader, sync, UI or policy harness",
+  "executed": false
+}

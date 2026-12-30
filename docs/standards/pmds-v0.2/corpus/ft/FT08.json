@@ -1,0 +1,8 @@
+{
+  "id": "FT08",
+  "originalCriterion": "multi-project isolation requires harness",
+  "fixture": "S01",
+  "materialization": "scenario-reference",
+  "expected": "as catalogued; requires reader execution",
+  "executed": false
+}

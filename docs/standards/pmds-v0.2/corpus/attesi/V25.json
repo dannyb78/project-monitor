@@ -1,0 +1,16 @@
+{
+  "scenarioId": "V25",
+  "diagnosticsExpected": [
+    {
+      "code": "AUTHORIZATION_UNKNOWN",
+      "severity": "warning"
+    }
+  ],
+  "candidatePromotion": "promote_with_warning",
+  "semanticAssertions": "Autorizzazione necessaria non concessa/ignota",
+  "sourceRefs": [
+    "V25"
+  ],
+  "oracleStatus": "advanced candidate",
+  "executed": false
+}

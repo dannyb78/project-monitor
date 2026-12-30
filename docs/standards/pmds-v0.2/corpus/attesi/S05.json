@@ -1,0 +1,16 @@
+{
+  "scenarioId": "S05",
+  "diagnosticsExpected": [
+    {
+      "code": "REVISION_INCONSISTENT",
+      "severity": "critical"
+    }
+  ],
+  "candidatePromotion": "reject",
+  "semanticAssertions": "mixed document SHA critical; issue-list time separate",
+  "sourceRefs": [
+    "S05"
+  ],
+  "oracleStatus": "candidate; some cases require simulated reader, sync, UI or policy harness",
+  "executed": false
+}

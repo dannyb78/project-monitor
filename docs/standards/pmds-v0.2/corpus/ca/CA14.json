@@ -1,0 +1,8 @@
+{
+  "id": "CA14",
+  "originalCriterion": "add project by configuration future",
+  "fixture": "CT-ORG-01",
+  "materialization": "scenario-reference",
+  "expected": "verificare per livello di supporto dichiarato, non certificare senza esecuzione",
+  "executed": false
+}

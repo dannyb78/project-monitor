@@ -1,0 +1,36 @@
+{
+  "scenarioId": "CT-ORG-01",
+  "kind": "organization",
+  "contract": "PMDS 0.2 candidate",
+  "profile": "markdown-git/1",
+  "projectId": "demo",
+  "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "at": "2026-12-30T12:00:00+01:00",
+  "documents": {
+    "README.md": "## Standard documentale\n| Campo | Valore |\n|---|---|\n| Identificativo progetto | demo |\n| Standard | PMDS |\n| Versione standard | 0.2 |\n| Profilo di scambio | markdown-git |\n| Versione profilo | 1 |\n| Lingua | it |\n\n## Fonti ufficiali\n| Ruolo | Documento | Namespace | Sezione | Competenza |\n|---|---|---|---|---|\n| roadmap | [R](roadmap.md) | default | Record roadmap | advancement |\n| decisions | [D](decisions.md) | default | Record decisioni | decision |\n| status | [S](STATUS.md) | default | Checkpoint | checkpoint |\n",
+    "roadmap.md": "## Record roadmap\n| ID | Titolo | Tipo | Stato | Genitore | Dipende da |\n|---|---|---|---|---|---|\n| PM | Progetto dimostrativo | project | in_progress | | |\n| MET | Linea A Metodo e standard | workstream | in_progress | PM | |\n| APP | Linea B Applicazione | workstream | planned | PM | |\n| MET01 | Metodo generale | task | completed | MET | |\n| PMDS01 | Contratto PMDS | task | in_review | MET | MET01 |\n| PM0201 | Motore | task | planned | APP | PMDS01 |\n| PM0301 | Dashboard | task | planned | APP | PM0201 |",
+    "decisions.md": "## Record decisioni\n| ID | Titolo | Tipo | Stato | Contenuto | Data | Autorità |\n|---|---|---|---|---|---|---|\n| D | Decisione | decision | approved | Test | 2026-12-30 | Responsabile |\n",
+    "STATUS.md": "## Checkpoint\n| Campo | Valore |\n|---|---|\n| Data | 2026-12-30 |\n| Baseline | SHA sintetico |\n| Attività correnti | B |\n| Prossimo punto di ripresa | B |\n"
+  },
+  "events": [],
+  "config": {
+    "declaredCapabilities": [
+      "N0"
+    ],
+    "productRevisions": [
+      {
+        "product": "Metodo",
+        "version": "1.0-candidate"
+      },
+      {
+        "product": "PMDS",
+        "version": "0.2-candidate"
+      },
+      {
+        "product": "App",
+        "version": "0.7"
+      }
+    ],
+    "aggregationPolicy": "not_defined"
+  }
+}

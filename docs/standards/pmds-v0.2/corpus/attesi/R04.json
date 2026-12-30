@@ -1,0 +1,9 @@
+{
+  "scenarioId": "R04",
+  "diagnosticsExpected": [],
+  "candidatePromotion": "promote",
+  "semanticAssertions": "Relazioni parallele per scope, no dedup",
+  "sourceRefs": [],
+  "oracleStatus": "advanced candidate",
+  "executed": false
+}

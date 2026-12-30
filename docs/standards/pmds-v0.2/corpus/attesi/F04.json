@@ -1,0 +1,14 @@
+{
+  "scenarioId": "F04",
+  "diagnosticsExpected": [
+    {
+      "code": "CAPABILITY_LIMIT",
+      "severity": "error"
+    }
+  ],
+  "candidatePromotion": "reject",
+  "semanticAssertions": "Fonte necessaria supera 2 MiB limite proposto",
+  "sourceRefs": [],
+  "oracleStatus": "specified",
+  "executed": false
+}

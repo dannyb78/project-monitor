@@ -1,0 +1,8 @@
+{
+  "id": "FT12",
+  "originalCriterion": "Markdown excluding narrative",
+  "fixture": "G06",
+  "materialization": "scenario-reference",
+  "expected": "as catalogued; requires reader execution",
+  "executed": false
+}

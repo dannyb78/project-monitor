@@ -1,0 +1,16 @@
+{
+  "scenarioId": "E02",
+  "diagnosticsExpected": [
+    {
+      "code": "ID_DUPLICATE",
+      "severity": "error"
+    }
+  ],
+  "candidatePromotion": "reject",
+  "semanticAssertions": "duplicate local revision same object",
+  "sourceRefs": [
+    "E02"
+  ],
+  "oracleStatus": "candidate; some cases require simulated reader, sync, UI or policy harness",
+  "executed": false
+}

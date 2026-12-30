@@ -1,0 +1,16 @@
+{
+  "scenarioId": "V16",
+  "diagnosticsExpected": [
+    {
+      "code": "DEPENDENCY_CYCLE",
+      "severity": "error"
+    }
+  ],
+  "candidatePromotion": "reject",
+  "semanticAssertions": "Dipendenza da sé",
+  "sourceRefs": [
+    "V16"
+  ],
+  "oracleStatus": "specified",
+  "executed": false
+}

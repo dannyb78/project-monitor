@@ -1,0 +1,16 @@
+{
+  "scenarioId": "V12",
+  "diagnosticsExpected": [
+    {
+      "code": "FIELD_UNKNOWN",
+      "severity": "info"
+    }
+  ],
+  "candidatePromotion": "promote",
+  "semanticAssertions": "Campo sconosciuto preservato, non interpretato",
+  "sourceRefs": [
+    "V12"
+  ],
+  "oracleStatus": "specified",
+  "executed": false
+}

@@ -7,10 +7,10 @@
 | Versione applicativa | v0.7 integrata e pubblicata nel perimetro PM02.04, con riserve |
 | Baseline applicativa | main 9541ce2ee516de52d142c480cf61045582cc86cf (PR #4) |
 | Contratto sperimentale | [PMDS v0.1](https://github.com/dannyb78/project-monitor/blob/751dcea6749411aebf306661d313c538315664a3/docs/standards/pmds-v0.1.md) |
-| Ultimo blocco | PM01.03 completata e accettata con riserve; D37 ratifica normativa PMDS v0.2, addendum e profilo iniziale |
-| Prossimo punto di ripresa | D37: solo preparazione export documentale pubblico da PM01; consegna privata, pubblicazione separata; PM02 e PM03 non riattivati |
+| Ultimo blocco | PM01.04 accettata con riserve; D39 pubblicazione del solo export pubblico PMDS v0.2, v0.1 operativo invariato |
+| Prossimo punto di ripresa | [D39 — PM02.05](docs/piani/pm02.05-d39.md): candidato motore v0.2, requisiti PM02.03 ricompresi, mandato autonomo dopo verifica della pubblicazione |
 | Criticità | Causa storica HTTP 403 ignota; riduzione non misurata su traffico reale prolungato; fallback senza Web Locks non atomico, nessun coordinamento fra dispositivi; priorità Issue non associate, leggibilità diagnostica; tracciabilità SD e catalogo V incompleti |
-| Autorizzazioni pendenti | Pubblicazione export PMDS v0.2, implementazione, migrazione e collaudi; verifica ACL Windows e dismissione branch pilota su nuovo mandato |
+| Autorizzazioni pendenti | Accettazione candidato PM02.05, integrazione/rilascio applicativo, migrazione operativa e collaudo effettivo del rilascio; verifica ACL Windows e dismissione branch pilota su nuovo mandato |
 
 ## Evidenze e contesto
 - D10: squash PR #1 riuscito; precedente collaudo Pages con due progetti navigabili riferito positivo da Daniele, problema di sincronizzazione successivamente affrontato da PM02.02.
@@ -50,3 +50,5 @@
 - D37: [ratifica documentale e mandato export](docs/piani/pm01.03-d37.md). PMDS v0.1 operativo; specifica v0.2 ratificata ma non pubblicata né implementata. Pacchetto conclusivo privato.
 
 - D38: autonomia specialistica permanente secondo [AGENTS.md](AGENTS.md); applicazione ai prossimi mandati, nessuna riapertura. PM01.04 prosegue secondo D37; pubblicazione e sviluppo restano non autorizzati.
+
+- D39: [export PMDS v0.2](docs/standards/README.md) e [mandato PM02.05](docs/piani/pm02.05-d39.md); riserve PM01.04 accettate, fixture non eseguite, v0.1 operativo. Nessuna modifica applicativa; PM03 e altre attività sospese non riattivate.

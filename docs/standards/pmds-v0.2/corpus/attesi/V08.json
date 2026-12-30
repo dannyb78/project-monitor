@@ -1,0 +1,16 @@
+{
+  "scenarioId": "V08",
+  "diagnosticsExpected": [
+    {
+      "code": "RECORD_INVALID",
+      "severity": "error"
+    }
+  ],
+  "candidatePromotion": "reject",
+  "semanticAssertions": "Identificativo con percentuale",
+  "sourceRefs": [
+    "V08"
+  ],
+  "oracleStatus": "specified",
+  "executed": false
+}

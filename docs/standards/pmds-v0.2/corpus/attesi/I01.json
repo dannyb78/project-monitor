@@ -1,0 +1,9 @@
+{
+  "scenarioId": "I01",
+  "diagnosticsExpected": [],
+  "candidatePromotion": "promote",
+  "semanticAssertions": "Identità case sensitive, slash E1 distinto dal punto",
+  "sourceRefs": [],
+  "oracleStatus": "specified",
+  "executed": false
+}

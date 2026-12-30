@@ -1,0 +1,14 @@
+{
+  "scenarioId": "G10",
+  "diagnosticsExpected": [
+    {
+      "code": "ALIAS_COLLISION",
+      "severity": "error"
+    }
+  ],
+  "candidatePromotion": "reject",
+  "semanticAssertions": "Alias stesso campo doppio",
+  "sourceRefs": [],
+  "oracleStatus": "specified",
+  "executed": false
+}

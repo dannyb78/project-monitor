@@ -1,0 +1,16 @@
+{
+  "scenarioId": "L04",
+  "diagnosticsExpected": [
+    {
+      "code": "VERSION_UNSUPPORTED",
+      "severity": "critical"
+    }
+  ],
+  "candidatePromotion": "reject",
+  "semanticAssertions": "unknown profile no fallback",
+  "sourceRefs": [
+    "L04"
+  ],
+  "oracleStatus": "candidate; some cases require simulated reader, sync, UI or policy harness",
+  "executed": false
+}

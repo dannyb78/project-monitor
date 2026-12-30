@@ -1,0 +1,16 @@
+{
+  "scenarioId": "I06",
+  "diagnosticsExpected": [
+    {
+      "code": "REFERENCE_AMBIGUOUS",
+      "severity": "error"
+    }
+  ],
+  "candidatePromotion": "reject",
+  "semanticAssertions": "ambiguous reference no implicit winner",
+  "sourceRefs": [
+    "I06"
+  ],
+  "oracleStatus": "candidate; some cases require simulated reader, sync, UI or policy harness",
+  "executed": false
+}

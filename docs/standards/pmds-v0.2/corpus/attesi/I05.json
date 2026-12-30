@@ -1,0 +1,16 @@
+{
+  "scenarioId": "I05",
+  "diagnosticsExpected": [
+    {
+      "code": "REFERENCE_UNRESOLVED",
+      "severity": "warning"
+    }
+  ],
+  "candidatePromotion": "promote_with_warning",
+  "semanticAssertions": "do not resolve short refs across namespaces",
+  "sourceRefs": [
+    "I05"
+  ],
+  "oracleStatus": "candidate; some cases require simulated reader, sync, UI or policy harness",
+  "executed": false
+}

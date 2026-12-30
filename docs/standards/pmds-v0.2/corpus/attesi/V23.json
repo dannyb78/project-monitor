@@ -1,0 +1,16 @@
+{
+  "scenarioId": "V23",
+  "diagnosticsExpected": [
+    {
+      "code": "PRONOUNCEMENT_CONFLICT",
+      "severity": "error"
+    }
+  ],
+  "candidatePromotion": "reject",
+  "semanticAssertions": "Esiti incompatibili stessa chiave di pronuncia",
+  "sourceRefs": [
+    "V23"
+  ],
+  "oracleStatus": "advanced candidate",
+  "executed": false
+}

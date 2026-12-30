@@ -1,0 +1,8 @@
+{
+  "id": "FT05",
+  "originalCriterion": "consolidated with no double count - deferred E6",
+  "fixture": "V21",
+  "materialization": "scenario-reference",
+  "expected": "as catalogued; requires reader execution",
+  "executed": false
+}

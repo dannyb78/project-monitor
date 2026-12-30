@@ -1,0 +1,11 @@
+{
+  "scenarioId": "G02",
+  "diagnosticsExpected": [],
+  "candidatePromotion": "promote_or_not_applicable",
+  "semanticAssertions": "candidate: odd/even escaped pipe, structural cell count",
+  "sourceRefs": [
+    "G02"
+  ],
+  "oracleStatus": "candidate; some cases require simulated reader, sync, UI or policy harness",
+  "executed": false
+}

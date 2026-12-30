@@ -1,0 +1,8 @@
+{
+  "id": "FT11",
+  "originalCriterion": "last valid snapshot",
+  "fixture": "S01",
+  "materialization": "scenario-reference",
+  "expected": "as catalogued; requires reader execution",
+  "executed": false
+}

@@ -1,0 +1,9 @@
+{
+  "scenarioId": "E01",
+  "diagnosticsExpected": [],
+  "candidatePromotion": "promote",
+  "semanticAssertions": "SHA uppercase canonicalizza lowercase",
+  "sourceRefs": [],
+  "oracleStatus": "advanced candidate",
+  "executed": false
+}

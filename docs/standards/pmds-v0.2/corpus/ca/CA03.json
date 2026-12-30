@@ -1,0 +1,8 @@
+{
+  "id": "CA03",
+  "originalCriterion": "determinism",
+  "fixture": "G01",
+  "materialization": "scenario-reference",
+  "expected": "verificare per livello di supporto dichiarato, non certificare senza esecuzione",
+  "executed": false
+}

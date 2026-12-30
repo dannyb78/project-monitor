@@ -1,0 +1,14 @@
+{
+  "scenarioId": "E03",
+  "diagnosticsExpected": [
+    {
+      "code": "CAPABILITY_LIMIT",
+      "severity": "error"
+    }
+  ],
+  "candidatePromotion": "reject",
+  "semanticAssertions": "Configurazione composta indispensabile fuori profilo",
+  "sourceRefs": [],
+  "oracleStatus": "advanced candidate",
+  "executed": false
+}

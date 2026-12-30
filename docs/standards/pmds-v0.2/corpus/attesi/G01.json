@@ -1,0 +1,9 @@
+{
+  "scenarioId": "G01",
+  "diagnosticsExpected": [],
+  "candidatePromotion": "promote",
+  "semanticAssertions": "BOM e CRLF accettati",
+  "sourceRefs": [],
+  "oracleStatus": "specified",
+  "executed": false
+}

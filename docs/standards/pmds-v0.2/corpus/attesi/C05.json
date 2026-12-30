@@ -1,0 +1,9 @@
+{
+  "scenarioId": "C05",
+  "diagnosticsExpected": [],
+  "candidatePromotion": "promote",
+  "semanticAssertions": "accepted_with_reservations non soddisfa accepted E3",
+  "sourceRefs": [],
+  "oracleStatus": "advanced candidate",
+  "executed": false
+}
