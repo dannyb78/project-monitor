@@ -34,7 +34,7 @@ export function interpret(d,project){
     }
   }
   for(const rel of semantic.relations)if(rel.source.resolved&&rel.target.resolved&&
-    rel.qualification==='declared'&&rel.source.key!==rel.target.key){
+    rel.qualification==='declared'&&rel.effective===true&&rel.source.key!==rel.target.key){
     edges.push([rel.source.key,rel.target.key,rel.predicate]);
   }
   const roots=all.filter(r=>['task','milestone'].includes(r.type)&&
