@@ -39,7 +39,7 @@ function relationEffective(from,to,acquiredAt){
   if(!acquiredAt||!Number.isFinite(Date.parse(acquiredAt)))return null;
   const compare=(bound,lower)=>{
     if(!bound)return true;
-    if(/^\\d{4}-\\d{2}-\\d{2}$/.test(bound)){
+    if(/^\d{4}-\d{2}-\d{2}$/.test(bound)){
       // Date-only and timestamp have different precision: exact boundary day is unknown.
       const day=acquiredAt.slice(0,10);
       if(day===bound)return null;
