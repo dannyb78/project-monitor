@@ -7,8 +7,9 @@ const labels={proposed:'Proposta',planned:'Pianificata',in_progress:'In corso',i
 function name(r){return r.namespace==='default'?r.id:r.namespace+':'+r.id;}
 export function interpret(d,project){
   const cfg=project.pmds02;
+  if(project.privateLocal||[project.accessClass,cfg?.accessClass].some(x=>x!==undefined&&x!=='public'))throw Error('ACCESS_UNCERTAIN');
   if(!cfg||cfg.contractVersion!=='0.2'||cfg.profileId!=='markdown-git'||cfg.profileVersion!=='1')throw Error('PMDS v0.2: dichiarazione incompatibile');
-  const semantic=interpretV02(d,{...cfg,id:project.id,accessClass:project.privateLocal?'private':'public'},{policy:project.privateLocal?project.policy:undefined});
+  const semantic=interpretV02(d,{...cfg,id:project.id,repository:project.repository,accessClass:'public'});
   if(!semantic.valid){
     const codes=semantic.diagnostics.filter(x=>['error','critical'].includes(x.severity)).map(x=>x.code);
     throw Error('PMDS v0.2: '+[...new Set(codes)].join(', '));
@@ -22,7 +23,7 @@ export function interpret(d,project){
     const url=base+r.source.path+'#L'+r.source.line;
     records.set(r.key,{id:r.key,displayId:name(r),name:r.title,state:labels[r.status]||r.status,
       type:r.type,status:r.status,url,raw:r.raw,extra:r.extra,dimensions:r.dimensions,
-      source:r.source,provenance:r.provenance,conditionResults:semantic.conditionResults.get(r.key)||null});
+      dependencyCheck:{value:({true:'satisfied',false:'unsatisfied'})[semantic.conditionResults.get(r.key)?.start]??'unknown'},source:r.source,provenance:r.provenance,conditionResults:semantic.conditionResults.get(r.key)||null});
     if(r.raw.evidenced_by)evidence[r.key]=r.raw.evidenced_by;
     for(const ref of r.references.parent){
       if(!semantic.records.has(ref.key))continue;
@@ -64,7 +65,7 @@ export function interpret(d,project){
     warnings:semantic.diagnostics.map(x=>x.code+(x.path?' · '+x.path:'')),
     diagnostics:semantic.diagnostics,sourceList:semantic.sources,
     phase:semantic.fronts.filter(x=>x.status==='in_progress').map(x=>x.id).join(', ')||'Nessuna in corso documentata',
-    release:version||'Non rilevata',releaseLabel:'Versione documentata',checkpoint:semantic.checkpoint?[semantic.checkpoint]:[],
+    release:version||'Non rilevata',releaseLabel:'Versione documentata',checkpoint:semantic.checkpoint?[{fields:semantic.checkpoint}]:[],
     aggregation:null,aggregations:{},fronts:semantic.fronts,
     issueAssociations:semantic.issues,issuePriorities:semantic.issuePriorities,
     conditions:semantic.conditionResults,pronouncements:semantic.effectivePronouncements,

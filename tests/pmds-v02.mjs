@@ -182,7 +182,7 @@ const base=scenario('B00');
 const config={schemaVersion:1,id:'demo',repository:'example/demo',branch:'main',adapter:'pmds-v02',
   pmds02:{projectId:'demo',indexPath:'README.md',contractVersion:'0.2',profileId:'markdown-git',
   profileVersion:'1',allowedPaths:['README.md','roadmap.md','decisions.md','STATUS.md']}};
-const read=async p=>base.docs[p];
+const read=async p=>({kind:'blob',content:base.docs[p],revision:base.sha,sizeBytes:Buffer.byteLength(base.docs[p])});
 const data=await acquireV02Documents({sha:base.sha,project:config,read});
 check('allowlisted single-SHA acquisition',()=>{assert.equal(Object.keys(data.docs).length,4);
   assert(Object.values(data.sourceResults).every(x=>x.revision===base.sha&&x.status==='acquired'));

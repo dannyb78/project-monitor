@@ -3,10 +3,12 @@ const adapters={'chords-viewer':()=>import('../adapters/chords-viewer.mjs'),'pmd
 function validProject(p,id){
  const slug=/^[a-z0-9][a-z0-9-]*$/;
  if(p.schemaVersion!==1||p.id!==id||!slug.test(id)||typeof p.name!=='string'||!/^[-\w.]+\/[-\w.]+$/.test(p.repository)||!/^[-\w./]+$/.test(p.branch)||!Object.hasOwn(adapters,p.adapter)||!Array.isArray(p.sources)||!p.sources.length||!p.sources.every(s=>slug.test(s.id)&&typeof s.label==='string'&&/^[\w./-]+$/.test(s.path)&&!s.path.split('/').includes('..'))||new Set(p.sources.map(s=>s.id)).size!==p.sources.length||p.snapshot!=='projects/'+id+'.snapshot.json')throw Error('Configurazione progetto non valida');
+ if(p.pmds02&&p.adapter!=='pmds-v02')throw Error('Profilo incompatibile');
  if(p.adapter==='pmds'){const c=p.pmds;if(!c||c.projectId!==p.id||typeof c.indexPath!=='string'||!p.sources.some(s=>s.path===c.indexPath)||!c.sections||typeof c.sections!=='object'||!['roadmap','decisions','status'].every(k=>typeof c.sections[k]==='string'&&c.sections[k].trim())||!Array.isArray(c.historicalDecisionExceptions)||!c.historicalDecisionExceptions.every(x=>typeof x==='string'&&x.startsWith(p.id+':')))throw Error('Configurazione PMDS non valida')}
  else if(p.adapter==='pmds-v02'){
   const c=p.pmds02,validPath=x=>typeof x==='string'&&/^[A-Za-z0-9_.-]+(?:\/[A-Za-z0-9_.-]+)*$/.test(x)&&!x.split('/').some(z=>z==='.'||z==='..');
-  if(!c||c.projectId!==p.id||c.contractVersion!=='0.2'||c.profileId!=='markdown-git'||c.profileVersion!=='1'||
+  if(p.privateLocal||p.accessClass&&p.accessClass!=='public'||p.repository.split('/').some(x=>['.','..'].includes(x))||
+    !c||c.accessClass&&c.accessClass!=='public'||c.projectId!==p.id||c.contractVersion!=='0.2'||c.profileId!=='markdown-git'||c.profileVersion!=='1'||
     !validPath(c.indexPath)||!p.sources.some(x=>x.path===c.indexPath)||
     !Array.isArray(c.allowedPaths)||!c.allowedPaths.length||c.allowedPaths.length>128||
     !c.allowedPaths.every(validPath)||!c.allowedPaths.includes(c.indexPath)||

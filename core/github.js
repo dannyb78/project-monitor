@@ -5,6 +5,7 @@ function acquisitionConfig(p){return JSON.stringify([1,p.id,p.repository,p.branc
 function acquisitionFresh(at,maxAge,now=Date.now()){const age=now-Date.parse(at);return Number.isFinite(age)&&age>=0&&age<maxAge}
 // Public, unauthenticated, GET-only GitHub reader. Shared REST quota gate and per-project precautionary cooldown.
 function createGitHubReader(p,onSource=()=>{},documentAcquirer=null){
+ if(p.pmds02&&(p.privateLocal||[p.accessClass,p.pmds02.accessClass].some(x=>x!==undefined&&x!=='public')||!documentAcquirer))throw Error('ACCESS_UNCERTAIN');
  const api='https://api.github.com/repos/'+p.repository;
  const raw='https://raw.githubusercontent.com/'+p.repository+'/';
  const localKey=storage.key(p)+':github-retry';
@@ -62,7 +63,12 @@ function createGitHubReader(p,onSource=()=>{},documentAcquirer=null){
    error.status=res.status;throw error;
   }
   if(rest&&q.remaining===0)primaryGate(q,'Quota primaria REST esaurita',Date.now());
-  try{return await (kind==='json'?res.json():res.text())}catch{stats.failed++;throw Error('Risposta GitHub non leggibile')}
+  try{if(kind==='text'&&p.pmds02){
+    const bytes=await res.arrayBuffer();
+    if(bytes.byteLength>2097152)throw Error('CAPABILITY_LIMIT');
+    return new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(bytes);
+   }
+   return await (kind==='json'?res.json():res.text())}catch{stats.failed++;throw Error('Risposta GitHub non leggibile')}
  }
  async function tracked(key,fn){onSource(key,'In acquisizione…');try{let v=await fn();onSource(key,'Acquisito');return v}catch(e){onSource(key,'Errore: '+e.message);throw e}}
  async function all(kind){let list=[];for(let page=1;page<=10;page++){let batch=await get(api+'/'+kind+'?state=open&per_page=100&page='+page);if(!Array.isArray(batch))throw Error('Risposta GitHub non valida');list.push(...batch);if(batch.length<100)return list}throw Error('Troppe pagine: aggiornamento incompleto')}
@@ -78,6 +84,23 @@ function createGitHubReader(p,onSource=()=>{},documentAcquirer=null){
   const prior=previous?.freshness?.config===config&&Date.parse(previous.at)<=Date.now()?previous:null;
   const reuseDocs=Boolean(prior&&prior.sha===head.sha);
   const readPath=(path,key)=>{if(!/^[A-Za-z0-9_.-]+(?:\/[A-Za-z0-9_.-]+)*$/.test(path)||path.split('/').some(x=>x==='.'||x==='..'))throw Error('Percorso fonte non valido');return tracked(key,()=>get(raw+head.sha+'/'+path.split('/').map(encodeURIComponent).join('/'),'text'))};
+  let tree;
+  async function readVerified(path){
+   // Pin metadata to the commit tree before any Raw content request.
+   if(!tree){
+    const id=head.commit?.tree?.sha;
+    if(!/^[a-f0-9]{40}$/.test(id))throw Error('REVISION_INCONSISTENT');
+    const listing=await get(api+'/git/trees/'+id+'?recursive=1');
+    if(listing.sha!==id||listing.truncated!==false||!Array.isArray(listing.tree))throw Error('CAPABILITY_LIMIT');
+    tree=new Map(listing.tree.map(x=>[x.path,x]));
+   }
+   const entry=tree.get(path);
+   if(!entry)throw Error('REQUIRED_SOURCE_UNAVAILABLE');
+   if(entry.type!=='blob'||!['100644','100755'].includes(entry.mode))throw Error('PATH_INVALID');
+   if(!Number.isSafeInteger(entry.size)||entry.size<0||entry.size>2097152)throw Error('CAPABILITY_LIMIT');
+   const content=await readPath(path,'doc:'+path);
+   return {kind:'blob',revision:head.sha,sizeBytes:entry.size,content};
+  }
   async function getDocuments(){
    if(reuseDocs){
     for(const path of Object.keys(prior.docs))onSource(documentAcquirer?'doc:'+path:p.sources.find(s=>s.path===path)?.id??path,'Riutilizzato · stesso SHA');
@@ -86,7 +109,7 @@ function createGitHubReader(p,onSource=()=>{},documentAcquirer=null){
     return {data:{docs,...(identity?{identity}:{}),...(sourceResults?{sourceResults}:{})},at:prior.freshness.documentsAt};
    }
    const data=documentAcquirer
-    ?await documentAcquirer({sha:head.sha,project:p,read:path=>readPath(path,'doc:'+path)})
+    ?await documentAcquirer({sha:head.sha,project:p,read:p.pmds02?readVerified:path=>readPath(path,'doc:'+path)})
     :{docs:Object.fromEntries(await Promise.all(p.sources.map(async s=>[s.path,await readPath(s.path,s.id)])))};
    return {data,at:stamp()};
   }

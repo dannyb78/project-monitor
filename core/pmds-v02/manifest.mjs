@@ -7,18 +7,18 @@ const cap=(id,support,included=[],excluded=[],verificationReference=null)=>({
 });
 export const readerManifest=Object.freeze({
   contractVersion:'0.2',profileId:'markdown-git',profileVersion:'1',
-  readerId:'project-monitor-pmds-v02',readerVersion:'D39-candidate-1',
+  readerId:'project-monitor-pmds-v02',readerVersion:'D39-candidate-2',
   capabilities:[
-    cap('N0','partial',['B00','G01','G03','G05','G06','G07','G08','G10','G11'],['v0.1 sheets'], 'tests/pmds-v02.mjs'),
-    cap('E1','partial',['namespace slash identity','qualified references'],['cross-project acquisition'],'tests/pmds-v02.mjs'),
-    cap('E2','partial',['related_to','governed_by','contributes_to','supersedes','consolidates'],['E2 advanced aggregation','predicates without defined types'],'tests/pmds-v02.mjs'),
-    cap('E3','partial',['transition AND/OR trivalence','completed','approved','accepted','authorized','verified','integrated','published','manual'],['event_confirmed'],'tests/pmds-v02.mjs'),
-    cap('E4','partial',['scoped pronouncements','explicit replacement','same-key revocation'],['cross-scope revocation'],'tests/pmds-v02.mjs'),
-    cap('E5','partial',['immutable Git revisions','local subject revisions'],['composite configurations'],'tests/pmds-v02.mjs'),
+    cap('N0','partial',['B00','G01','G03','G05','G06','G07','G08','G10','G11'],['v0.1 sheets','project/workstream','multi-hop delegation','nonidentity ID remapping','private acquisition'], 'tests/pmds-v02.mjs, tests/pmds-v02-corpus.mjs'),
+    cap('E1','partial',['namespace slash identity','qualified references'],['cross-project acquisition'],'tests/pmds-v02.mjs, tests/pmds-v02-corpus.mjs'),
+    cap('E2','partial',['related_to','governed_by','contributes_to','supersedes','consolidates'],['E2 advanced aggregation','predicates without defined types'],'tests/pmds-v02.mjs, tests/pmds-v02-corpus.mjs'),
+    cap('E3','partial',['transition AND/OR trivalence','completed','approved','accepted','authorized','verified','integrated','published','manual'],['event_confirmed'],'tests/pmds-v02.mjs, tests/pmds-v02-corpus.mjs'),
+    cap('E4','partial',['scoped pronouncements','explicit replacement','same-key revocation'],['cross-scope revocation'],'tests/pmds-v02.mjs, tests/pmds-v02-corpus.mjs'),
+    cap('E5','partial',['immutable Git revisions','local subject revisions'],['composite configurations'],'tests/pmds-v02.mjs, tests/pmds-v02-corpus.mjs'),
     cap('E6','unsupported',[],['advanced progress aggregation']),
     cap('E7','unsupported',[],['recurrence evaluation']),
     cap('E8','unsupported',[],['exception transfers']),
-    cap('E9','partial',['explicit issue links','direct documentary priority','provider identity'],['remote issue status guarantees','label priority inference'],'tests/pmds-v02.mjs'),
+    cap('E9','partial',['explicit issue links','direct documentary priority','provider identity'],['remote issue status guarantees','label priority inference'],'tests/pmds-v02.mjs, tests/pmds-v02-corpus.mjs'),
     cap('E10','unsupported',[],['private publication certification'])
   ]
 });
@@ -47,7 +47,7 @@ export function validateReaderManifest(m){
       scopes.set(key,policy);
     }
   }
-  if(!seen.has('N0'))throw Error('MANIFEST_INVALID');
+  if(!seen.has('N0')||!['partial','supported'].includes(m.capabilities.find(x=>x.capabilityId==='N0').support))throw Error('MANIFEST_INVALID');
   return m;
 }
 export function capabilityStatus(manifest,id){

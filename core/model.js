@@ -7,8 +7,8 @@ function validateSnapshot(d,p){
  }
  if(p.pmds02){
   const c=p.pmds02,expected={projectId:p.id,repository:p.repository,branch:p.branch,adapter:p.adapter,
-    contractVersion:'0.2',profileId:'markdown-git',profileVersion:'1'};
-  if(!Object.entries(expected).every(([k,v])=>d.identity?.[k]===v)||!d.sourceResults||
+    readerVersion:'D39-candidate-2',contractVersion:'0.2',profileId:'markdown-git',profileVersion:'1'};
+  if(p.privateLocal||!Object.entries(expected).every(([k,v])=>d.identity?.[k]===v)||!d.sourceResults||Object.keys(d.sourceResults).length!==Object.keys(d.docs??{}).length||
     !Object.hasOwn(d.docs||{},c.indexPath)||Object.keys(d.docs).some(x=>!c.allowedPaths.includes(x)))
     throw Error('Identità snapshot PMDS v0.2 non valida');
   for(const [path,content] of Object.entries(d.docs))if(typeof content!=='string'||!content.trim()||

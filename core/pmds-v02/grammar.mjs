@@ -127,6 +127,7 @@ export function signedTable(table,family,mandatory=[],discriminants=[]){
   const aliases=Object.entries(FIELD_ALIASES).map(([id,it])=>[id,it]);
   const names=new Map();
   for(const [field,it] of aliases){names.set(field.toLowerCase(),field);names.set(it.toLowerCase(),field);}
+  if(mandatory.includes('title'))names.set('evidenza','evidenced_by');
   const columns=[],seen=new Set(),dupes=[];
   for(const name of table.header){
     const normalized=name.trim().toLowerCase();

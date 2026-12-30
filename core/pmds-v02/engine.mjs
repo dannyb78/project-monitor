@@ -2,7 +2,7 @@
 // Independent of the v0.1 parser. Never fetches, changes documents or grants access.
 import {documentSections,readIndex,indexSources,selectedTables,tablesInSection,FIELD_ALIASES,canonicalPath,markdownLink,TOKEN,NS} from './grammar.mjs';
 import {STATES,ENUMS,SCALAR_FIELDS,normalizeEnum,isDate,canonicalRevision,canonicalIssue,triAnd,triOr,validRef,parseRefList,semanticDiagnostic} from './semantics.mjs';
-import {readerManifest,capabilityStatus} from './manifest.mjs';
+import {readerManifest,capabilityStatus,validateReaderManifest} from './manifest.mjs';
 const requiredFamilies={
   roadmap:{must:['id','title','type','status'],discriminator:['id'],competence:'advancement'},
   decisions:{must:['id','title','type','status','content'],discriminator:['id'],competence:'decision'},
@@ -52,7 +52,8 @@ function relationEffective(from,to,acquiredAt){
 }
 function processCandidate(snapshot,project,options={}){
   const diagnostics=[],revision=snapshot?.sha;
-  const report=(code,severity='error',where={},category='semantic')=>diagnostics.push(semanticDiagnostic(code,severity,{...where,revision},category));
+  const report=(code,severity='error',where={},category='semantic')=>diagnostics.push(semanticDiagnostic(code,
+    ['REVISION_INCONSISTENT','VERSION_UNSUPPORTED','REQUIRED_SOURCE_UNAVAILABLE'].includes(code)?'critical':severity,{...where,revision},category));
   const result={valid:false,contractVersion:'0.2',profileId:'markdown-git',profileVersion:'1',
     identity:null,revision,acquiredAt:snapshot?.at??null,
     records:new Map(),relations:[],conditions:[],conditionResults:new Map(),pronouncements:[],
@@ -63,22 +64,52 @@ function processCandidate(snapshot,project,options={}){
   try{
     if(!/^[a-fA-F0-9]{40}$/.test(revision||''))throw Error('REVISION_INCONSISTENT');
     if(!snapshot.docs||typeof snapshot.docs!=='object'||!project||!project.id||!TOKEN.test(project.id))throw Error('RECORD_INVALID');
+    if(project.accessClass==='private'&&options.policy?.access==='revoked'){
+      report('ACCESS_REVOKED','critical',{},'security');return result;
+    }
+    if(project.accessClass==='private'&&options.policy&&options.policy.access!==true){
+      report('ACCESS_UNCERTAIN','critical',{},'security');return result;
+    }
     if(project.accessClass==='private'&&(!options.policy||options.policy.access!==true||options.policy.use!==true||options.policy.disclosure!==true)){
       report('DISCLOSURE_UNAUTHORIZED','critical',{},'security');return result;
     }
+    if(project.accessClass!==undefined&&!['public','private'].includes(project.accessClass))throw Error('ACCESS_UNCERTAIN');
+    const manifest=validateReaderManifest(options.readerManifest??readerManifest);
+    for(const id of project.requiredCapabilities??[]){
+      if(!['supported','partial'].includes(capabilityStatus(manifest,id)))throw Error('CAPABILITY_LIMIT');
+    }
+    const originals=new Map(),canonical=new Map();
+    for(const {origin,canon} of project.idMappings??[]){
+      if(!TOKEN.test(origin??'')||!TOKEN.test(canon??''))throw Error('RECORD_INVALID');
+      if(originals.has(origin)&&originals.get(origin)!==canon)throw Error('REFERENCE_AMBIGUOUS');
+      if(canonical.has(canon)&&canonical.get(canon)!==origin)throw Error('MAPPING_COLLISION');
+      originals.set(origin,canon);canonical.set(canon,origin);
+    }
+    if([...originals].some(([a,b])=>a!==b))throw Error('CAPABILITY_LIMIT');
     const indexPath=project.indexPath??'README.md';
     if(canonicalPath('README.md',indexPath)!==indexPath)throw Error('PATH_INVALID');
     if(!Object.hasOwn(snapshot.docs,indexPath))throw Error('REQUIRED_SOURCE_UNAVAILABLE');
+    if(new TextEncoder().encode(snapshot.docs[indexPath]).length>2097152)throw Error('CAPABILITY_LIMIT');
+    if(snapshot.sourceResults)for(const path of Object.keys(snapshot.docs)){
+      const meta=snapshot.sourceResults[path];
+      if(meta?.revision!==revision||meta.status!=='acquired')throw Error('REVISION_INCONSISTENT');
+    }
     const index=readIndex(snapshot.docs[indexPath],indexPath);
     if(index.contractVersion!=='0.2')throw Error('VERSION_UNSUPPORTED');
     if(index.projectId!==project.id)throw Error('RECORD_INVALID');
     result.identity={projectId:index.projectId,contractVersion:'0.2',profileId:'markdown-git',profileVersion:'1'};
     const sources=indexSources(index);
-    if(sources.length>128||new Set(sources.map(s=>s.path)).size>128)throw Error('CAPABILITY_LIMIT');
+    if(new Set([indexPath,...sources.map(s=>s.path)]).size>128)throw Error('CAPABILITY_LIMIT');
     const required=new Set(['roadmap','decisions','status']);
     const documents=new Map([[indexPath,index.document]]);
     for(const s of sources){
-      if(!requiredFamilies[s.role]){report('CAPABILITY_LIMIT','error',{path:s.path,line:s.line});continue;}
+      if(s.role==='tests'&&s.competence.length===1&&s.competence[0]==='evidence'&&!Object.hasOwn(snapshot.docs,s.path)){
+        report('OPTIONAL_SOURCE_UNAVAILABLE','warning',{path:s.path});continue;
+      }
+      if(s.role==='tests'&&s.competence.join()==='evidence'){
+        report('CAPABILITY_LIMIT','warning',{path:s.path,scope:'evidence'});continue;
+      }
+      if(!Object.hasOwn(requiredFamilies,s.role)){report('CAPABILITY_LIMIT','error',{path:s.path,line:s.line});continue;}
       if(!s.competence.includes(requiredFamilies[s.role].competence)&&requiredFamilies[s.role].competence){
         if(!(s.role==='pronouncements'&&s.competence.some(c=>['acceptance','authorization','delivery'].includes(c))))
           report('PRIMARY_CONFLICT','error',{path:s.path,line:s.line});
@@ -93,6 +124,7 @@ function processCandidate(snapshot,project,options={}){
       if(!documents.has(s.path))documents.set(s.path,documentSections(snapshot.docs[s.path]));
       required.delete(s.role);
     }
+    if(diagnostics.some(d=>d.severity==='critical'))return result;
     for(const role of required)report('SECTION_MISSING','error',{scope:role});
     result.sources=sources;
     // Declared documents cannot silently hide an advanced signed table in an
@@ -105,7 +137,26 @@ function processCandidate(snapshot,project,options={}){
     const advancedRoles=['relations','conditions','pronouncements','revisions','issue_links',
       'issue_priority','priority_mapping','contributions','delegations'];
     for(const [path,doc] of documents){
+      for(const line of doc.lines){
+        for(const [,target] of line.text.matchAll(/\]\(([^()\s]+)\)/g)){
+          if(!target.startsWith('.')&&!target.startsWith('/'))continue;
+          try{canonicalPath(path,target);}catch{report('LINK_OUT_OF_SCOPE','warning',{path,line:line.line});}
+        }
+      }
       for(const heading of doc.heads){
+        if(heading.title==='Requisiti di autorizzazione'||heading.title==='Evidenze'){
+          // Advisory observations only. Never grant authorization or dereference a link.
+          for(const table of tablesInSection(doc,heading.title)){
+            const fields=table.header.map(x=>x.toLowerCase());
+            const auth=fields.indexOf('autorizzazione necessaria'),verification=fields.indexOf('verifica');
+            for(const row of table.body){
+              if(auth>=0&&row.values[auth]==='unknown')report('AUTHORIZATION_UNKNOWN','warning',{path,line:row.line});
+              if(verification>=0&&row.values[verification]==='not_acquired')report('EVIDENCE_UNVERIFIABLE','warning',{path,line:row.line});
+            }
+          }
+        }
+        if(heading.title==='Aggregazioni'&&tablesInSection(doc,heading.title).some(t=>t.header.includes('Gruppo')&&t.header.includes('Include')))
+          report('CAPABILITY_LIMIT','error',{path,scope:'E6'});
         if(declaredSections.has(path+'|'+heading.title))continue;
         let found=[];
         try{found=tablesInSection(doc,heading.title);}catch{continue;}
@@ -132,7 +183,7 @@ function processCandidate(snapshot,project,options={}){
         requiredCaps.set(key,{capability:f.capability,scope:f.scope,required:f.required==='true'});
       }
     }
-    const manifest=options.readerManifest??readerManifest;
+
     for(const declaration of requiredCaps.values()){
       const support=capabilityStatus(manifest,declaration.capability);
       if(!['supported','partial'].includes(support))
@@ -143,7 +194,7 @@ function processCandidate(snapshot,project,options={}){
       try{return selectedTables(documents.get(s.path),s.section,requiredFamilies[s.role].must,requiredFamilies[s.role].discriminator)}
       catch(e){fail(e,{path:s.path,line:s.line,scope:s.section});return [];}
     };
-    const tables=sources.map(s=>({s,rows:documents.has(s.path)?read(s):[],enabled:true}));
+    const tables=sources.map(s=>({s,rows:documents.has(s.path)&&Object.hasOwn(requiredFamilies,s.role)?read(s):[],enabled:true}));
     for(const item of tables){
       const {s,rows}=item;
       if(!rows.length||!requiredFamilies[s.role]?.cap)continue;
@@ -261,10 +312,40 @@ function processCandidate(snapshot,project,options={}){
         if(rec.dimensions.priority.classification==='unmapped')report('PRIORITY_UNMAPPED','warning',{path:rec.source.path,line:rec.source.line,record:rec.key});
       }
     }
+    // Detect loops per property before checking whether a transfer is supported.
+    const transfers=new Map();
+    for(const {s,row:{fields:f}} of rowsByRole('delegations')){
+      const k=validRef(f.reference,project.id,s.namespace).key+'|'+f.property;
+      if(!transfers.has(k))transfers.set(k,new Map());
+      const graph=transfers.get(k),from=s.path+'#'+s.section,to=canonicalPath(s.path,markdownLink(f.document))+'#'+f.section;
+      if(graph.has(from))throw Error('PRIMARY_CONFLICT');
+      graph.set(from,to);
+    }
+    for(const graph of transfers.values()){
+      const done=new Set();
+      for(const start of graph.keys()){
+        const seen=new Set();
+        for(let k=start;graph.has(k)&&!done.has(k);k=graph.get(k)){
+          if(seen.has(k))throw Error('DELEGATION_CYCLE');
+          seen.add(k);
+        }
+        for(const k of seen)done.add(k);
+      }
+    }
+    const claims=new Set();
+    for(const {s,row} of rowsByRole('contributions')){
+      const f=row.fields,k=validRef(f.reference,project.id,s.namespace).key+'|'+f.property;
+      if(['id','title','type','status'].includes(f.property))throw Error('PRIMARY_CONFLICT');
+      if(claims.has(k))throw Error('REFERENCE_AMBIGUOUS');
+      claims.add(k);
+    }
     const delegates=new Map();
     for(const {s,row} of rowsByRole('delegations')){try{
       const f=row.fields,ref=validRef(f.reference,project.id,s.namespace),path=canonicalPath(s.path,markdownLink(f.document));
-      if(!result.records.has(ref.key)||['id','title','type','status'].includes(f.property))throw Error('PRIMARY_CONFLICT');
+
+      const owner=result.records.get(ref.key);
+      if(!owner||owner.source.path!==s.path||!s.competence.includes('advancement')||f.property!=='priority'||owner.raw.priority||
+        !sources.some(t=>t.role==='contributions'&&t.path===path&&t.section===f.section&&t.namespace===s.namespace&&t.competence.includes('priority')))throw Error('PRIMARY_CONFLICT');
       const key=ref.key+'|'+f.property;
       if(delegates.has(key))throw Error('PRIMARY_CONFLICT');
       delegates.set(key,{source:s,recipientPath:path,recipientSection:f.section,property:f.property,line:row.line});
@@ -272,7 +353,7 @@ function processCandidate(snapshot,project,options={}){
     for(const {s,row} of rowsByRole('contributions')){try{
       const f=row.fields,ref=validRef(f.reference,project.id,s.namespace),rec=result.records.get(ref.key);
       const deleg=delegates.get(ref.key+'|'+f.property);
-      if(!rec||!deleg||deleg.recipientPath!==s.path||deleg.recipientSection!==s.section||!s.competence.includes(f.property)&&!s.competence.includes('advancement')&&!s.competence.includes('priority'))throw Error('PRIMARY_CONFLICT');
+      if(!rec||!deleg||deleg.source.namespace!==s.namespace||deleg.recipientPath!==s.path||deleg.recipientSection!==s.section||!s.competence.includes(f.property)||!f.value)throw Error('PRIMARY_CONFLICT');
       if(['id','title','type','status'].includes(f.property)||rec.raw[f.property])throw Error('PRIMARY_CONFLICT');
       rec.raw[f.property]=f.value;rec.provenance[f.property]={path:s.path,line:row.line,revision,namespace:s.namespace,section:s.section,competence:s.competence,delegatedFrom:deleg.source.path};
       if(f.property==='priority')rec.dimensions.priority=normalizePriority(f.value,null);
@@ -292,6 +373,7 @@ function processCandidate(snapshot,project,options={}){
     const relationTuples=new Set();
     for(const {s,row} of rowsByRole('relations')){const f=row.fields;try{
       const id=unique(f,s,row.line);
+      if(['parent','depends_on'].includes(f.predicate))throw Error('RECORD_INVALID');
       if(!advancedPredicates.has(f.predicate))throw Error('CAPABILITY_LIMIT');
       const a=resolve(f.source,s,{path:s.path,line:row.line}),b=resolve(f.target,s,{path:s.path,line:row.line});
       if(a.resolved&&b.resolved){
@@ -314,7 +396,7 @@ function processCandidate(snapshot,project,options={}){
       result.relations.push({id,source:a,target:b,predicate:f.predicate,scope:f.scope||null,
         qualification:f.qualification||'declared',validFrom:f.valid_from||null,validUntil:f.valid_until||null,
         effective:relationEffective(f.valid_from||null,f.valid_until||null,snapshot.at),
-        origin:f.origin||null,rule:f.rule||null,sourceRef:{path:s.path,line:row.line,revision}});
+        coverage:f.coverage||null,origin:f.origin||null,rule:f.rule||null,sourceRef:{path:s.path,line:row.line,revision}});
     }catch(e){fail(e,{path:s.path,line:row.line});}}
     // The E2 consolidation graph is not a hierarchy and never computes an
     // aggregate, but its explicit directed cycles are structurally invalid.
@@ -359,12 +441,14 @@ function processCandidate(snapshot,project,options={}){
     const pronById=new Map();
     for(const {s,row} of rowsByRole('pronouncements')){const f=row.fields;try{
       const id=unique(f,s,row.line),subject=resolve(f.subject,s,{path:s.path,line:row.line});
+      if(!s.competence.includes(f.dimension))throw Error('PRIMARY_CONFLICT');
       if(!f.scope||!f.revision||!isDate(f.date)||!f.authority||!outcomeEnums[f.dimension]?.includes(f.outcome))throw Error('RECORD_INVALID');
       if(f.dimension==='verification'&&!f.evidence||f.outcome==='accepted_with_reservations'&&!f.reservations)throw Error('RECORD_INVALID');
       const rev=canonicalRevision(f.revision);
       if(rev.kind==='local'){
         const ref=validRef(f.revision,project.id,s.namespace),record=revisionById.get(ref.key);
         if(!record||record.subject.key!==subject.key)throw Error('RECORD_INVALID');
+        rev.value=record.revision.value;
       }
       const key=[subject.key,f.dimension,f.scope,rev.value].join('|');
       const value={id,subject,dimension:f.dimension,scope:f.scope,revision:rev,outcome:f.outcome,
@@ -400,11 +484,17 @@ function processCandidate(snapshot,project,options={}){
       if(f.predicate==='manual'&&!f.note)throw Error('RECORD_INVALID');
       if(subject.resolved){
         const type=result.records.get(subject.key).type;
-        if(f.predicate==='approved'&&type!=='decision'||f.predicate==='completed'&&!['task','milestone'].includes(type))throw Error('CONDITION_TYPE_INVALID');
+        if(f.predicate==='approved'&&type!=='decision'||!['manual','approved'].includes(f.predicate)&&!['task','milestone'].includes(type))throw Error('CONDITION_TYPE_INVALID');
       }
-      const tuple=[activity.key,f.transition,f.group,subject.key,f.predicate,f.scope,f.revision].join('|');
+      const revisionRef=canonicalRevision(f.revision);
+      if(revisionRef?.kind==='local'){
+        const local=revisionById.get(validRef(f.revision,project.id,s.namespace).key);
+        if(!local||local.subject.key!==subject.key)throw Error('RECORD_INVALID');
+        revisionRef.value=local.revision.value;
+      }
+      const tuple=JSON.stringify([activity.key,f.transition,f.group,subject.key,f.predicate,f.scope||null,revisionRef?.value]);
       if(condKeys.has(tuple))throw Error('RECORD_INVALID');condKeys.add(tuple);
-      const c={id,activity,transition:f.transition,group:f.group,subject,predicate:f.predicate,scope:f.scope||null,revision:f.revision||null,note:f.note||null,source:{path:s.path,line:row.line,revision}};
+      const c={id,activity,revisionRef,transition:f.transition,group:f.group,subject,predicate:f.predicate,scope:f.scope||null,revision:f.revision||null,note:f.note||null,source:{path:s.path,line:row.line,revision}};
       result.conditions.push(c);
       if(!conditionsByActivity.has(activity.key))conditionsByActivity.set(activity.key,new Map());
       const passes=conditionsByActivity.get(activity.key);
@@ -417,13 +507,14 @@ function processCandidate(snapshot,project,options={}){
       if(c.predicate==='completed')return subject.status==='completed'?true:subject.status==='unknown'?null:false;
       if(c.predicate==='approved')return subject.status==='approved'?true:subject.status==='proposed'?null:false;
       const dimension={accepted:'acceptance',authorized:'authorization',verified:'verification',integrated:'delivery',published:'delivery'}[c.predicate];
-      let rev=canonicalRevision(c.revision);
-      if(rev.kind==='local'){const id=validRef(c.revision,project.id,c.subject.namespace).key;rev=revisionById.get(id)?.revision||rev;}
+      const rev=c.revisionRef;
       const p=result.effectivePronouncements.get([c.subject.key,dimension,c.scope,rev.value].join('|'));
       if(!p||p.conflict)return null;
       return p.outcome===({accepted:'accepted',authorized:'granted',verified:'passed',integrated:'integrated',published:'published'}[c.predicate])?true:
         p.outcome==='inconclusive'||p.outcome==='accepted_with_reservations'?null:false;
     }
+    for(const [key,record] of result.records)if(record.references.depends_on.length&&!conditionsByActivity.has(key))
+      conditionsByActivity.set(key,new Map());
     for(const [key,passes] of conditionsByActivity){
       const evaluations={};
       for(const [pass,groups] of passes){
@@ -434,9 +525,29 @@ function processCandidate(snapshot,project,options={}){
       const rec=result.records.get(key);if(!rec)continue;
       const deps=rec.references.depends_on;
       const prereq=deps.length?triAnd(deps.map(ref=>result.records.get(ref.key)?.status==='completed'?true:result.records.has(ref.key)?false:null)):null;
-      evaluations.start=prereq===null?evaluations.start??null:evaluations.start===null||evaluations.start===undefined?prereq:triAnd([prereq,evaluations.start]);
+      evaluations.start=passes.has('start')?(deps.length?triAnd([prereq,evaluations.start]):evaluations.start):prereq;
       result.conditionResults.set(key,evaluations);
     }
+    for(const request of snapshot.authorizationRequests??[]){
+      if(!result.records.has(request.key)||!transitions.has(request.action))throw Error('RECORD_INVALID');
+      if(request.status==='unknown')report('AUTHORIZATION_UNKNOWN','warning',{record:request.key,scope:request.action});
+    }
+    if(snapshot.liveRevision!==undefined){
+      result.liveRevision=snapshot.liveRevision;
+      if(snapshot.liveRevision!==revision)report('DOCUMENTED_OBSERVED_DIVERGENCE','warning',{scope:'live'});
+    }
+    for(const observation of snapshot.issueObservations??[]){
+      const issue=canonicalIssue(observation.repository,String(observation.number));
+      if(observation.status===404)report('ISSUE_NOT_ACQUIRED','warning',{scope:issue.key});
+    }
+    for(const item of snapshot.observations??[]){
+      const rec=result.records.get(item.key);
+      if(!rec||!item.source||!isDate(item.time)||!STATES[rec.type].split(' ').includes(item.status))throw Error('RECORD_INVALID');
+      (rec.observations??=[]).push({status:item.status,source:item.source,time:item.time});
+      if(rec.status!==item.status)report('DOCUMENTED_OBSERVED_DIVERGENCE','warning',{record:rec.key});
+    }
+    for(const key of snapshot.operationalReferences??[])if(result.records.get(key)?.type==='decision'&&result.records.get(key).status==='superseded')
+      report('DECISION_SUPERSEDED_REFERENCE','warning',{record:key});
     result.fronts=[...result.records.values()].filter(r=>['task','milestone'].includes(r.type)&&!['completed','cancelled','superseded'].includes(r.status)).map(r=>({
       id:r.key,title:r.title,status:r.status,priority:r.dimensions.priority?.value??null,
       priorityClass:r.dimensions.priority?.classification??'not_documented',
