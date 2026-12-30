@@ -8,9 +8,9 @@
 | Baseline applicativa | main 39a77521254997aff0157256549af46395ddf158 |
 | Contratto sperimentale | [PMDS v0.1](https://github.com/dannyb78/project-monitor/blob/751dcea6749411aebf306661d313c538315664a3/docs/standards/pmds-v0.1.md) |
 | Ultimo blocco | PM00.06 completata, accettata con riserve D28 e integrata D29 (PR #3) |
-| Prossimo punto di ripresa | D30 approvata; trasmettere mandato HA00 A–B e attendere rapporto; PM01.03 autorizzata per sola specifica; PM02.04.A invariata; PM02.03 sospesa |
+| Prossimo punto di ripresa | D30 approvata; trasmettere mandato HA00 A–B e attendere rapporto; PM01.03 autorizzata per sola specifica; PM02.04 accettata D31; preparazione integrazione da autorizzare; PM02.03 sospesa |
 | Criticità | Causa storica HTTP 403 ignota; riduzione non misurata su traffico reale prolungato; fallback senza Web Locks non atomico, nessun coordinamento fra dispositivi; priorità Issue non associate, leggibilità diagnostica; tracciabilità SD e catalogo V incompleti |
-| Autorizzazioni pendenti | HA00 C–F, ratifica definitiva, implementazione v0.2, PM02.04.B–D e adeguamenti esterni non autorizzati |
+| Autorizzazioni pendenti | HA00 C–F, ratifica definitiva, implementazione v0.2, integrazione/pubblicazione pilota privato e adeguamenti esterni non autorizzati |
 
 ## Evidenze e contesto
 - D10: squash PR #1 riuscito; precedente collaudo Pages con due progetti navigabili riferito positivo da Daniele, problema di sincronizzazione successivamente affrontato da PM02.02.
@@ -30,3 +30,5 @@
 - Collaudo D29 riferito positivo da Daniele (8/8) sul portale: fotografia valida main `50165d324a8b5cc0c066918d3e2cf6c1976bb792` acquisita 30/12/2026 11:20:10; ultima acquisizione riuscita; sincronizzazione manuale REST 3, Raw 0, errori 0, riuso cache/documenti sul medesimo SHA, Web Locks, quattro avvisi storici D01–D04. Acquisizione automatica precedente 11:19:00 REST 4, Raw 6, errori 0. La pagina osservata prova la disponibilità e l'acquisizione della baseline, non un workflow CI né un test browser indipendente. Riserve PM00.06 e PMDS ancora aperte. D30 non approvata.
 
 - D30: Daniele conferma D29 8/8 e autorizza PM00.07, HA00 A–B in sola lettura. [Mandato](docs/piani/pm00.07-ha00.md). S09 integrale da trasferire privatamente; nessuna modifica esterna.
+
+- D31: PM02.04 A–D accettata tecnicamente con riserve da Daniele. Candidato collaudato c04e5c32903d05ef8707ad0ca9fe649fd4ef6e76; checkpoint eb0811c483a882aa9818675ebe384e08548bceb1. [Rapporto D31](docs/piani/pm02.04-d31.md). Autorizzazioni intermedie riferite da PM02, non integralmente recuperate; D31 non costituisce ricostruzione retroattiva. Nessun merge o pubblicazione del pilota.

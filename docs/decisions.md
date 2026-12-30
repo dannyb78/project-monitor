@@ -36,6 +36,7 @@ Fonte primaria per ratifiche. Le decisioni D01–D04 risultavano approvate nella
 | D28 | Accettazione pilota PM00.06 | decision | approved | 2026-12-30 | Daniele | Pilota accettato con riserve; verifiche preliminari D29 autorizzate, nessun merge. |
 | D29 | Integrazione sperimentale PM00.06 | decision | approved | 2026-12-30 | Daniele | Autorizzati squash PR #3, pubblicazione Pages e consolidamento; integrazione riuscita, collaudo pendente. Nessuna ratifica definitiva. |
 | D30 | Avvio pilota metodologico Home Assistant | decision | approved | 2026-12-30 | Daniele | Autorizzati PM00.07 e mandato HA00 A–B in sola lettura; C–F e modifiche esterne non autorizzati. PM02.04 separata. |
+| D31 | Accettazione tecnica pilota privato PM02.04 | decision | approved | 2026-12-30 | Daniele | Accettazione A–D con riserve; riconciliazione documentale e analisi preliminare integrazione autorizzate; nessun merge o pubblicazione. |
 
 ## Evidenze e limiti
 - D01–D04: registro precedente collegato sopra; mantenute formulazioni originarie e storico Git.
