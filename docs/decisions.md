@@ -34,6 +34,8 @@ Fonte primaria per ratifiche. Le decisioni D01–D04 risultavano approvate nella
 | D26 | Mandato PM01.03 | decision | approved | 2026-12-30 | Daniele | Specifica tecnica versionata PMDS v0.2 con consultazione PM02, nessuna implementazione. |
 | D27 | Consolidamento ufficiale | decision | approved | 2026-12-30 | Daniele | Conservazione candidato previa verifica di riservatezza; aggiornamento roadmap, decisioni e checkpoint. |
 
+| D28 | Accettazione pilota PM00.06 | decision | approved | 2026-12-30 | Daniele | Pilota accettato con riserve; verifiche preliminari D29 autorizzate, nessun merge. |
+
 ## Evidenze e limiti
 - D01–D04: registro precedente collegato sopra; mantenute formulazioni originarie e storico Git.
 - D05–D09: raccordo PM01 del 29 dicembre 2026, verifica PM00 e accettazione esplicita di Daniele nella chat PM00; questa registrazione è evidenza documentale, non un test dell'interprete.
@@ -48,3 +50,5 @@ Fonte primaria per ratifiche. Le decisioni D01–D04 risultavano approvate nella
 - D13–D22: indirizzi e mandati approvati da Daniele in PM00 il 30 dicembre 2026; [piano evolutivo](piani/evoluzione-metodo.md). Consultazioni metodologiche acquisite come rapporti, non audit indipendenti. Nessuna ratifica di un nuovo contratto PMDS.
 
 - D23–D27: approvazione esplicita di Daniele in PM00. [Rapporto di acquisizione e pilota](piani/pm00.06-ab.md). PMDS v0.1 resta vigente.
+
+- D28: accettazione esplicita di Daniele; [verifiche preliminari D29](piani/pm00.06-d29.md).
