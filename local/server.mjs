@@ -12,7 +12,7 @@ export async function createLocalServer({publicRoot,privateRoot,port=8765,projec
   registry.set(p.id,{load:p.load,refresh:p.refresh});
  }
  const server=http.createServer(async(req,res)=>{
-  const send=(status,body,extra={})=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Cross-Origin-Resource-Policy':'same-origin','Content-Security-Policy':"default-src 'none'; frame-ancestors 'none'",...extra});res.end(JSON.stringify(body))};
+  const send=(status,body,extra={})=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff','Cross-Origin-Resource-Policy':'same-origin','Content-Security-Policy':"default-src 'none'; frame-ancestors 'none'",...extra});res.end(JSON.stringify(body))};
   const host=`127.0.0.1:${server.address().port}`, origin=`http://${host}`;
   if(req.headers.host!==host|| (req.headers.origin!==undefined&&req.headers.origin!==origin)||['cross-site','same-site'].includes(req.headers['sec-fetch-site']))return send(403,{error:'Accesso negato'});
   try{
@@ -38,7 +38,7 @@ export async function createLocalServer({publicRoot,privateRoot,port=8765,projec
    }
    if(serveStatic&&req.method==='GET'){
     const asset=await readStatic(pub,req.url);
-    if(asset){res.writeHead(200,{'Content-Type':asset.type,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Cross-Origin-Resource-Policy':'same-origin','Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; connect-src 'self' https://api.github.com https://raw.githubusercontent.com; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"});return res.end(asset.body)}
+    if(asset){res.writeHead(200,{'Content-Type':asset.type,'Cache-Control':'no-store','Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff','Cross-Origin-Resource-Policy':'same-origin','Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; connect-src 'self' https://api.github.com https://raw.githubusercontent.com; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"});return res.end(asset.body)}
    }
    if(req.method!=='GET')return send(405,{error:'Metodo non consentito'});
    return send(404,{error:'Risorsa non disponibile'});
