@@ -56,8 +56,8 @@ Il percorso METODO comprende standard storico v0.5, metodo generale, piloti e sp
 | PM01.05 | Consolidamento teorico del metodo organizzativo | task | completed | METODO | PM01.04 | PM01 | very_high | accepted_with_reservations | [D44](piani/pm01-d44.md) |
 | PM01.06 | Allineamento del linguaggio e del contratto PMDS | task | completed | METODO | PM01.05 | PM01 | very_high | accepted_with_reservations | [D44](piani/pm01-d44.md) |
 | PM01.07 | Istruzioni trasferibili ai Master e procedura di adozione | task | completed | METODO | PM01.06 | PM01 | very_high | accepted_with_reservations | [D44](piani/pm01-d44.md) |
-| PM00.08 | Propagazione e riallineamento documentale dei progetti | task | in_progress | METODO | PM01.07 | PM00 | very_high | pending | [D45](piani/pm00.08-d45.md) |
-| PM01.08 | Benchmark circoscritto degli standard riconosciuti | task | planned | METODO | PM00.08 | PM01 | very_high | not_submitted | [D48](piani/pm00-d48.md) |
+| PM00.08 | Propagazione e riallineamento documentale dei progetti | task | completed | METODO | PM01.07 | PM00 | very_high | accepted_with_reservations | [D49](piani/pm01.08-d49.md) |
+| PM01.08 | Benchmark circoscritto degli standard riconosciuti | task | in_progress | METODO | PM00.08 | PM01 | very_high | not_submitted | [D49](piani/pm01.08-d49.md) |
 | PM01.09 | Nucleo minimo metodo e standard | task | planned | METODO | PM01.08 | PM01 | very_high | not_submitted | [D48](piani/pm00-d48.md) |
 | PM00.10 | Adozione effettiva dello standard | task | planned | METODO | PM01.09 | PM00 | very_high | not_submitted | [D48](piani/pm00-d48.md) |
 | PM00.09 | Validazione sul campo del metodo e della rappresentazione | task | planned | METODO | PM00.10 | PM00 | high | not_submitted | [D48](piani/pm00-d48.md) |
@@ -118,3 +118,5 @@ Il percorso METODO comprende standard storico v0.5, metodo generale, piloti e sp
 Sequenza prevalente per le nuove attività: completamento PM00.08; benchmark circoscritto; nucleo minimo metodo/standard e sintesi operative; adozione effettiva AC/HA/PM; dashboard minima coerente; sperimentazione reale e correzioni. PM00.09 da ricollocare per evitare verifiche applicative approfondite su semantica ancora in valutazione. Nessuna nuova assegnazione PM01/PM02/PM03, migrazione o revoca implicita. [D48](piani/pm00-d48.md).
 
 - D47: caso pilota HA concluso, accettato e RA08 locale chiusa; riserve non bloccanti conservate. Nessun nuovo obbligo metodologico, nessuna replica AC. PM00.08 resta in_progress per verifica interna; D48 in attesa di feedback. [Chiusura](piani/pm00.08-d47.md).
+
+- D49 (01/01/2027): PM00.08 conclusa con riserve; PM01.08 autorizzata, presa in carico da comunicare. PM02 contribuisce B06 entro il mandato; nessuna ripresa applicativa. Le annotazioni precedenti di attesa sono storiche.

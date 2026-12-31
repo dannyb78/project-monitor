@@ -1,16 +1,16 @@
-# Stato operativo — 31 dicembre 2026
+# Stato operativo — 1 gennaio 2027
 
 ## Checkpoint
 | Campo | Valore |
 |---|---|
-| Data | 2026-12-31 |
+| Data | 2027-01-01 |
 | Versione applicativa | v0.8 candidata integrata; pubblicazione confermata da Daniele |
 | Baseline applicativa | main 35814fb315fec04001b1a949f0edefdb4b02eb91 (PR #6) |
 | Contratto sperimentale | [PMDS v0.1](https://github.com/dannyb78/project-monitor/blob/751dcea6749411aebf306661d313c538315664a3/docs/standards/pmds-v0.1.md) |
-| Ultimo blocco | D45: PM01.05–07 ratificate con riserve |
-| Prossimo punto di ripresa | [D45: PM00.08](docs/piani/pm00.08-d45.md), propagazione ai Master e riallineamento |
+| Ultimo blocco | D49: PM00.08 chiusa con riserve; RA08 PM accettato |
+| Prossimo punto di ripresa | [D49: PM01.08](docs/piani/pm01.08-d49.md), benchmark B01–B08; PM02 contributo B06 |
 | Criticità | Causa storica HTTP 403 ignota; riduzione non misurata su traffico reale prolungato; fallback senza Web Locks non atomico, nessun coordinamento fra dispositivi; priorità Issue non associate, leggibilità diagnostica; tracciabilità SD e catalogo V incompleti |
-| Autorizzazioni pendenti | Mandati locali di adozione e ripresa applicativa separati; migrazione v0.2 non implicita |
+| Autorizzazioni pendenti | Accettazione benchmark, ratifica e merge riservati a Daniele; software e migrazioni sospesi |
 
 ## Evidenze e contesto
 - D10: squash PR #1 riuscito; precedente collaudo Pages con due progetti navigabili riferito positivo da Daniele, problema di sincronizzazione successivamente affrontato da PM02.02.
@@ -92,3 +92,5 @@
 - D48: consultazioni PM01/PM02/HA00/AC00 concluse 4/4, favorevoli; integrazioni qualitative registrate nel [piano D48](docs/piani/pm00-d48.md). Roadmap invariata. PM00.08 verifica interna residua; benchmark non ancora attivato.
 
 - PM00.08: ricognizione interna e verifica branch/PR effettuate; zero PR aperte, branch storico pilota conservato. Audit indipendente RA08 PM e accettazione residui; benchmark D48 non attivo. [D46](docs/piani/pm00.08-d46.md).
+
+- D49 approvata da Daniele il 01/01/2027: RA08 PM 7/7 con due riserve non bloccanti (audit riferito), PM00.08 accettata con riserve e chiusa; PM01.08 autorizzata, PM01 capofila e PM02 B06. Presa in carico da comunicare. Le annotazioni precedenti sono storiche. [Mandato](docs/piani/pm01.08-d49.md).
