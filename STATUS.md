@@ -76,3 +76,5 @@
 - PM00.08 / HA00 (31 dicembre 2026): raccordo ricevuto, master privato verificato a `88e47316`; adozione documentale accettata con riserve da Daniele. RA08 sostanziale (facoltà operative incomplete), RA14 non eseguita per scelta del pilota; prove indipendenti pre-consolidamento e nessuna successione reale. Autonomia comportamentale non conforme secondo rapporto HA00. PM00.08 aperta in attesa AC00. [Dettagli](docs/piani/pm00.08-d45.md).
 
 - D46 approvata da Daniele: mitigazione RA08 trasversale, riconciliazione facoltà vigenti e audit mirato in PM00.08–09. RA08 resta aperta fino a verifica; HA00 accettata con riserve, AC00 atteso. Nessuna migrazione o ripresa software. [D46](docs/piani/pm00.08-d46.md).
+
+- HA00 D46 (31/12/2026): commit master `b67c3133` verificato (2 documenti, +27/-0); audit 6/7 positivo riferito da HA00, non rieseguito PM00; RA08 parziale e aperto per completezza non dimostrata delle facoltà operative specifiche. Auditor dichiara GPT-6, non attestata configurazione Instant prescritta. Valutazione PM00 favorevole con riserva, accettazione di Daniele pendente. PM00.08 resta in corso. [Raccordo](docs/piani/pm00.08-d46.md).

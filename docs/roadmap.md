@@ -102,3 +102,5 @@ Il percorso METODO comprende standard storico v0.5, metodo generale, piloti e sp
 - Daniele ratifica l'adozione HA00 D45 con riserve; RA08 aperta, PM00.08 in corso in attesa del raccordo AC00.
 
 - D46: mitigazione RA08 assorbita in PM00.08 (facoltà permanenti e mandati attivi) e PM00.09 (audit mirato). Applicazione HA, AC e PM; nessun nuovo gate generale, nessuna ricostruzione storica artificiale. [D46](piani/pm00.08-d46.md).
+
+- HA00 D46: mitigazione documentale completata, commit HA `b67c3133` verificato in sola lettura, audit riferito 6/7 criteri e RA08 residuo parziale. Valutazione PM00 favorevole con riserva in attesa di ratifica Daniele. PM00.08 non conclusa; blocco HA non riaperto. [D46](piani/pm00.08-d46.md).
