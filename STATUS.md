@@ -68,3 +68,5 @@
 - Valutazione PM00 D43 (31 dicembre 2026): PR #6 integrata, CI e deploy Pages verificati success, panoramica approvata funzionalmente da Daniele, pilota HA positivo salvo Issue/PR non acquisiti; PM03.01–04 valutate favorevolmente con riserve. Ratifica finale di Daniele ancora da esplicitare; v0.8 non completata. PM01/PM02 non attivate. [Rapporto](docs/piani/pm03-d43.md).
 
 - D44 vigente: D43 ratificata con riserve; v0.8 sospesa al checkpoint stabile. PM01.05–07 unico mandato autorizzato, presa in carico da effettuare nella chat PM01. PM00.08–09 e ripresa software pianificate. Instant obbligatorio; cambio modello bloccato da Daniele: incertezza sostanziale o insufficienza richiedono checkpoint e segnalazione, non escalation. Nessun nuovo codice o intervento esterno. [Mandato](docs/piani/pm01-d44.md).
+
+- Addendum D44: mandato PM01.05–07 integrato con consapevolezza del perimetro, successione verificabile e audit di ricostruibilità. Priorità, facoltà e vincolo Instant invariati; nessun nuovo gate. [Mandato aggiornato](docs/piani/pm01-d44.md).
