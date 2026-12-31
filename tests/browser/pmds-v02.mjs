@@ -44,8 +44,10 @@ function install({docs,sha,tree,project,registry}){
     if(document.getElementById('syncState').textContent!=='Aggiornato da GitHub'||document.getElementById('refresh').disabled)return;
     if(!stage){
      if(requests.length!==9)throw Error('initial count '+requests.length);
+     if(!document.querySelector('[data-tab="Panoramica"].active'))throw Error('initial overview');
+     document.querySelector('[data-tab="Grafo"]').click();
      document.querySelector('[data-graph-node="demo:default:M"]').dispatchEvent(new MouseEvent('click',{bubbles:true}));
-     for(const [tab,text] of [['Panoramica','Panoramica'],['Fronti aperti','Fronti aperti'],['Roadmap','Primo'],['Decisioni','Decisioni documentate'],['Backlog','GitHub'],['Pull request','GitHub'],['Fonti','Checkpoint documentato']]){
+     for(const [tab,text] of [['Panoramica','Milestone concluse'],['Fronti aperti','Fronti aperti'],['Roadmap','Primo'],['Decisioni','Decisioni documentate'],['Backlog','GitHub'],['Pull request','GitHub'],['Fonti','Checkpoint documentato']]){
       document.querySelector('[data-tab="'+tab+'"]').click();
       if(!document.getElementById('view').textContent.includes(text))throw Error(tab);
      }
