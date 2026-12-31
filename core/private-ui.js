@@ -57,6 +57,7 @@ async function mountPrivateProject(entry){
   $('diagMeta').textContent='Cache sul servizio locale · aggiornamento ogni 5 minuti a pagina visibile · Issue e PR non acquisite';
   $('diagSources').textContent=p.sources.map(s=>s.path).join(' · ');
   $('diagLog').textContent=lastAttempt?'Ultimo tentativo: '+new Date(lastAttempt).toLocaleString('it-IT'):'Nessun tentativo in questa sessione.';
+  if(typeof renderDiagnosticPanel==='function')renderDiagnosticPanel(model?.diagnostics??model?.warnings??[],current,error);
  }
  $('projectRepo').textContent=p.repository;
  try{const r=await request('/snapshot');if(r.status===200)adopt(r.snapshot);show(current?'Fotografia privata locale · sola lettura':'Nessuna fotografia disponibile')}catch{show('Caricamento non riuscito')}

@@ -40,7 +40,7 @@ function startSync(p,adapter,initial){
  }
  function freshnessText(d){const f=d?.freshness;return 'SHA verificato: '+fmt(Date.parse(f?.headAt))+' · Documenti acquisiti: '+fmt(Date.parse(f?.documentsAt))+' · Issue: '+fmt(Date.parse(f?.issuesAt))+' · PR: '+fmt(Date.parse(f?.prsAt))}
  function updateMeta(){$('syncMeta').textContent='Ultima fotografia valida: '+(current?fmt(Date.parse(current.at))+' · '+p.branch+' '+current.sha.slice(0,8):'—')+' | Ultima acquisizione riuscita: '+(lastAcquisition?fmt(Date.parse(lastAcquisition.at))+' · '+lastAcquisition.sha.slice(0,8):'—')+' | Ultimo tentativo: '+fmt(Math.max(lastAttempt,attempts[0]?.at||0))+' | '+freshnessText(current);renderDiag()}
- function label(status,error=''){$('syncState').textContent=status;$('syncWarnings').textContent=[...(currentModel?.warnings||[]),error].filter(Boolean).join(' · ');updateMeta()}
+ function label(status,error=''){$('syncState').textContent=status;$('syncWarnings').textContent=[...(currentModel?.warnings||[]),error].filter(Boolean).join(' · ');updateMeta();if(typeof renderDiagnosticPanel==='function')renderDiagnosticPanel(currentModel?.diagnostics??currentModel?.warnings??[],current,error)}
  function interpret(d){return validateModel(adapter.interpret(validateSnapshot(d,p),p))}
  function commit(d,m){mountModel(p,d,m);current=d;currentModel=m}
  const cached=storage.read(key);

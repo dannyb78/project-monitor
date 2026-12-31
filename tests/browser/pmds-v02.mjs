@@ -44,8 +44,10 @@ function install({docs,sha,tree,project,registry}){
     if(document.getElementById('syncState').textContent!=='Aggiornato da GitHub'||document.getElementById('refresh').disabled)return;
     if(!stage){
      if(requests.length!==9)throw Error('initial count '+requests.length);
+     if(!document.querySelector('[data-tab="Panoramica"].active'))throw Error('initial overview');
+     document.querySelector('[data-tab="Grafo"]').click();
      document.querySelector('[data-graph-node="demo:default:M"]').dispatchEvent(new MouseEvent('click',{bubbles:true}));
-     for(const [tab,text] of [['Roadmap','Primo'],['Backlog','GitHub'],['Pull request','GitHub'],['Fonti','Checkpoint documentato']]){
+     for(const [tab,text] of [['Panoramica','Milestone concluse'],['Fronti aperti','Fronti aperti'],['Roadmap','Primo'],['Decisioni','Decisioni documentate'],['Backlog','GitHub'],['Pull request','GitHub'],['Fonti','Checkpoint documentato']]){
       document.querySelector('[data-tab="'+tab+'"]').click();
       if(!document.getElementById('view').textContent.includes(text))throw Error(tab);
      }
@@ -77,5 +79,5 @@ try{
  ],{timeout:30000});
  assert(!stdout.includes('data-failure='),stdout.match(/data-failure="[^"]*"/)?.[0]);
  assert(stdout.includes('data-smoke="passed"'),stdout.slice(0,160)+stdout.match(/id="sync(?:State|Warnings)"[^>]*>[^<]*/g)?.join(' '));
- console.log('PASS Chrome DOM: bootstrap, dynamic adapter, five views, manual refresh and reuse');
+ console.log('PASS Chrome DOM: bootstrap, dynamic adapter, seven views, manual refresh and reuse');
 }finally{server.close();rmSync(dir,{recursive:true,force:true});}

@@ -38,7 +38,7 @@ Il percorso METODO comprende standard storico v0.5, metodo generale, piloti e sp
 | PM00.05 | Collaudo multiprogetto e valutazione sperimentale | task | completed | v0.6 | PM02.01 | PM00 | Non determinabile | accepted_with_reservations | [D12](decisions.md) |
 | PM02.02 | Affidabilità e ottimizzazione della sincronizzazione | task | completed | v0.6 | PM02.01 | PM02 | high | accepted_with_reservations | [Rapporto](piani/pm02.02.md) |
 | PM02.03 | Associazione esplicita priorità e Issue | task | suspended | v0.6 | PM02.01 | PM02 | medium | not_submitted | [D39: requisiti ricompresi in PM02.05](piani/pm02.05-d39.md) |
-| PM03.01 | Leggibilità diagnostica | task | planned | v0.6 | PM02.01 | PM03 | low | not_submitted | [Rapporto](piani/pm02.01-d.md) |
+| PM03.01 | Leggibilità diagnostica | task | in_progress | v0.8 | PM02.01 | PM03 | low | not_submitted | [Mandato D43](piani/pm03-d43.md) |
 | v0.7 | Integrazione Home Assistant | milestone | completed | — | PM00.05 | PM00 | Non determinabile | accepted_with_reservations | [Chiusura D35](piani/pm02.04-d35-closure.md) |
 | v0.8 | Audit e panoramica aggregata | milestone | planned | — | v0.6 | PM00 | Non determinabile | not_submitted | — |
 | v0.9 | Consolidamento e regressioni | milestone | planned | — | v0.8 | PM00 | Non determinabile | not_submitted | — |
@@ -49,9 +49,9 @@ Il percorso METODO comprende standard storico v0.5, metodo generale, piloti e sp
 | PM02.04.C | Integrazione minima reversibile | task | completed | PM02.04 | PM02.04.B | PM02 | Non determinabile | accepted_with_reservations | [Accettazione D31](piani/pm02.04-d31.md) |
 | PM02.04.D | Collaudo e sincronizzazione | task | completed | PM02.04 | PM02.04.C | PM02 | Non determinabile | accepted_with_reservations | [Accettazione D31](piani/pm02.04-d31.md) |
 | PM02.05 | Evoluzione del motore secondo il contratto informativo | task | completed | v0.8 | PM01.04 | PM02 | Non determinabile | accepted_with_reservations | [D41: integrazione e collaudo 6/6](piani/pm02.05-rapporto.md) |
-| PM03.02 | Evoluzione delle viste di governo | task | planned | v0.8 | PM02.05 | PM03 | Non determinabile | not_submitted | [Piano evolutivo](piani/evoluzione-metodo.md) |
-| PM03.03 | Riepilogo immediato dei fronti aperti | task | planned | v0.8 | PM02.04 | PM03 | medium | not_submitted | [D36](piani/pm01.03-d36.md) |
-| PM03.04 | Icona progetto, favicon e identità grafica | task | planned | v0.8 | Nessuno | PM03 | low | not_submitted | [D36](piani/pm01.03-d36.md) |
+| PM03.02 | Evoluzione delle viste di governo | task | in_progress | v0.8 | PM02.05 | PM03 | Non determinabile | not_submitted | [Mandato D43](piani/pm03-d43.md) |
+| PM03.03 | Riepilogo immediato dei fronti aperti | task | in_progress | v0.8 | PM02.04 | PM03 | medium | not_submitted | [Mandato D43](piani/pm03-d43.md) |
+| PM03.04 | Icona progetto, favicon e identità grafica | task | in_progress | v0.8 | Nessuno | PM03 | low | not_submitted | [Mandato D43](piani/pm03-d43.md) |
 
 ## Condizioni e limiti
 - Priorità alta di PM02.01 coerente con la priorità dell'automonitoraggio; PM02.02 alta secondo mandato PM00/Daniele; non attribuire livelli alle altre attività senza decisione esplicita. Il caso privato non blocca audit e aggregazione generici.
@@ -78,3 +78,5 @@ Il percorso METODO comprende standard storico v0.5, metodo generale, piloti e sp
 - D39: PM01.04 accettata con riserve; export pubblico soltanto, immutato; PM02.05 unico mandato attivo dopo verifica del consolidamento, con requisiti PM02.03 ricompresi (nessuna ripresa separata). V0.1 operativo, nessuna migrazione o autorizzazione al rilascio applicativo. PM03 resta pianificata; PM03.03 richiesto nella prossima versione applicativa. [Mandato](piani/pm02.05-d39.md).
 
 - Chiusura D41 (31 dicembre 2026): deploy Pages 52933768752 verificato success; Daniele conferma collaudo pubblico 6/6 (apertura, navigazione CV/PM, refresh manuale, grafo/roadmap/Issue, assenza HA pubblico, nessuna regressione evidente). PM02.05 completata e accettata con riserve. Nessuna riesecuzione indipendente del collaudo browser o locale HA; nessuna migrazione reale v0.2 o certificazione integrale. PM03 resta pianificata fino ad autorizzazione del mandato.
+
+- D43 (31 dicembre 2026): mandato unitario PM03.01–04 avviato sul branch `pm03/d43-dashboard-v08`. PR candidata #6 in bozza; integrazione subordinata a regressioni, verifica riservatezza, CI e collaudo funzionale di Daniele. Nessuna migrazione PMDS v0.2. [Checkpoint](piani/pm03-d43.md).

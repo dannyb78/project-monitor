@@ -47,6 +47,7 @@ Fonte primaria per ratifiche. Le decisioni D01–D04 risultavano approvate nella
 | D39 | Pubblicazione documentale PMDS v0.2 e avvio PM02.05 | decision | approved | 2026-12-30 | Daniele | PM01.04 accettata con riserve; autorizzato solo export pubblico candidato e, dopo verifica positiva, avvio PM02.05 in autonomia D38. Requisiti PM02.03 ricompresi; v0.1 operativo; rilascio applicativo separato. [Mandato](piani/pm02.05-d39.md) |
 | D41 | Integrazione PM02.05 e D40 | decision | approved | 2026-12-31 | Daniele | Accettazione tecnica con riserve; squash PR #5 e pubblicazione Pages autorizzati congiuntamente; merge riuscito in ae8aa692; deploy positivo e collaudo pubblico 6/6 confermato. PMDS v0.1 operativo, nessuna migrazione. [Rapporto](piani/pm02.05-rapporto.md) |
 | D42 | Mandati per fase e continuità operativa | decision | approved | 2026-12-31 | Daniele | Rafforzamento D38: autonomia per intere fasi, blocchi Instant interni, facoltà preventive esplicite, raccordo finale; rientro anticipato per decisioni trasversali, coinvolgimento operativo di altre chat o impedimenti sostanziali. [Regole](../AGENTS.md) |
+| D43 | Mandato integrale evoluzione dashboard v0.8 | decision | approved | 2026-12-31 | Daniele | PM03 responsabile delle fasi PM03.01–04, test e PR unitaria, integrazione Pages subordinata al collaudo; D38/D42 applicate; nessuna migrazione PMDS v0.2 o modifica ai progetti monitorati. [Piano e checkpoint](piani/pm03-d43.md) |
 
 ## Evidenze e limiti
 - D01–D04: registro precedente collegato sopra; mantenute formulazioni originarie e storico Git.
