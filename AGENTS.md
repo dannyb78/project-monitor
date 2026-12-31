@@ -33,3 +33,5 @@ Il metodo D44 è ratificato con riserve; consultare [decisione e adozione](docs/
 
 ## D46 — ricostruibilità delle facoltà vigenti
 Documentare facoltà permanenti dei ruoli, facoltà specifiche dei mandati e atti riservati all'autorità. Consolidare le variazioni esplicite nelle fonti ufficiali contestualmente, senza seconda approvazione; coordinare ricadute trasversali. Riconciliare mandati attivi e chiedere conferma delle sole facoltà incerte prima degli atti interessati. Per mandati sospesi/futuri verificare alla riattivazione; per attività storiche concluse conservare evidenze e lacune. Nessuna autorizzazione dedotta da stato, commit o test. [D46](docs/piani/pm00.08-d46.md).
+
+- D48: priorità a metodo e standard minimo realmente utilizzabili, benchmark circoscritto degli standard riconosciuti, adozione effettiva nei progetti reali, poi dashboard minima e sperimentazione. Proporzionalità e sintesi operative; nessuna compatibilità universale, orchestrazione o migrazione implicita. Nuovi mandati da definire dopo feedback dei coordinatori; preservare quelli vigenti. [D48](docs/piani/pm00-d48.md).

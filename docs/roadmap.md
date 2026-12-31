@@ -108,3 +108,6 @@ Il percorso METODO comprende standard storico v0.5, metodo generale, piloti e sp
 - D47: intervento straordinario HA00 nell'ambito PM00.08 per riconciliazione autorizzazioni pregresse e proposta di baseline completa; verifica RA08 successiva. AC da valutare dopo raccordo, nessun intervento straordinario PM. Caso applicativo di integrazione preesistente, non fase ordinaria del metodo né nuovo requisito PMDS. [D47](piani/pm00.08-d47.md).
 
 - PM00.08 / AC00 (31 dicembre 2026): [rapporto acquisito](piani/pm00.08-d45.md), D45 accettata localmente con riserve, PR #218/#220/#221 integrate, main Chords Viewer `2bc44c90`, sei file documentali modificati. Nessun D47 straordinario AC, lacune limitate gestite via D46; HA D47 pendente e validazione PM00/PM00.09 ancora da svolgere. PM00.08 resta in_progress. [D47](piani/pm00.08-d47.md).
+
+## Indirizzo strategico D48 (approvato; pianificazione di dettaglio in attesa di feedback)
+Sequenza prevalente per le nuove attività: completamento PM00.08; benchmark circoscritto; nucleo minimo metodo/standard e sintesi operative; adozione effettiva AC/HA/PM; dashboard minima coerente; sperimentazione reale e correzioni. PM00.09 da ricollocare per evitare verifiche applicative approfondite su semantica ancora in valutazione. Nessuna nuova assegnazione PM01/PM02/PM03, migrazione o revoca implicita. [D48](piani/pm00-d48.md).

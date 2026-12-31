@@ -82,3 +82,5 @@
 - D47 approvata: ricognizione straordinaria delle autorizzazioni HA, misura estemporanea di integrazione di un progetto preesistente; AC da valutare dopo rapporto, nessuna attivazione straordinaria PM. RA08 aperta, nessuna revoca o estensione implicita. [D47](docs/piani/pm00.08-d47.md).
 
 - PM00.08 / AC00 (31/12/2026): D45 Chords Viewer accettata da Daniele con riserve non bloccanti, PR #218/#220/#221 e main `2bc44c90` verificate. Audit riferito RA 7/9/2, SM 3/4; successione reale e rappresentabilità MP non testate. D47 straordinaria non necessaria per AC, D46 ordinaria. HA D47 in corso; PM00.08 non conclusa fino alla sua integrazione e al bilancio interno. [Raccordo](docs/piani/pm00.08-d45.md).
+
+- D48 approvata da Daniele il 31/12/2026: indirizzo strategico metodo/standard prima della dashboard personale, benchmark circoscritto e adozione reale. In attesa dei feedback dei coordinatori prima di definire nuovi mandati. D47 e attività già autorizzate preservate; sviluppo dashboard sospeso, PM00.09 da ripianificare. [D48](docs/piani/pm00-d48.md).

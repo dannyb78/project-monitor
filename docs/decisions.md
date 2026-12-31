@@ -57,6 +57,8 @@ Fonte primaria per ratifiche. Le decisioni D01–D04 risultavano approvate nella
 
 | D47 | Riconciliazione straordinaria delle facoltà pregresse HA | decision | approved | 2026-12-31 | Daniele | Misura estemporanea di integrazione progetto preesistente; HA autorizzata alla ricognizione e proposta, AC da valutare dopo rapporto, nessuna attivazione PM. Revoche/ratifica cumulativa da approvare separatamente. [D47](piani/pm00.08-d47.md) |
 
+| D48 | Priorità strategica metodo e standard, benchmark e adozione reale | decision | approved | 2026-12-31 | Daniele | Dashboard personale secondaria; benchmark circoscritto, nucleo minimo, adozione, uso reale; nuovi mandati dopo feedback coordinatori. Nessuna migrazione implicita. [D48](piani/pm00-d48.md) |
+
 ## Evidenze e limiti
 - D01–D04: registro precedente collegato sopra; mantenute formulazioni originarie e storico Git.
 - D05–D09: raccordo PM01 del 29 dicembre 2026, verifica PM00 e accettazione esplicita di Daniele nella chat PM00; questa registrazione è evidenza documentale, non un test dell'interprete.

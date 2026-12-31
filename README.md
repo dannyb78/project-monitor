@@ -2,7 +2,7 @@
 Portale statico di monitoraggio GitHub in sola lettura. Configurazione multiprogetto: Chords Viewer (dannyb78/accordi) e Project Monitor (automonitoraggio di main mediante PMDS generico). Nessun cambiamento ai repository monitorati.
 
 ## Finalità
-Tre livelli complementari (D44): metodo organizzativo indipendente da piattaforme e collaboratori, standard documentale PMDS, applicazione di monitoraggio. Il portale non sostituisce la gestione operativa. [Piano evolutivo](docs/piani/evoluzione-metodo.md).
+Tre livelli complementari (D44): metodo organizzativo indipendente da piattaforme e collaboratori, standard documentale PMDS, applicazione di monitoraggio. D48 stabilisce la priorità strategica del metodo e dello standard informativo: patrimonio riutilizzabile anche indipendentemente dal software. La dashboard è uno strumento personale secondario di osservazione, diagnostica e supporto decisionale, non di governo o orchestrazione. [Indirizzo D48](docs/piani/pm00-d48.md). Il portale non sostituisce la gestione operativa. [Piano evolutivo](docs/piani/evoluzione-metodo.md).
 
 ## Avvio e pubblicazione
 - Da questa cartella: python -m http.server 8000, quindi aprire http://localhost:8000/.
