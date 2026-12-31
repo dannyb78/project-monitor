@@ -48,7 +48,7 @@ Il percorso METODO comprende standard storico v0.5, metodo generale, piloti e sp
 | PM02.04.B | Compatibilità documentale | task | completed | PM02.04 | PM02.04.A | PM02 | Non determinabile | accepted_with_reservations | [Accettazione D31](piani/pm02.04-d31.md) |
 | PM02.04.C | Integrazione minima reversibile | task | completed | PM02.04 | PM02.04.B | PM02 | Non determinabile | accepted_with_reservations | [Accettazione D31](piani/pm02.04-d31.md) |
 | PM02.04.D | Collaudo e sincronizzazione | task | completed | PM02.04 | PM02.04.C | PM02 | Non determinabile | accepted_with_reservations | [Accettazione D31](piani/pm02.04-d31.md) |
-| PM02.05 | Evoluzione del motore secondo il contratto informativo | task | in_progress | v0.8 | PM01.04 | PM02 | Non determinabile | not_submitted | [D39](piani/pm02.05-d39.md) |
+| PM02.05 | Evoluzione del motore secondo il contratto informativo | task | in_progress | v0.8 | PM01.04 | PM02 | Non determinabile | accepted_with_reservations | [D41: integrazione tecnica; collaudo pendente](piani/pm02.05-rapporto.md) |
 | PM03.02 | Evoluzione delle viste di governo | task | planned | v0.8 | PM02.05 | PM03 | Non determinabile | not_submitted | [Piano evolutivo](piani/evoluzione-metodo.md) |
 | PM03.03 | Riepilogo immediato dei fronti aperti | task | planned | v0.8 | PM02.04 | PM03 | medium | not_submitted | [D36](piani/pm01.03-d36.md) |
 | PM03.04 | Icona progetto, favicon e identità grafica | task | planned | v0.8 | Nessuno | PM03 | low | not_submitted | [D36](piani/pm01.03-d36.md) |

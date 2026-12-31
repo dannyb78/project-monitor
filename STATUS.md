@@ -54,3 +54,5 @@
 - D39: [export PMDS v0.2](docs/standards/README.md) e [mandato PM02.05](docs/piani/pm02.05-d39.md); riserve PM01.04 accettate, fixture non eseguite, v0.1 operativo. Nessuna modifica applicativa; PM03 e altre attività sospese non riattivate.
 
 - D42: [mandati per fase e continuità operativa](AGENTS.md) approvati. PM02.05/D40 consegnata con riserve; PR #5 aperta, head `798f2da4`, CI positiva. D41 resta proposta; nessun merge applicativo o avvio PM03 autorizzato da D42.
+
+- D41: PM02.05 accettata tecnicamente con riserve, PR #5 integrata in `ae8aa692`; pubblicazione Pages autorizzata, verifica deploy e collaudo reale pendenti. PMDS v0.1 operativo; PM03 non avviata. [Rapporto](docs/piani/pm02.05-rapporto.md).
