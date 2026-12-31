@@ -5,6 +5,16 @@ function validateSnapshot(d,p){
   const f=d.freshness;
   if(!f||typeof f.config!=='string'||!['headAt','documentsAt','issuesAt','prsAt'].every(k=>typeof f[k]==='string'&&Number.isFinite(Date.parse(f[k]))&&Date.parse(f[k])<=Date.parse(d.at))||Date.parse(f.documentsAt)>Date.parse(f.headAt))throw Error('Freschezza snapshot non valida');
  }
+ if(p.pmds02){
+  const c=p.pmds02,expected={projectId:p.id,repository:p.repository,branch:p.branch,adapter:p.adapter,
+    readerVersion:'D39-candidate-2',contractVersion:'0.2',profileId:'markdown-git',profileVersion:'1'};
+  if(p.privateLocal||!Object.entries(expected).every(([k,v])=>d.identity?.[k]===v)||!d.sourceResults||Object.keys(d.sourceResults).length!==Object.keys(d.docs??{}).length||
+    !Object.hasOwn(d.docs||{},c.indexPath)||Object.keys(d.docs).some(x=>!c.allowedPaths.includes(x)))
+    throw Error('Identità snapshot PMDS v0.2 non valida');
+  for(const [path,content] of Object.entries(d.docs))if(typeof content!=='string'||!content.trim()||
+    d.sourceResults[path]?.revision!==d.sha||d.sourceResults[path]?.status!=='acquired')
+    throw Error('Revisione PMDS v0.2 incoerente');
+ }
  if(p.pmds){
   const expected={projectId:p.id,repository:p.repository,branch:p.branch,adapter:p.adapter};
   if(!Object.entries(expected).every(([k,v])=>d.identity?.[k]===v)||!d.sourceResults||typeof d.docs!=='object'||!d.docs||!Object.hasOwn(d.docs,p.pmds.indexPath??'README.md'))throw Error('Identità snapshot PMDS non valida');
@@ -16,7 +26,7 @@ function validateSnapshot(d,p){
  return d;
 }
 function validateModel(m){
- const id=m.mode==='pmds'?/^[A-Za-z0-9][A-Za-z0-9_.-]*:[A-Za-z0-9][A-Za-z0-9_.-]*:[A-Za-z0-9][A-Za-z0-9_.-]*$/:/^[#A-Za-z0-9_.-]+$/;
+ const id=m.mode==='pmds-v02'?/^[A-Za-z0-9][A-Za-z0-9_.-]*:[A-Za-z0-9][A-Za-z0-9_.-]*(?:\/[A-Za-z0-9][A-Za-z0-9_.-]*)*:[A-Za-z0-9][A-Za-z0-9_.-]*$/:m.mode==='pmds'?/^[A-Za-z0-9][A-Za-z0-9_.-]*:[A-Za-z0-9][A-Za-z0-9_.-]*:[A-Za-z0-9][A-Za-z0-9_.-]*$/:/^[#A-Za-z0-9_.-]+$/;
  const groupId=/^[#A-Za-z0-9_.:-]+$/;
  if(!(m.records instanceof Map)||!m.records.has(m.defaultSelection)||!m.groups[m.defaultGroup])throw Error('Modello adattatore non valido');
  for(const [k,v] of m.records){if(!id.test(k)||v.id!==k||typeof v.name!=='string'||typeof v.state!=='string'||!/^https:\/\/github\.com\/[A-Za-z0-9_./#-]+$/.test(v.url))throw Error('Record non valido: '+k)}
@@ -24,7 +34,7 @@ function validateModel(m){
  const visit=(x,seen=new Set())=>{if(seen.has(x))throw Error('Ciclo gerarchico');for(const kid of m.children[x]||[])visit(kid,new Set([...seen,x]))};for(const k of Object.keys(m.children))visit(k);
  for(const n of m.nodes)if(!m.records.has(n[0])||!Number.isFinite(n[5])||!Number.isFinite(n[6]))throw Error('Nodo non valido');
  for(const [g,ids] of Object.entries(m.groups))if(!groupId.test(g)||!ids.size||![...ids].every(x=>m.nodes.some(n=>n[0]===x)))throw Error('Gruppo grafo non valido');
- if(m.mode==='pmds'&&m.edges.some(e=>!m.records.has(e[0])||!m.records.has(e[1])))throw Error('Relazione PMDS non valida');
+ if(['pmds','pmds-v02'].includes(m.mode)&&m.edges.some(e=>!m.records.has(e[0])||!m.records.has(e[1])))throw Error('Relazione PMDS non valida');
  return m;
 }
 

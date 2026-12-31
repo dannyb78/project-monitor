@@ -1,0 +1,25 @@
+{
+  "scenarioId": "R07",
+  "variant": "D40-normalized-integration",
+  "source": {
+    "scenarioPath": "docs/standards/pmds-v0.2/corpus/cases/R07.json",
+    "sourceBlob": "f24cb00c44e7992b6649320ea42f1800e5da8d59",
+    "oraclePath": "docs/standards/pmds-v0.2/corpus/attesi/R07.json"
+  },
+  "transformation": "D39 supplement() snapshot, materialized without changing originals",
+  "projectId": "demo",
+  "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "at": "2026-12-30T12:00:00+01:00",
+  "config": {
+    "declaredCapabilities": [
+      "N0"
+    ]
+  },
+  "events": [],
+  "docs": {
+    "roadmap.md": "## Record roadmap\n| ID | Titolo | Tipo | Stato | Genitore | Dipende da |\n|---|---|---|---|---|---|\n| M | Milestone | milestone | in_progress | | |\n| A | Primo | task | completed | M | |\n| B | Secondo | task | planned | M | A |\n\n## Relazioni avanzate\n| ID | Sorgente | Predicato | Destinazione | Ambito | Copertura |\n|---|---|---|---|---|---|\n| R1 | A | supersedes | B | modulo | parte1 |",
+    "decisions.md": "## Record decisioni\n| ID | Titolo | Tipo | Stato | Contenuto | Data | Autorità |\n|---|---|---|---|---|---|---|\n| D | Decisione | decision | approved | Test | 2026-12-30 | Responsabile |\n",
+    "STATUS.md": "## Checkpoint\n| Campo | Valore |\n|---|---|\n| Data | 2026-12-30 |\n| Baseline | SHA sintetico |\n| Attività correnti | B |\n| Prossimo punto di ripresa | B |\n",
+    "README.md": "## Standard documentale\n| Campo | Valore |\n|---|---|\n| Identificativo progetto | demo |\n| Standard | PMDS |\n| Versione standard | 0.2 |\n| Profilo di scambio | markdown-git |\n| Versione profilo | 1 |\n| Lingua | it |\n\n## Fonti ufficiali\n| Ruolo | Documento | Namespace | Sezione | Competenza |\n|---|---|---|---|---|\n| roadmap | [R](roadmap.md) | default | Record roadmap | advancement |\n| decisions | [D](decisions.md) | default | Record decisioni | decision |\n| status | [S](STATUS.md) | default | Checkpoint | checkpoint |\n| relations | [R](roadmap.md) | default | Relazioni avanzate | relations |\n\n## Capacità richieste\n| Capacità | Ambito | Necessaria |\n|---|---|---|\n| E2 | project | true |"
+  }
+}

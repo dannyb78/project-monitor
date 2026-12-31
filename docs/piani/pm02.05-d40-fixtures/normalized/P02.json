@@ -1,0 +1,40 @@
+{
+  "scenarioId": "P02",
+  "variant": "D40-normalized-integration",
+  "source": {
+    "scenarioPath": "docs/standards/pmds-v0.2/corpus/cases/P02.json",
+    "sourceBlob": "496ad3462ff16b0b5636ca3cc176082a04e7dbcf",
+    "oraclePath": "docs/standards/pmds-v0.2/corpus/attesi/P02.json"
+  },
+  "transformation": "D39 supplement() snapshot, materialized without changing originals",
+  "projectId": "demo",
+  "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "at": "2026-12-30T12:00:00+01:00",
+  "config": {
+    "declaredCapabilities": [
+      "N0"
+    ]
+  },
+  "events": [
+    {
+      "kind": "pronouncement",
+      "object": "A",
+      "scope": "build",
+      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "result": "accepted"
+    },
+    {
+      "kind": "pronouncement",
+      "object": "A",
+      "scope": "build",
+      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "result": "rejected"
+    }
+  ],
+  "docs": {
+    "roadmap.md": "## Record roadmap\n| ID | Titolo | Tipo | Stato | Genitore | Dipende da |\n|---|---|---|---|---|---|\n| M | Milestone | milestone | in_progress | | |\n| A | Primo | task | completed | M | |\n| B | Secondo | task | planned | M | A |\n\n\n## Pronunce\n| ID | Oggetto | Dimensione | Ambito | Revisione | Esito | Autorità | Data | Evidenza | Sostituisce |\n|---|---|---|---|---|---|---|---|---|---|\n| P1 | A | acceptance | build | git:example/demo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa | accepted | Owner | 2026-12-30 | test |  |\n| P2 | A | acceptance | build | git:example/demo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa | rejected | Owner | 2026-12-30 | test |  |\n",
+    "decisions.md": "## Record decisioni\n| ID | Titolo | Tipo | Stato | Contenuto | Data | Autorità |\n|---|---|---|---|---|---|---|\n| D | Decisione | decision | approved | Test | 2026-12-30 | Responsabile |\n",
+    "STATUS.md": "## Checkpoint\n| Campo | Valore |\n|---|---|\n| Data | 2026-12-30 |\n| Baseline | SHA sintetico |\n| Attività correnti | B |\n| Prossimo punto di ripresa | B |\n",
+    "README.md": "## Standard documentale\n| Campo | Valore |\n|---|---|\n| Identificativo progetto | demo |\n| Standard | PMDS |\n| Versione standard | 0.2 |\n| Profilo di scambio | markdown-git |\n| Versione profilo | 1 |\n| Lingua | it |\n\n## Fonti ufficiali\n| Ruolo | Documento | Namespace | Sezione | Competenza |\n|---|---|---|---|---|\n| roadmap | [R](roadmap.md) | default | Record roadmap | advancement |\n| decisions | [D](decisions.md) | default | Record decisioni | decision |\n| status | [S](STATUS.md) | default | Checkpoint | checkpoint |\n| pronouncements | [R](roadmap.md) | default | Pronunce | acceptance,authorization,verification |\n\n## Capacità richieste\n| Capacità | Ambito | Necessaria |\n|---|---|---|\n| E4 | project | true |"
+  }
+}

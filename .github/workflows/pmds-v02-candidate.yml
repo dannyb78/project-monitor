@@ -1,0 +1,28 @@
+name: PMDS v0.2 candidate validation
+on:
+  pull_request:
+    paths:
+      - 'core/**'
+      - 'adapters/**'
+      - 'tests/**'
+      - 'docs/standards/pmds-v0.2/**'
+      - '.github/workflows/pmds-v02-candidate.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: PMDS v0.2 focused corpus and contract
+        run: node tests/pmds-v02.mjs
+      - name: Existing v0.1, legacy, synchronization and private regressions
+        run: |
+          set -e
+          for test in tests/*.mjs; do
+            if [ "$test" = "tests/pmds-v02.mjs" ]; then continue; fi
+            node "$test"
+          done

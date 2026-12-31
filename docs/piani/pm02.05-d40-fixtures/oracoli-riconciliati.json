@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "authority": "derived-interpretation-of-ratified-B5",
+  "originalOraclesUntouched": true,
+  "createdOn": "2026-12-30",
+  "status": "technical-reconciliation; no normative amendment",
+  "cases": {
+    "G02": {
+      "original": {
+        "verdict": "reject",
+        "diagnostics": [
+          {
+            "code": "RECORD_INVALID",
+            "severity": "error"
+          }
+        ],
+        "reason": "Two consecutive backslashes do not escape the pipe; data row has seven cells and table header six."
+      },
+      "derived": "G02-escaped-pipe.json",
+      "derivedVerdict": "promote",
+      "basis": "B5 grammar: odd/even backslashes, structural cell count"
+    },
+    "K05": {
+      "original": {
+        "verdict": "reject",
+        "diagnostics": [
+          {
+            "code": "PRIORITY_UNMAPPED",
+            "severity": "error"
+          }
+        ],
+        "reason": "Same namespace and local priority urgent mapped inconsistently to high and low."
+      },
+      "derived": "K05-valid-mapping.json",
+      "derivedVerdict": "promote",
+      "basis": "B5 priority mapping may be many-to-one, incompatible overlaps are structural errors"
+    },
+    "A05": {
+      "original": {
+        "verdict": "not_applicable_as_retroactive_revocation",
+        "reason": "Original publicly downloaded copy cannot be erased by the source after revocation."
+      },
+      "futureExposurePolicy": "deny-or-suppress-without-authorization",
+      "basis": "B5 public-copy limitation and policy separation"
+    },
+    "CT-ORG-01": {
+      "original": {
+        "verdict": "reject",
+        "reason": "record types project and workstream are outside N0/B2 task/milestone/decision"
+      },
+      "derived": "CT-ORG-01-compatible.json",
+      "derivedVerdict": "promote",
+      "basis": "B2 task/milestone; D37 methodological addendum preserving one project, two lines, three independent product versions; no E6 aggregation",
+      "uncertainty": "Conceptual equivalence requires PM00 acceptance; not equivalent to adding native workstream types"
+    }
+  },
+  "diagnosticAdjustments": {
+    "I02": {
+      "append": [
+        {
+          "code": "REFERENCE_UNRESOLVED",
+          "severity": "warning"
+        }
+      ],
+      "basis": "N0 unresolved reference preserved as an advisory; source outside index does not trigger fetch."
+    },
+    "V08": {
+      "append": [
+        {
+          "code": "REFERENCE_UNRESOLVED",
+          "severity": "warning"
+        }
+      ],
+      "basis": "B4: unresolved external/unknown referenced record yields explicit warning."
+    },
+    "V11": {
+      "append": [
+        {
+          "code": "REFERENCE_UNRESOLVED",
+          "severity": "warning"
+        }
+      ],
+      "basis": "B4: unknown reference is not silently discarded."
+    },
+    "F02": {
+      "append": [
+        {
+          "code": "LINK_OUT_OF_SCOPE",
+          "severity": "warning"
+        }
+      ],
+      "basis": "Link outside project is recorded but not dereferenced."
+    },
+    "C05": {
+      "append": [
+        {
+          "code": "CONDITION_UNKNOWN",
+          "severity": "warning"
+        }
+      ],
+      "basis": "Supplemental E3 condition lacks corresponding scope/revision pronouncement."
+    },
+    "K05": {
+      "replace": [
+        {
+          "code": "PRIORITY_UNMAPPED",
+          "severity": "error"
+        }
+      ],
+      "basis": "Contradictory mapping for same namespace/key is structural per B5, unlike an unrecognized local priority."
+    }
+  }
+}
