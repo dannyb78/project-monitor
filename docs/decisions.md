@@ -44,8 +44,8 @@ Fonte primaria per ratifiche. Le decisioni D01–D04 risultavano approvate nella
 | D36 | Perimetro candidato PMDS v0.2 e ripresa PM01 | decision | approved | 2026-12-30 | Daniele | Quattro scelte candidate approvate; solo completamento specifica PM01; richieste dashboard pianificate; nessuna ratifica o implementazione. [Mandato](piani/pm01.03-d36.md) |
 | D37 | Ratifica documentale PMDS v0.2 | decision | approved | 2026-12-30 | Daniele | PM01.03 accettata con riserve; ratificati specifica normativa, addendum e profilo iniziale; v0.1 operativo; solo preparazione export, nessuna pubblicazione o sviluppo. [Mandato](piani/pm01.03-d37.md) |
 | D38 | Autonomia specialistica e raccordi per eccezioni | decision | approved | 2026-12-30 | Daniele | Mandati orientati al risultato, facoltà preventive esplicite, autonomia tecnica e checkpoint senza approvazioni ordinarie, consultazioni dirette e accettazioni aggregate; nessuna riapertura o estensione implicita. [Regole](../AGENTS.md) |
-
 | D39 | Pubblicazione documentale PMDS v0.2 e avvio PM02.05 | decision | approved | 2026-12-30 | Daniele | PM01.04 accettata con riserve; autorizzato solo export pubblico candidato e, dopo verifica positiva, avvio PM02.05 in autonomia D38. Requisiti PM02.03 ricompresi; v0.1 operativo; rilascio applicativo separato. [Mandato](piani/pm02.05-d39.md) |
+| D42 | Mandati per fase e continuità operativa | decision | approved | 2026-12-31 | Daniele | Rafforzamento D38: autonomia per intere fasi, blocchi Instant interni, facoltà preventive esplicite, raccordo finale; rientro anticipato per decisioni trasversali, coinvolgimento operativo di altre chat o impedimenti sostanziali. [Regole](../AGENTS.md) |
 
 ## Evidenze e limiti
 - D01–D04: registro precedente collegato sopra; mantenute formulazioni originarie e storico Git.
@@ -66,3 +66,5 @@ Fonte primaria per ratifiche. Le decisioni D01–D04 risultavano approvate nella
 - D29: [PR #3 integrata](https://github.com/dannyb78/project-monitor/pull/3), squash `9332615bad45e25ceb6c8eb9a29f9d72a9aa0a9e`, consolidamento `50165d324a8b5cc0c066918d3e2cf6c1976bb792`. Daniele ha confermato 8/8 controlli sul portale, fotografia `50165d32` alle 11:20:10, sincronizzazione senza errori e quattro warning storici; non costituisce ratifica del metodo né verifica indipendente dei workflow.
 
 - D39: approvazione esplicita di Daniele in PM00. [Rapporto e mandato](piani/pm02.05-d39.md). Pubblicazione esatta dell'export pubblico; riserve, test non eseguiti e rinvii conservati. Dossier privato escluso.
+
+- D42: approvazione di Daniele in PM00; direttiva permanente. D40 consegnata, D41 proposta non ancora autorizzata; nessuna autorizzazione implicita al merge PR #5 o all'avvio PM03.
