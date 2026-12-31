@@ -53,6 +53,8 @@ Fonte primaria per ratifiche. Le decisioni D01–D04 risultavano approvate nella
 
 | D45 | Ratifica metodo D44 e avvio adozione | decision | approved | 2026-12-31 | Daniele | PM01.05–07 accettate con riserve; PR #7 squash b7e2073; PMDS invariato; PM00.08 autorizzata, PM00.09 successiva. [Decisione](piani/pm00.08-d45.md) |
 
+| D46 | Ricostruibilità delle autorizzazioni vigenti e mitigazione RA08 | decision | approved | 2026-12-31 | Daniele | Facoltà permanenti, specifiche e riservate; riconciliazione mandati attivi, consolidamento contestuale delle variazioni, audit mirato. Nessuna ricostruzione storica artificiale o migrazione PMDS. [D46](piani/pm00.08-d46.md) |
+
 ## Evidenze e limiti
 - D01–D04: registro precedente collegato sopra; mantenute formulazioni originarie e storico Git.
 - D05–D09: raccordo PM01 del 29 dicembre 2026, verifica PM00 e accettazione esplicita di Daniele nella chat PM00; questa registrazione è evidenza documentale, non un test dell'interprete.

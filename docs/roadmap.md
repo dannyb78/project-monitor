@@ -100,3 +100,5 @@ Il percorso METODO comprende standard storico v0.5, metodo generale, piloti e sp
 - PM00.08 / HA00 (31 dicembre 2026): [rapporto e valutazione](piani/pm00.08-d45.md) documentano adozione integrata nel master HA `88e47316`, audit RA 7/8/2/1 (superati/parziali/non superati/non eseguiti) e SM 3/4 (superati/parziali), riserve RA08 su facoltà e RA14 non eseguita, nessuna verifica indipendente post-audit. Comportamento di HA00 non sempre coerente con autonomia D42, da verificare separatamente dal contratto documentale. PM00.08 resta `in_progress` per raccordo AC00; l'accettazione finale non è presunta.
 
 - Daniele ratifica l'adozione HA00 D45 con riserve; RA08 aperta, PM00.08 in corso in attesa del raccordo AC00.
+
+- D46: mitigazione RA08 assorbita in PM00.08 (facoltà permanenti e mandati attivi) e PM00.09 (audit mirato). Applicazione HA, AC e PM; nessun nuovo gate generale, nessuna ricostruzione storica artificiale. [D46](piani/pm00.08-d46.md).

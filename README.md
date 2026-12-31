@@ -43,3 +43,5 @@ Sviluppo applicativo sospeso al checkpoint D43. Priorità assoluta al metodo, al
 
 ## Metodo ratificato — D45
 [Metodo D44](docs/metodo/candidato-d44/01-metodo-organizzativo.md) ratificato con riserve; la denominazione storica candidato non annulla D45. [Adozione](docs/piani/pm00.08-d45.md) in corso, PMDS invariato, sviluppo applicativo sospeso.
+
+[D46 — ricostruibilità delle autorizzazioni vigenti](docs/piani/pm00.08-d46.md): mitigazione RA08 durante adozione e validazione.

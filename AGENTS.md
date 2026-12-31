@@ -30,3 +30,6 @@ Distinguere richieste interne al mandato, consultazioni pertinenti, richieste es
 
 ## D45 — riferimento metodologico vigente
 Il metodo D44 è ratificato con riserve; consultare [decisione e adozione](docs/piani/pm00.08-d45.md). PMDS invariato. PM00.08 prioritaria, PM00.09 successiva; sviluppo applicativo sospeso.
+
+## D46 — ricostruibilità delle facoltà vigenti
+Documentare facoltà permanenti dei ruoli, facoltà specifiche dei mandati e atti riservati all'autorità. Consolidare le variazioni esplicite nelle fonti ufficiali contestualmente, senza seconda approvazione; coordinare ricadute trasversali. Riconciliare mandati attivi e chiedere conferma delle sole facoltà incerte prima degli atti interessati. Per mandati sospesi/futuri verificare alla riattivazione; per attività storiche concluse conservare evidenze e lacune. Nessuna autorizzazione dedotta da stato, commit o test. [D46](docs/piani/pm00.08-d46.md).
