@@ -57,9 +57,14 @@ Il percorso METODO comprende standard storico v0.5, metodo generale, piloti e sp
 | PM01.06 | Allineamento del linguaggio e del contratto PMDS | task | completed | METODO | PM01.05 | PM01 | very_high | accepted_with_reservations | [D44](piani/pm01-d44.md) |
 | PM01.07 | Istruzioni trasferibili ai Master e procedura di adozione | task | completed | METODO | PM01.06 | PM01 | very_high | accepted_with_reservations | [D44](piani/pm01-d44.md) |
 | PM00.08 | Propagazione e riallineamento documentale dei progetti | task | in_progress | METODO | PM01.07 | PM00 | very_high | pending | [D45](piani/pm00.08-d45.md) |
-| PM00.09 | Validazione sul campo del metodo e della rappresentazione | task | planned | METODO | PM00.08 | PM00 | high | not_submitted | [D44](piani/pm01-d44.md) |
+| PM01.08 | Benchmark circoscritto degli standard riconosciuti | task | planned | METODO | PM00.08 | PM01 | very_high | not_submitted | [D48](piani/pm00-d48.md) |
+| PM01.09 | Nucleo minimo metodo e standard | task | planned | METODO | PM01.08 | PM01 | very_high | not_submitted | [D48](piani/pm00-d48.md) |
+| PM00.10 | Adozione effettiva dello standard | task | planned | METODO | PM01.09 | PM00 | very_high | not_submitted | [D48](piani/pm00-d48.md) |
+| PM00.09 | Validazione sul campo del metodo e della rappresentazione | task | planned | METODO | PM00.10 | PM00 | high | not_submitted | [D48](piani/pm00-d48.md) |
+| PM02.07 | Adeguamento del motore allo standard adottato | task | planned | v0.9 | PM00.09 | PM02 | high | not_submitted | [D48](piani/pm00-d48.md) |
+| PM00.11 | Sperimentazione reale e miglioramento | task | planned | METODO | PM03.05 | PM00 | high | not_submitted | [D48](piani/pm00-d48.md) |
 | PM02.06 | Acquisizione sicura di Issue e PR private | task | planned | v0.9 | PM00.09 | PM02 | medium | not_submitted | [D44](piani/pm01-d44.md) |
-| PM03.05 | Adeguamenti dashboard conseguenti alla validazione | task | planned | v0.9 | PM00.09 | PM03 | Non determinabile | not_submitted | [D44](piani/pm01-d44.md) |
+| PM03.05 | Dashboard minima coerente con lo standard adottato | task | planned | v0.9 | PM02.07 | PM03 | Non determinabile | not_submitted | [D48](piani/pm00-d48.md) |
 
 ## Condizioni e limiti
 - Priorità alta di PM02.01 coerente con la priorità dell'automonitoraggio; PM02.02 alta secondo mandato PM00/Daniele; non attribuire livelli alle altre attività senza decisione esplicita. Il caso privato non blocca audit e aggregazione generici.

@@ -86,3 +86,5 @@
 - D48 approvata da Daniele il 31/12/2026: indirizzo strategico metodo/standard prima della dashboard personale, benchmark circoscritto e adozione reale. In attesa dei feedback dei coordinatori prima di definire nuovi mandati. D47 e attività già autorizzate preservate; sviluppo dashboard sospeso, PM00.09 da ripianificare. [D48](docs/piani/pm00-d48.md).
 
 - D47 HA conclusa e accettata da Daniele; RA08 chiusa localmente. PM00 verifica baseline e delta documentale in sola lettura; audit riferito 7/7 con tre riserve non bloccanti, nessun subentro o test live. Nessuna replica AC. PM00.08 resta aperta per governo interno; D48 attende feedback. [Chiusura D47](docs/piani/pm00.08-d47.md).
+
+- Pianificazione D48 approvata e registrata: PM01.08–09, PM00.10, PM00.09 ricollocata, PM02.07, PM03.05, PM00.11; PM02.06 resta pianificata. Consultazioni PM01/PM02/AC00/HA00 da trasmettere, nessun mandato esecutivo attivo D48. Ricognizione interna PM00.08 avviata, verifica residui e audit indipendente pendenti. [D48](docs/piani/pm00-d48.md).
