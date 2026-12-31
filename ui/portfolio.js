@@ -19,6 +19,7 @@ async function initializePublicPortfolio(configs){
    registerPortfolioSnapshot(p,snapshot,model);
   }catch{/* Unavailable projects are reported as such, never silently counted as zero. */}
  }));
+ if(typeof tab!=='undefined'&&tab==='Panoramica'&&!project?.privateLocal)renderPortfolio();
 }
 function renderPortfolio(){
  const rows=portfolioConfigured.map(p=>({p,entry:portfolioSnapshots.get(p.id)}));
