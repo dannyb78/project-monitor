@@ -1,4 +1,4 @@
-# Project Monitor — v0.6 sperimentale
+# Project Monitor — v0.8 candidata
 Portale statico di monitoraggio GitHub in sola lettura. Configurazione multiprogetto: Chords Viewer (dannyb78/accordi) e Project Monitor (automonitoraggio di main mediante PMDS generico). Nessun cambiamento ai repository monitorati.
 
 ## Finalità
@@ -35,7 +35,5 @@ Adozione sperimentale, non certificata: [contratto versionato](https://github.co
 | Istruzioni | [AGENTS](AGENTS.md) | default |
 | Architettura | [Architettura](docs/architecture.md) | default |
 
-## PM03 D43 — candidato dashboard v0.8 (non pubblicato)
-Il [mandato PM03](docs/piani/pm03-d43.md) è in esecuzione nel branch `pm03/d43-dashboard-v08`, [PR #6](https://github.com/dannyb78/project-monitor/pull/6) in bozza. Include panoramica pubblica da snapshot validati e con data esplicita, fronti aperti indipendenti dai filtri, decisioni tipizzate, diagnostica graduata e favicon SVG. Nessuna migrazione PMDS v0.2, né sincronizzazione multiprogetto live implicita.
-
-Per collaudo del candidato senza modificare Pages: `git clone --branch pm03/d43-dashboard-v08 https://github.com/dannyb78/project-monitor.git`, `cd project-monitor`, `python -m http.server 8000`, poi aprire `http://localhost:8000/`. Usare un server statico locale, non `file://`. Il pilota Home Assistant richiede l'ambiente privato preesistente, non viene incluso nel portale pubblico.
+## PM03 D43 — dashboard v0.8 candidata
+[PR #6](https://github.com/dannyb78/project-monitor/pull/6) integrata in main; pubblicazione confermata da Daniele, ratifica definitiva pendente. Panoramica del singolo progetto, fronti aperti, decisioni, diagnostica graduata e favicon SVG. PMDS v0.1 operativo, v0.2 opt-in. Panoramica globale rinviata. Il servizio privato acquisisce soltanto documenti. [Rapporto D43](docs/piani/pm03-d43.md).
