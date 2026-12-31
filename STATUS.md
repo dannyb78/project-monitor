@@ -1,16 +1,16 @@
-# Stato operativo — 30 dicembre 2026
+# Stato operativo — 31 dicembre 2026
 
 ## Checkpoint
 | Campo | Valore |
 |---|---|
-| Data | 2026-12-30 |
-| Versione applicativa | v0.7 integrata e pubblicata nel perimetro PM02.04, con riserve |
-| Baseline applicativa | main 9541ce2ee516de52d142c480cf61045582cc86cf (PR #4) |
+| Data | 2026-12-31 |
+| Versione applicativa | v0.8 candidata integrata; pubblicazione confermata da Daniele |
+| Baseline applicativa | main 35814fb315fec04001b1a949f0edefdb4b02eb91 (PR #6) |
 | Contratto sperimentale | [PMDS v0.1](https://github.com/dannyb78/project-monitor/blob/751dcea6749411aebf306661d313c538315664a3/docs/standards/pmds-v0.1.md) |
-| Ultimo blocco | PM01.04 accettata con riserve; D39 pubblicazione del solo export pubblico PMDS v0.2, v0.1 operativo invariato |
-| Prossimo punto di ripresa | [D39 — PM02.05](docs/piani/pm02.05-d39.md): candidato motore v0.2, requisiti PM02.03 ricompresi, mandato autonomo dopo verifica della pubblicazione |
+| Ultimo blocco | D43: PM03.01–04 consegnate, ratifica PM00/Daniele pendente |
+| Prossimo punto di ripresa | [Raccordo D43](docs/piani/pm03-d43.md): valutazione finale e consolidamento linguaggio comune |
 | Criticità | Causa storica HTTP 403 ignota; riduzione non misurata su traffico reale prolungato; fallback senza Web Locks non atomico, nessun coordinamento fra dispositivi; priorità Issue non associate, leggibilità diagnostica; tracciabilità SD e catalogo V incompleti |
-| Autorizzazioni pendenti | Accettazione candidato PM02.05, integrazione/rilascio applicativo, migrazione operativa e collaudo effettivo del rilascio; verifica ACL Windows e dismissione branch pilota su nuovo mandato |
+| Autorizzazioni pendenti | Ratifica v0.8 e nuovi mandati; migrazione v0.2 non autorizzata; riserve pregresse invariate |
 
 ## Evidenze e contesto
 - D10: squash PR #1 riuscito; precedente collaudo Pages con due progetti navigabili riferito positivo da Daniele, problema di sincronizzazione successivamente affrontato da PM02.02.
@@ -62,3 +62,5 @@
 - D43 (31 dicembre 2026): mandato PM03.01–04 assunto su branch `pm03/d43-dashboard-v08`, PR #6 in bozza. Candidato con diagnostica strutturata, panoramica iniziale del singolo progetto, fronti aperti indipendenti dal grafo, decisioni, collegamenti Issue espliciti in v0.2 e favicon SVG. Nessuna modifica a main/Pages, PMDS v0.1 operativo. Test automatici e collaudo browser in corso; collaudo umano e verifica privata locale da completare. [Piano e prove](docs/piani/pm03-d43.md).
 
 - Verifica automatica D43 (31 dicembre 2026): CI [run 52938056791](https://github.com/dannyb78/project-monitor/actions/runs/52938056791) conclusa success sulla head applicativa `4b259ec250b38516f97b954979ee823aed45e363`. Browser Chrome headless su demo simulata e suite Node positive. PR #6 resta draft; non costituisce collaudo funzionale di Daniele o verifica del servizio HA locale. Main e Pages invariati.
+
+- Consegna D43: PR #6 squash `35814fb315fec04001b1a949f0edefdb4b02eb91`, CI definitiva [52944660350](https://github.com/dannyb78/project-monitor/actions/runs/52944660350) positiva; branch eliminato. Daniele conferma pubblicazione v0.8 candidata. Verifica indipendente del deploy non disponibile. Accettazione definitiva pendente. [Rapporto](docs/piani/pm03-d43.md).
