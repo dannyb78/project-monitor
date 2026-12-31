@@ -84,3 +84,5 @@
 - PM00.08 / AC00 (31/12/2026): D45 Chords Viewer accettata da Daniele con riserve non bloccanti, PR #218/#220/#221 e main `2bc44c90` verificate. Audit riferito RA 7/9/2, SM 3/4; successione reale e rappresentabilità MP non testate. D47 straordinaria non necessaria per AC, D46 ordinaria. HA D47 in corso; PM00.08 non conclusa fino alla sua integrazione e al bilancio interno. [Raccordo](docs/piani/pm00.08-d45.md).
 
 - D48 approvata da Daniele il 31/12/2026: indirizzo strategico metodo/standard prima della dashboard personale, benchmark circoscritto e adozione reale. In attesa dei feedback dei coordinatori prima di definire nuovi mandati. D47 e attività già autorizzate preservate; sviluppo dashboard sospeso, PM00.09 da ripianificare. [D48](docs/piani/pm00-d48.md).
+
+- D47 HA conclusa e accettata da Daniele; RA08 chiusa localmente. PM00 verifica baseline e delta documentale in sola lettura; audit riferito 7/7 con tre riserve non bloccanti, nessun subentro o test live. Nessuna replica AC. PM00.08 resta aperta per governo interno; D48 attende feedback. [Chiusura D47](docs/piani/pm00.08-d47.md).

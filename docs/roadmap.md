@@ -111,3 +111,5 @@ Il percorso METODO comprende standard storico v0.5, metodo generale, piloti e sp
 
 ## Indirizzo strategico D48 (approvato; pianificazione di dettaglio in attesa di feedback)
 Sequenza prevalente per le nuove attività: completamento PM00.08; benchmark circoscritto; nucleo minimo metodo/standard e sintesi operative; adozione effettiva AC/HA/PM; dashboard minima coerente; sperimentazione reale e correzioni. PM00.09 da ricollocare per evitare verifiche applicative approfondite su semantica ancora in valutazione. Nessuna nuova assegnazione PM01/PM02/PM03, migrazione o revoca implicita. [D48](piani/pm00-d48.md).
+
+- D47: caso pilota HA concluso, accettato e RA08 locale chiusa; riserve non bloccanti conservate. Nessun nuovo obbligo metodologico, nessuna replica AC. PM00.08 resta in_progress per verifica interna; D48 in attesa di feedback. [Chiusura](piani/pm00.08-d47.md).
