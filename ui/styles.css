@@ -4,3 +4,32 @@
 .progress{height:9px;background:#e2e8f0;border-radius:6px;overflow:hidden}.progress div{height:100%;background:#16805a}.sync{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}.sync button{white-space:nowrap}#diag{margin-top:10px;font-size:13px}#diag summary{cursor:pointer;color:#175b9e}#diagSources,#diagLog{max-height:300px;overflow:auto}.diagrow{display:flex;justify-content:space-between;gap:16px;padding:5px 0;border-bottom:1px solid #e2e8f0}.diagrow span:last-child{text-align:right}#syncWarnings{color:#92400e;font-size:13px;margin-top:4px}button:disabled{opacity:.55;cursor:wait}.warn{background:#ffedd5;color:#9a3412}.priority{font-size:12px;color:#475569}.graph-scroll{overflow:auto}@media(max-width:750px){.sync{flex-direction:column}.graph-scroll svg{min-width:600px}} 
 .project-select{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.project-select label{font-weight:600}.project-select select{min-width:220px}.project-select small{margin-left:auto}
 .record-dimensions{display:grid;gap:7px;margin:12px 0}.record-dimensions div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;border-bottom:1px solid #e2e8f0;padding-bottom:5px}.record-dimensions dt{color:#64748b;font-size:12px}.record-dimensions dd{margin:0;text-align:right;overflow-wrap:anywhere;max-width:70%}.road-detail{min-width:0;overflow-wrap:anywhere}.metric b{overflow-wrap:anywhere}
+
+
+/* D43: diagnostics, operational summary and responsive refinements. */
+#diagOverview{margin-top:12px;padding:12px 14px;border:1px solid #dce3eb;border-radius:10px;background:#f8fafc;font-size:13px}
+.diag-overview-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#diagOverview p{margin:8px 0}
+#diagOverview details{margin-top:10px}
+#diagOverview summary{cursor:pointer;color:#175b9e;font-weight:600}
+.diagnostic-list{padding-left:22px;max-height:300px;overflow:auto}
+.diagnostic-list li{padding:9px 0;border-bottom:1px solid #e2e8f0;overflow-wrap:anywhere}
+.diagnostic-list small{display:block}
+.diag-severity{font-size:11px;font-weight:700;padding:3px 6px;border-radius:5px}
+.diag-severity.error{background:#fee2e2;color:#991b1b}
+.diag-severity.warning{background:#fef3c7;color:#92400e}
+.diag-severity.info{background:#dbeafe;color:#1d4ed8}
+.diag-severity.limit{background:#e2e8f0;color:#334155}
+.front-intro{margin-bottom:14px}
+.front-intro p{line-height:1.55}
+.front-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.front-section{min-width:0}
+.front-section h2{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.front-count{font-size:15px;color:#475569;background:#e8eef5;padding:3px 10px;border-radius:12px}
+.front-list{list-style:none;padding:0;margin:0;max-height:520px;overflow:auto}
+.front-item{padding:12px 0;border-top:1px solid #e2e8f0;overflow-wrap:anywhere}
+.front-item small,.front-dim{color:#64748b;font-size:12px;display:block;margin:4px 0}
+.front-item a{font-size:13px}
+nav button:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+@media(max-width:850px){.front-grid{grid-template-columns:1fr}}
+@media(max-width:550px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.metric{padding:11px}.metric b{font-size:22px}.sync button{width:100%}.project-select small{margin-left:0;width:100%}.tools input,.tools select{max-width:100%;flex:1 1 155px}header{padding:19px 4%}header h1{font-size:23px}.diag-overview-head{display:block}.front-section{padding:14px}}
