@@ -51,6 +51,8 @@ Fonte primaria per ratifiche. Le decisioni D01–D04 risultavano approvate nella
 
 | D44 | Priorità assoluta al metodo, propagazione e riallineamento | decision | approved | 2026-12-31 | Daniele | Tre livelli distinti: metodo, PMDS, applicazione. Mandato unitario PM01.05–07; propagazione e riconciliazione storica dei progetti prima della ripresa applicativa. Instant obbligatorio, cambio modello bloccato. [D44](piani/pm01-d44.md) |
 
+| D45 | Ratifica metodo D44 e avvio adozione | decision | approved | 2026-12-31 | Daniele | PM01.05–07 accettate con riserve; PR #7 squash b7e2073; PMDS invariato; PM00.08 autorizzata, PM00.09 successiva. [Decisione](piani/pm00.08-d45.md) |
+
 ## Evidenze e limiti
 - D01–D04: registro precedente collegato sopra; mantenute formulazioni originarie e storico Git.
 - D05–D09: raccordo PM01 del 29 dicembre 2026, verifica PM00 e accettazione esplicita di Daniele nella chat PM00; questa registrazione è evidenza documentale, non un test dell'interprete.
@@ -82,3 +84,5 @@ Fonte primaria per ratifiche. Le decisioni D01–D04 risultavano approvate nella
 - Ratifica D43 e D44: Daniele approva esplicitamente il risultato D43 con riserve, la priorità metodologica e il consolidamento immediato. Le indicazioni precedenti di ratifica pendente sono storiche. Nessun nuovo sviluppo applicativo o modifica esterna da PM00.
 
 - Addendum D44 (31 dicembre 2026): Daniele autorizza integrazione immediata dei requisiti di consapevolezza del perimetro, successione verificabile e valutazione della rappresentabilità della ricostruibilità. Caso AC05 riferito, non verificato indipendentemente. Nessuna nuova fase o implementazione. [Mandato aggiornato](piani/pm01-d44.md).
+
+- D45 vigente: metodo D44 ratificato con riserve; PR #7 integrata squash `b7e2073cb05ca68ce02ce2905492bed3c762323c`, cinque blob identici al candidato, branch temporaneo eliminato. Prove reali non eseguite, nessuna CI associata alla head. PMDS invariato. PM00.08 avviata; PM00.09 successiva, sviluppo sospeso. [Decisione e adozione](piani/pm00.08-d45.md).

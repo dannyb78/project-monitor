@@ -27,3 +27,6 @@ Distinguere metodo generale, standard PMDS e applicazione. Il metodo vale per ag
 
 ## D44 — consapevolezza del perimetro
 Distinguere richieste interne al mandato, consultazioni pertinenti, richieste estranee e nuove assegnazioni esplicite. Per richieste estranee segnalare l'incongruenza e indicare il ruolo competente; eventuale contributo consultivo dichiarato, senza assumere incarichi o modificare fonti. Un messaggio di Daniele non implica automaticamente estensione del mandato; le assegnazioni esplicite sono valide, con coordinamento PM00 ove necessario per evitare sovrapposizioni. La successione deve essere verificabile tramite fonti, mandati, autorizzazioni, decisioni vigenti/superate, dipendenze, accettazioni, criticità e lacune; validazione Daniele per successione Master.
+
+## D45 — riferimento metodologico vigente
+Il metodo D44 è ratificato con riserve; consultare [decisione e adozione](docs/piani/pm00.08-d45.md). PMDS invariato. PM00.08 prioritaria, PM00.09 successiva; sviluppo applicativo sospeso.

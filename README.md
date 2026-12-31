@@ -40,3 +40,6 @@ Adozione sperimentale, non certificata: [contratto versionato](https://github.co
 
 ## Priorità vigente — D44
 Sviluppo applicativo sospeso al checkpoint D43. Priorità assoluta al metodo, al contratto e alle istruzioni trasferibili; seguono propagazione, riconciliazione documentale e validazione sui progetti reali, poi ripresa software. [Decisione e mandato PM01](docs/piani/pm01-d44.md).
+
+## Metodo ratificato — D45
+[Metodo D44](docs/metodo/candidato-d44/01-metodo-organizzativo.md) ratificato con riserve; la denominazione storica candidato non annulla D45. [Adozione](docs/piani/pm00.08-d45.md) in corso, PMDS invariato, sviluppo applicativo sospeso.

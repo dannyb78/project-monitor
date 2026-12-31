@@ -7,10 +7,10 @@
 | Versione applicativa | v0.8 candidata integrata; pubblicazione confermata da Daniele |
 | Baseline applicativa | main 35814fb315fec04001b1a949f0edefdb4b02eb91 (PR #6) |
 | Contratto sperimentale | [PMDS v0.1](https://github.com/dannyb78/project-monitor/blob/751dcea6749411aebf306661d313c538315664a3/docs/standards/pmds-v0.1.md) |
-| Ultimo blocco | D43: PM03.01–04 ratificate con riserve; checkpoint stabile |
-| Prossimo punto di ripresa | [D44: mandato unitario PM01.05–07](docs/piani/pm01-d44.md), presa in carico PM01 |
+| Ultimo blocco | D45: PM01.05–07 ratificate con riserve |
+| Prossimo punto di ripresa | [D45: PM00.08](docs/piani/pm00.08-d45.md), propagazione ai Master e riallineamento |
 | Criticità | Causa storica HTTP 403 ignota; riduzione non misurata su traffico reale prolungato; fallback senza Web Locks non atomico, nessun coordinamento fra dispositivi; priorità Issue non associate, leggibilità diagnostica; tracciabilità SD e catalogo V incompleti |
-| Autorizzazioni pendenti | Ratifica futura del candidato metodologico; mandati locali di adozione e ripresa applicativa separati; migrazione v0.2 non implicita |
+| Autorizzazioni pendenti | Mandati locali di adozione e ripresa applicativa separati; migrazione v0.2 non implicita |
 
 ## Evidenze e contesto
 - D10: squash PR #1 riuscito; precedente collaudo Pages con due progetti navigabili riferito positivo da Daniele, problema di sincronizzazione successivamente affrontato da PM02.02.
@@ -70,3 +70,5 @@
 - D44 vigente: D43 ratificata con riserve; v0.8 sospesa al checkpoint stabile. PM01.05–07 unico mandato autorizzato, presa in carico da effettuare nella chat PM01. PM00.08–09 e ripresa software pianificate. Instant obbligatorio; cambio modello bloccato da Daniele: incertezza sostanziale o insufficienza richiedono checkpoint e segnalazione, non escalation. Nessun nuovo codice o intervento esterno. [Mandato](docs/piani/pm01-d44.md).
 
 - Addendum D44: mandato PM01.05–07 integrato con consapevolezza del perimetro, successione verificabile e audit di ricostruibilità. Priorità, facoltà e vincolo Instant invariati; nessun nuovo gate. [Mandato aggiornato](docs/piani/pm01-d44.md).
+
+- D45 vigente: metodo D44 ratificato con riserve; PR #7 integrata squash `b7e2073cb05ca68ce02ce2905492bed3c762323c`, cinque blob identici al candidato, branch temporaneo eliminato. Prove reali non eseguite, nessuna CI associata alla head. PMDS invariato. PM00.08 avviata; PM00.09 successiva, sviluppo sospeso. [Decisione e adozione](docs/piani/pm00.08-d45.md).
