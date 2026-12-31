@@ -80,3 +80,5 @@
 - HA00 D46 (31/12/2026): commit master `b67c3133` verificato (2 documenti, +27/-0); audit 6/7 positivo riferito da HA00, non rieseguito PM00; RA08 parziale e aperto per completezza non dimostrata delle facoltà operative specifiche. Auditor dichiara GPT-6, non attestata configurazione Instant prescritta. Valutazione PM00 favorevole con riserva, accettazione di Daniele pendente. PM00.08 resta in corso. [Raccordo](docs/piani/pm00.08-d46.md).
 
 - D47 approvata: ricognizione straordinaria delle autorizzazioni HA, misura estemporanea di integrazione di un progetto preesistente; AC da valutare dopo rapporto, nessuna attivazione straordinaria PM. RA08 aperta, nessuna revoca o estensione implicita. [D47](docs/piani/pm00.08-d47.md).
+
+- PM00.08 / AC00 (31/12/2026): D45 Chords Viewer accettata da Daniele con riserve non bloccanti, PR #218/#220/#221 e main `2bc44c90` verificate. Audit riferito RA 7/9/2, SM 3/4; successione reale e rappresentabilità MP non testate. D47 straordinaria non necessaria per AC, D46 ordinaria. HA D47 in corso; PM00.08 non conclusa fino alla sua integrazione e al bilancio interno. [Raccordo](docs/piani/pm00.08-d45.md).
