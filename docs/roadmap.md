@@ -98,3 +98,5 @@ Il percorso METODO comprende standard storico v0.5, metodo generale, piloti e sp
 - D45 vigente: metodo D44 ratificato con riserve; PR #7 integrata squash `b7e2073cb05ca68ce02ce2905492bed3c762323c`, cinque blob identici al candidato, branch temporaneo eliminato. Prove reali non eseguite, nessuna CI associata alla head. PMDS invariato. PM00.08 avviata; PM00.09 successiva, sviluppo sospeso. [Decisione e adozione](piani/pm00.08-d45.md).
 
 - PM00.08 / HA00 (31 dicembre 2026): [rapporto e valutazione](piani/pm00.08-d45.md) documentano adozione integrata nel master HA `88e47316`, audit RA 7/8/2/1 (superati/parziali/non superati/non eseguiti) e SM 3/4 (superati/parziali), riserve RA08 su facoltà e RA14 non eseguita, nessuna verifica indipendente post-audit. Comportamento di HA00 non sempre coerente con autonomia D42, da verificare separatamente dal contratto documentale. PM00.08 resta `in_progress` per raccordo AC00; l'accettazione finale non è presunta.
+
+- Daniele ratifica l'adozione HA00 D45 con riserve; RA08 aperta, PM00.08 in corso in attesa del raccordo AC00.
