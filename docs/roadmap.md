@@ -48,7 +48,7 @@ Il percorso METODO comprende standard storico v0.5, metodo generale, piloti e sp
 | PM02.04.B | Compatibilità documentale | task | completed | PM02.04 | PM02.04.A | PM02 | Non determinabile | accepted_with_reservations | [Accettazione D31](piani/pm02.04-d31.md) |
 | PM02.04.C | Integrazione minima reversibile | task | completed | PM02.04 | PM02.04.B | PM02 | Non determinabile | accepted_with_reservations | [Accettazione D31](piani/pm02.04-d31.md) |
 | PM02.04.D | Collaudo e sincronizzazione | task | completed | PM02.04 | PM02.04.C | PM02 | Non determinabile | accepted_with_reservations | [Accettazione D31](piani/pm02.04-d31.md) |
-| PM02.05 | Evoluzione del motore secondo il contratto informativo | task | in_progress | v0.8 | PM01.04 | PM02 | Non determinabile | accepted_with_reservations | [D41: integrazione tecnica; collaudo pendente](piani/pm02.05-rapporto.md) |
+| PM02.05 | Evoluzione del motore secondo il contratto informativo | task | completed | v0.8 | PM01.04 | PM02 | Non determinabile | accepted_with_reservations | [D41: integrazione e collaudo 6/6](piani/pm02.05-rapporto.md) |
 | PM03.02 | Evoluzione delle viste di governo | task | planned | v0.8 | PM02.05 | PM03 | Non determinabile | not_submitted | [Piano evolutivo](piani/evoluzione-metodo.md) |
 | PM03.03 | Riepilogo immediato dei fronti aperti | task | planned | v0.8 | PM02.04 | PM03 | medium | not_submitted | [D36](piani/pm01.03-d36.md) |
 | PM03.04 | Icona progetto, favicon e identità grafica | task | planned | v0.8 | Nessuno | PM03 | low | not_submitted | [D36](piani/pm01.03-d36.md) |
@@ -76,3 +76,5 @@ Il percorso METODO comprende standard storico v0.5, metodo generale, piloti e sp
 - D37: ratifica normativa v0.2 e chiusura PM01.03 con riserve; PM01.04 unico mandato attivo, preparazione export senza pubblicazione. PMDS v0.1 operativo. Nessuna autorizzazione implementativa implicita.
 
 - D39: PM01.04 accettata con riserve; export pubblico soltanto, immutato; PM02.05 unico mandato attivo dopo verifica del consolidamento, con requisiti PM02.03 ricompresi (nessuna ripresa separata). V0.1 operativo, nessuna migrazione o autorizzazione al rilascio applicativo. PM03 resta pianificata; PM03.03 richiesto nella prossima versione applicativa. [Mandato](piani/pm02.05-d39.md).
+
+- Chiusura D41 (31 dicembre 2026): deploy Pages 52933768752 verificato success; Daniele conferma collaudo pubblico 6/6 (apertura, navigazione CV/PM, refresh manuale, grafo/roadmap/Issue, assenza HA pubblico, nessuna regressione evidente). PM02.05 completata e accettata con riserve. Nessuna riesecuzione indipendente del collaudo browser o locale HA; nessuna migrazione reale v0.2 o certificazione integrale. PM03 resta pianificata fino ad autorizzazione del mandato.

@@ -56,3 +56,5 @@
 - D42: [mandati per fase e continuità operativa](AGENTS.md) approvati. PM02.05/D40 consegnata con riserve; PR #5 aperta, head `798f2da4`, CI positiva. D41 resta proposta; nessun merge applicativo o avvio PM03 autorizzato da D42.
 
 - D41: PM02.05 accettata tecnicamente con riserve, PR #5 integrata in `ae8aa692`; pubblicazione Pages autorizzata, verifica deploy e collaudo reale pendenti. PMDS v0.1 operativo; PM03 non avviata. [Rapporto](docs/piani/pm02.05-rapporto.md).
+
+- Chiusura D41 (31 dicembre 2026): deploy Pages 52933768752 verificato success; Daniele conferma collaudo pubblico 6/6 (apertura, navigazione CV/PM, refresh manuale, grafo/roadmap/Issue, assenza HA pubblico, nessuna regressione evidente). PM02.05 completata e accettata con riserve. Nessuna riesecuzione indipendente del collaudo browser o locale HA; nessuna migrazione reale v0.2 o certificazione integrale. PM03 resta pianificata fino ad autorizzazione del mandato.
