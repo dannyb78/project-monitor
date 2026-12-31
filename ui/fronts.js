@@ -49,6 +49,17 @@ function frontSection(title,items,description,emptyText){
  (items.length>80?'<p class="muted">Mostrati i primi 80 record.</p>':''):
  '<p class="muted">'+esc(emptyText)+'</p>')+'</section>';
 }
+function frontAlerts(){
+ const data=modelDiagnostics.length?modelDiagnostics:warnings.map(w=>({severity:'warning',code:'LEGACY_WARNING',message:w}));
+ const actionable=data.filter(d=>['error','critical','warning','warn'].includes(String(d.severity??'').toLowerCase()));
+ return '<section class="panel front-section"><h2>Criticità diagnostiche <span class="front-count">'+actionable.length+'</span></h2>'+
+ '<p class="muted">Segnalazioni del modello, non nuovi impedimenti attribuiti alle attività. Consultare la diagnostica per la provenienza completa.</p>'+
+ (actionable.length?'<ul class="front-list">'+actionable.slice(0,20).map(d=>
+  '<li class="front-item"><strong>'+esc(d.code??'Segnalazione')+'</strong> · '+esc(d.message??d.detail??'Consultare la diagnostica')+
+  '<small>'+esc(d.path??'Fonte non indicata')+(d.line?':'+esc(d.line):'')+'</small></li>').join('')+'</ul>':
+  '<p class="muted">Nessun errore o avviso identificato nel modello corrente.</p>')+
+ '<p><a href="#diagOverview">Provenienza e freschezza della fotografia</a></p></section>';
+}
 function renderFronts(){
  const f=frontProjection(),missing=!f.all.length;
  const stamp=snapshot?.at?new Date(snapshot.at).toLocaleString('it-IT'):'Non disponibile';
@@ -63,6 +74,6 @@ function renderFronts(){
  frontSection('Sospese o bloccate',f.blocked,'Solo stati espliciti; un prerequisito non prova da solo un impedimento.','Nessuna sospensione o blocco esplicito rilevato.')+
  frontSection('Decisioni, verifiche e autorizzazioni', [...new Map([...f.pending,...f.review].map(r=>[r.id,r])).values()], 'Solo valori pending / in_review presenti nei record. Non sottoposto non equivale a decisione pendente.','Nessuna pendenza esplicita identificata; i dati mancanti restano non determinabili.')+
  frontSection('Priorità alte documentate',f.high,'Solo priorità high e very_high del modello; nessuna priorità dedotta da Issue o PR.','Nessuna priorità alta determinabile nel modello corrente.')+
- '</div>')+
+ frontAlerts()+'</div>')+
  '<p class="muted">Riepilogo limitato al progetto aperto. Una panoramica multiprogetto richiede fotografie validate individualmente e una copertura dichiarata; non è simulata tramite dati di altre sessioni.</p>';
 }
