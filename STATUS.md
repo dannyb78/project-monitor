@@ -64,3 +64,5 @@
 - Verifica automatica D43 (31 dicembre 2026): CI [run 52938056791](https://github.com/dannyb78/project-monitor/actions/runs/52938056791) conclusa success sulla head applicativa `4b259ec250b38516f97b954979ee823aed45e363`. Browser Chrome headless su demo simulata e suite Node positive. PR #6 resta draft; non costituisce collaudo funzionale di Daniele o verifica del servizio HA locale. Main e Pages invariati.
 
 - Consegna D43: PR #6 squash `35814fb315fec04001b1a949f0edefdb4b02eb91`, CI definitiva [52944660350](https://github.com/dannyb78/project-monitor/actions/runs/52944660350) positiva; branch eliminato. Daniele conferma pubblicazione v0.8 candidata. Verifica indipendente del deploy non disponibile. Accettazione definitiva pendente. [Rapporto](docs/piani/pm03-d43.md).
+
+- Valutazione PM00 D43 (31 dicembre 2026): PR #6 integrata, CI e deploy Pages verificati success, panoramica approvata funzionalmente da Daniele, pilota HA positivo salvo Issue/PR non acquisiti; PM03.01–04 valutate favorevolmente con riserve. Ratifica finale di Daniele ancora da esplicitare; v0.8 non completata. PM01/PM02 non attivate. [Rapporto](docs/piani/pm03-d43.md).

@@ -36,4 +36,4 @@ Adozione sperimentale, non certificata: [contratto versionato](https://github.co
 | Architettura | [Architettura](docs/architecture.md) | default |
 
 ## PM03 D43 — dashboard v0.8 candidata
-[PR #6](https://github.com/dannyb78/project-monitor/pull/6) integrata in main; pubblicazione confermata da Daniele, ratifica definitiva pendente. Panoramica del singolo progetto, fronti aperti, decisioni, diagnostica graduata e favicon SVG. PMDS v0.1 operativo, v0.2 opt-in. Panoramica globale rinviata. Il servizio privato acquisisce soltanto documenti. [Rapporto D43](docs/piani/pm03-d43.md).
+[PR #6](https://github.com/dannyb78/project-monitor/pull/6) integrata in main; pubblicazione e deploy Pages verificati; valutazione PM00 favorevole con riserve, ratifica definitiva di Daniele pendente. Panoramica del singolo progetto, fronti aperti, decisioni, diagnostica graduata e favicon SVG. PMDS v0.1 operativo, v0.2 opt-in. Panoramica globale rinviata. Il servizio privato acquisisce soltanto documenti. [Rapporto D43](docs/piani/pm03-d43.md).
