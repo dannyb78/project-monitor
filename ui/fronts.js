@@ -26,8 +26,7 @@ function frontProjectionOf(source){
  const blocked=activities.filter(r=>frontStatus(r)==='blocked'||frontStatus(r)==='suspended');
  const review=activities.filter(r=>frontStatus(r)==='review');
  const pending=all.filter(r=>r.type==='decision'&&['pending','in_progress'].includes(String(r.status??'').toLowerCase()) ||
-  ['pending'].includes(r.dimensions?.authorization?.value) ||
-  ['pending'].includes(r.dimensions?.acceptance?.value));
+  ['pending'].includes(r.dimensions?.authorization?.value));
  const high=activities.filter(r=>['very_high','high'].includes(frontPriority(r)));
  return {active,blocked,review,pending,high,all};
 }
