@@ -2,7 +2,7 @@
 Portale statico di monitoraggio GitHub in sola lettura. Configurazione multiprogetto: Chords Viewer (dannyb78/accordi) e Project Monitor (automonitoraggio di main mediante PMDS generico). Nessun cambiamento ai repository monitorati.
 
 ## Finalità
-Due prodotti complementari: metodo generale di gestione dei progetti, indipendente da piattaforme e collaboratori, e strumento informatico di governo. Il portale non sostituisce la gestione operativa. [Piano evolutivo](docs/piani/evoluzione-metodo.md).
+Tre livelli complementari (D44): metodo organizzativo indipendente da piattaforme e collaboratori, standard documentale PMDS, applicazione di monitoraggio. Il portale non sostituisce la gestione operativa. [Piano evolutivo](docs/piani/evoluzione-metodo.md).
 
 ## Avvio e pubblicazione
 - Da questa cartella: python -m http.server 8000, quindi aprire http://localhost:8000/.
@@ -36,4 +36,7 @@ Adozione sperimentale, non certificata: [contratto versionato](https://github.co
 | Architettura | [Architettura](docs/architecture.md) | default |
 
 ## PM03 D43 — dashboard v0.8 candidata
-[PR #6](https://github.com/dannyb78/project-monitor/pull/6) integrata in main; pubblicazione e deploy Pages verificati; valutazione PM00 favorevole con riserve, ratifica definitiva di Daniele pendente. Panoramica del singolo progetto, fronti aperti, decisioni, diagnostica graduata e favicon SVG. PMDS v0.1 operativo, v0.2 opt-in. Panoramica globale rinviata. Il servizio privato acquisisce soltanto documenti. [Rapporto D43](docs/piani/pm03-d43.md).
+[PR #6](https://github.com/dannyb78/project-monitor/pull/6) integrata in main; pubblicazione e deploy Pages verificati; risultato PM03.01–04 ratificato da Daniele con riserve; checkpoint stabile. Panoramica del singolo progetto, fronti aperti, decisioni, diagnostica graduata e favicon SVG. PMDS v0.1 operativo, v0.2 opt-in. Panoramica globale rinviata. Il servizio privato acquisisce soltanto documenti. [Rapporto D43](docs/piani/pm03-d43.md).
+
+## Priorità vigente — D44
+Sviluppo applicativo sospeso al checkpoint D43. Priorità assoluta al metodo, al contratto e alle istruzioni trasferibili; seguono propagazione, riconciliazione documentale e validazione sui progetti reali, poi ripresa software. [Decisione e mandato PM01](docs/piani/pm01-d44.md).

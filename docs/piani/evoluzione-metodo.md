@@ -19,3 +19,6 @@ Instant per analisi, coordinamento, documentazione e blocchi semplici; Medium so
 
 ## Transizione sperimentale D23–D27
 PM01.02 consegnata e accettata con riserve. PM00.06 A–B accettati; C–D autorizzati come candidato reversibile. PM01.03 prepara specifica tecnica, non implementazione. Il percorso METODO separa traguardi metodologici e software; la roadmap rimane fonte degli stati. Nessuna adozione esterna prima della valutazione del pilota e delle autorizzazioni locali.
+
+## D44 — indirizzo vigente
+Tre livelli autonomi: metodo organizzativo, contratto PMDS, applicazione. Priorità assoluta al consolidamento teorico e trasferibilità, poi propagazione ai Master, riallineamento anche storico delle milestone e riconciliazione degli stati e legami, validazione sul campo e ripresa applicativa. Supera la precedente pianificazione parallela per questa fase. Nessuna riscrittura gratuita o migrazione implicita. [Mandato D44](pm01-d44.md).

@@ -7,10 +7,10 @@
 | Versione applicativa | v0.8 candidata integrata; pubblicazione confermata da Daniele |
 | Baseline applicativa | main 35814fb315fec04001b1a949f0edefdb4b02eb91 (PR #6) |
 | Contratto sperimentale | [PMDS v0.1](https://github.com/dannyb78/project-monitor/blob/751dcea6749411aebf306661d313c538315664a3/docs/standards/pmds-v0.1.md) |
-| Ultimo blocco | D43: PM03.01–04 consegnate, ratifica PM00/Daniele pendente |
-| Prossimo punto di ripresa | [Raccordo D43](docs/piani/pm03-d43.md): valutazione finale e consolidamento linguaggio comune |
+| Ultimo blocco | D43: PM03.01–04 ratificate con riserve; checkpoint stabile |
+| Prossimo punto di ripresa | [D44: mandato unitario PM01.05–07](docs/piani/pm01-d44.md), presa in carico PM01 |
 | Criticità | Causa storica HTTP 403 ignota; riduzione non misurata su traffico reale prolungato; fallback senza Web Locks non atomico, nessun coordinamento fra dispositivi; priorità Issue non associate, leggibilità diagnostica; tracciabilità SD e catalogo V incompleti |
-| Autorizzazioni pendenti | Ratifica v0.8 e nuovi mandati; migrazione v0.2 non autorizzata; riserve pregresse invariate |
+| Autorizzazioni pendenti | Ratifica futura del candidato metodologico; mandati locali di adozione e ripresa applicativa separati; migrazione v0.2 non implicita |
 
 ## Evidenze e contesto
 - D10: squash PR #1 riuscito; precedente collaudo Pages con due progetti navigabili riferito positivo da Daniele, problema di sincronizzazione successivamente affrontato da PM02.02.
@@ -66,3 +66,5 @@
 - Consegna D43: PR #6 squash `35814fb315fec04001b1a949f0edefdb4b02eb91`, CI definitiva [52944660350](https://github.com/dannyb78/project-monitor/actions/runs/52944660350) positiva; branch eliminato. Daniele conferma pubblicazione v0.8 candidata. Verifica indipendente del deploy non disponibile. Accettazione definitiva pendente. [Rapporto](docs/piani/pm03-d43.md).
 
 - Valutazione PM00 D43 (31 dicembre 2026): PR #6 integrata, CI e deploy Pages verificati success, panoramica approvata funzionalmente da Daniele, pilota HA positivo salvo Issue/PR non acquisiti; PM03.01–04 valutate favorevolmente con riserve. Ratifica finale di Daniele ancora da esplicitare; v0.8 non completata. PM01/PM02 non attivate. [Rapporto](docs/piani/pm03-d43.md).
+
+- D44 vigente: D43 ratificata con riserve; v0.8 sospesa al checkpoint stabile. PM01.05–07 unico mandato autorizzato, presa in carico da effettuare nella chat PM01. PM00.08–09 e ripresa software pianificate. Instant obbligatorio; cambio modello bloccato da Daniele: incertezza sostanziale o insufficienza richiedono checkpoint e segnalazione, non escalation. Nessun nuovo codice o intervento esterno. [Mandato](docs/piani/pm01-d44.md).

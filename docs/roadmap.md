@@ -9,7 +9,7 @@ Il percorso METODO comprende standard storico v0.5, metodo generale, piloti e sp
 
 | ID | Titolo | Tipo | Stato | Genitore | Dipende da | Responsabile | Priorità | Accettazione | Evidenza |
 |---|---|---|---|---|---|---|---|---|---|
-| METODO | Metodo generale e standard documentale | milestone | in_progress | — | PM00.02 | PM00 | Non determinabile | pending | [Piano evolutivo](piani/evoluzione-metodo.md) |
+| METODO | Metodo generale e standard documentale | milestone | in_progress | — | PM00.02 | PM00 | very_high | pending | [Piano evolutivo](piani/evoluzione-metodo.md) |
 | v0.5 | Standard documentale sperimentale (identificativo storico v0.5) | milestone | in_progress | METODO | v0.4.2 | PM01 | Non determinabile | pending | [PMDS v0.1](standards/pmds-v0.1.md) |
 | PM01.01 | Contratto documentale preliminare | task | completed | v0.5 | PM00.03 | PM01 | Non determinabile | accepted | [Rapporto A–I](piani/pm01.01.md) |
 | PM00.04 | Consolidamento sperimentale e documentazione propria | task | completed | v0.5 | PM01.01 | PM00 | Non determinabile | accepted | [Standard locale](standard_documentale.md) |
@@ -40,7 +40,7 @@ Il percorso METODO comprende standard storico v0.5, metodo generale, piloti e sp
 | PM02.03 | Associazione esplicita priorità e Issue | task | suspended | v0.6 | PM02.01 | PM02 | medium | not_submitted | [D39: requisiti ricompresi in PM02.05](piani/pm02.05-d39.md) |
 | PM03.01 | Leggibilità diagnostica | task | completed | v0.8 | PM02.01 | PM03 | low | accepted_with_reservations | [Mandato D43](piani/pm03-d43.md) |
 | v0.7 | Integrazione Home Assistant | milestone | completed | — | PM00.05 | PM00 | Non determinabile | accepted_with_reservations | [Chiusura D35](piani/pm02.04-d35-closure.md) |
-| v0.8 | Audit e panoramica aggregata | milestone | in_progress | — | v0.6 | PM00 | Non determinabile | pending | [Rapporto D43](piani/pm03-d43.md) |
+| v0.8 | Audit e panoramica aggregata | milestone | suspended | — | v0.6, PM00.09 | PM00 | Non determinabile | pending | [Rapporto D43](piani/pm03-d43.md) |
 | v0.9 | Consolidamento e regressioni | milestone | planned | — | v0.8 | PM00 | Non determinabile | not_submitted | — |
 | v1.0 | Prima release stabile e riutilizzabile | milestone | planned | — | v0.9 | PM00 | Non determinabile | not_submitted | — |
 | PM02.04 | Integrazione pilota Home Assistant | task | completed | v0.7 | PM00.05 | PM02 | high | accepted_with_reservations | [Chiusura D35](piani/pm02.04-d35-closure.md) |
@@ -52,6 +52,14 @@ Il percorso METODO comprende standard storico v0.5, metodo generale, piloti e sp
 | PM03.02 | Evoluzione delle viste di governo | task | completed | v0.8 | PM02.05 | PM03 | Non determinabile | accepted_with_reservations | [Mandato D43](piani/pm03-d43.md) |
 | PM03.03 | Riepilogo immediato dei fronti aperti | task | completed | v0.8 | PM02.04 | PM03 | medium | accepted_with_reservations | [Mandato D43](piani/pm03-d43.md) |
 | PM03.04 | Icona progetto, favicon e identità grafica | task | completed | v0.8 | Nessuno | PM03 | low | accepted_with_reservations | [Mandato D43](piani/pm03-d43.md) |
+
+| PM01.05 | Consolidamento teorico del metodo organizzativo | task | in_progress | METODO | PM01.04 | PM01 | very_high | pending | [D44](piani/pm01-d44.md) |
+| PM01.06 | Allineamento del linguaggio e del contratto PMDS | task | planned | METODO | PM01.05 | PM01 | very_high | not_submitted | [D44](piani/pm01-d44.md) |
+| PM01.07 | Istruzioni trasferibili ai Master e procedura di adozione | task | planned | METODO | PM01.06 | PM01 | very_high | not_submitted | [D44](piani/pm01-d44.md) |
+| PM00.08 | Propagazione e riallineamento documentale dei progetti | task | planned | METODO | PM01.07 | PM00 | very_high | not_submitted | [D44](piani/pm01-d44.md) |
+| PM00.09 | Validazione sul campo del metodo e della rappresentazione | task | planned | METODO | PM00.08 | PM00 | high | not_submitted | [D44](piani/pm01-d44.md) |
+| PM02.06 | Acquisizione sicura di Issue e PR private | task | planned | v0.9 | PM00.09 | PM02 | medium | not_submitted | [D44](piani/pm01-d44.md) |
+| PM03.05 | Adeguamenti dashboard conseguenti alla validazione | task | planned | v0.9 | PM00.09 | PM03 | Non determinabile | not_submitted | [D44](piani/pm01-d44.md) |
 
 ## Condizioni e limiti
 - Priorità alta di PM02.01 coerente con la priorità dell'automonitoraggio; PM02.02 alta secondo mandato PM00/Daniele; non attribuire livelli alle altre attività senza decisione esplicita. Il caso privato non blocca audit e aggregazione generici.
@@ -84,3 +92,5 @@ Il percorso METODO comprende standard storico v0.5, metodo generale, piloti e sp
 - Consegna D43: PM03.01–04 completate nel perimetro candidato, accettazione definitiva pendente; v0.8 in corso di ratifica. Panoramica globale rinviata. Nessun nuovo mandato implicito.
 
 - Valutazione PM00 del raccordo D43 (31 dicembre 2026): PM03.01–PM03.04 accettabili con riserve dopo integrazione PR #6, CI positiva, deploy Pages verificato e collaudi riferiti da Daniele. v0.8 resta `in_progress`: aggregazione multiprogetto, adozione metodologica e acquisizione Issue/PR private non concluse. [Rapporto](piani/pm03-d43.md).
+
+- D44 (vigente): PM03.01–04 ratificate con riserve. v0.8 sospesa al checkpoint applicativo pubblicato; aggregazione globale non prioritaria. Priorità assoluta rappresentata da `very_high` e precedenza operativa esplicita: PM01.05–07 unico mandato, poi PM00.08 propagazione e riallineamento (milestone storiche comprese, stati e legami da riconciliare), PM00.09 validazione, quindi ripresa applicativa con mandati separati. PM02.06 e PM03.05 pianificate in v0.9, collocazione rivedibile dopo validazione. Instant obbligatorio, nessun cambio modello. Stati storici non alterati senza evidenze. [D44](piani/pm01-d44.md).
