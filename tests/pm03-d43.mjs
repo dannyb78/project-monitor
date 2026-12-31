@@ -36,7 +36,7 @@ assert.equal(vm.runInContext('frontProjection().active.length',ctx),1);
 assert.equal(vm.runInContext('frontProjection().pending.length',ctx),1);
 assert.equal(vm.runInContext('frontProjection().high.length',ctx),1);
 vm.runInContext('issueAssociations=[{activity:{key:"T1"},provider:{provider:"github",repository:"example/repo",number:42},observation:"not_acquired"}]',ctx);
-assert.match(vm.runInContext('documentedIssues("T1")',ctx),/issues\\/42/);
+assert(vm.runInContext('documentedIssues("T1")',ctx).includes('/issues/42'));
 assert.match(vm.runInContext('documentedIssues("T1")',ctx),/Stato non determinabile/);
 assert.equal(vm.runInContext('documentedIssues("T2")',ctx),'');
 vm.runInContext("renderDiagnosticPanel([{code:'W',severity:'warning',path:'docs/roadmap.md',line:9,message:'Riserva'}],__fixture.snapshot,'')",ctx);
