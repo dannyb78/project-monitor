@@ -30,7 +30,6 @@ async function boot(){
   $('projectTitle').textContent=p.name;$('projectRepo').textContent=p.repository;document.title=p.name+' · Project Monitor';
   if(p.privateLocal){await mountPrivateProject(p);return}
   const adapter=await adapters[p.adapter]();let initial=null;try{initial=await localJSON(p.snapshot)}catch{}
-  if(typeof initializePublicPortfolio==='function')void initializePublicPortfolio(configs);
   startSync(p,adapter,initial);
  }catch(e){$('syncState').textContent='Avvio non riuscito';$('syncWarnings').textContent=String(e.message||e);$('refresh').disabled=true}
 }
