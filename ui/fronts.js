@@ -17,11 +17,11 @@ function frontPriority(r){
  const value=r.dimensions?.priority?.value;
  return ['very_high','high','medium','low','very_low'].includes(value)?value:null;
 }
-function frontProjection(){
- const all=[...records.values()].filter(r=>!r.referenceOnly);
+function frontProjectionOf(source){
+ const all=[...source.records.values()].filter(r=>!r.referenceOnly);
  const activities=all.filter(frontActivity);
  const direct=activities.filter(r=>!['milestone','project','workstream'].includes(String(r.type??'').toLowerCase()) ||
-  !(children[r.id]||[]).some(id=>frontStatus(records.get(id)||{})==='active'));
+  !(source.children[r.id]||[]).some(id=>frontStatus(source.records.get(id)||{})==='active'));
  const active=direct.filter(r=>frontStatus(r)==='active');
  const blocked=activities.filter(r=>frontStatus(r)==='blocked'||frontStatus(r)==='suspended');
  const review=activities.filter(r=>frontStatus(r)==='review');
@@ -31,6 +31,7 @@ function frontProjection(){
  const high=activities.filter(r=>['very_high','high'].includes(frontPriority(r)));
  return {active,blocked,review,pending,high,all};
 }
+function frontProjection(){return frontProjectionOf({records,children})}
 function frontItem(r,extra=''){
  const source=r.url?'<a href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">Fonte documentale</a>':'Fonte non disponibile';
  const dim=r.dimensions||{};
