@@ -58,6 +58,9 @@ jobs:
       - name: Synthetic maintenance
         shell: powershell
         run: ./tests/d57-maintenance.ps1
+      - name: Synthetic reinstall with retained archive
+        shell: powershell
+        run: ./tests/d57-reinstall.ps1
       - name: Reproducible package
         shell: powershell
         run: |
