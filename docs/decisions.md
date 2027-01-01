@@ -69,6 +69,7 @@ Fonte primaria per ratifiche. Le decisioni D01–D04 risultavano approvate nella
 | D55 | Validazione sul campo PM00.09 | decision | approved | 2027-01-01 | Daniele | A–E in sequenza D52; correzioni documentali interne fondate su evidenze; nessuna modifica applicativa, PMDS o scrittura esterna. [Mandato](piani/pm00.09-d55.md) |
 
 | D56 | Chiusura aggregata v0.5, v0.6 e v0.8 | decision | approved | 2027-01-01 | Daniele | A–C: completate e accettate con riserve; trasferimento residui, nessuna ripresa applicativa. [D55/D56](piani/pm00.09-d55.md) |
+| D57 | Distribuzione anticipata connettore privato | decision | approved | 2027-01-01 | Daniele | PM00.09 sospesa al checkpoint C; PM02.08 unico fronte autorizzato per distribuzione stabile intermedia; ripresa C dopo accettazione. D51/D52/PMDS invariati. [D57](piani/pm02.08-d57.md) |
 
 ## Evidenze e limiti
 - D01–D04: registro precedente collegato sopra; mantenute formulazioni originarie e storico Git.

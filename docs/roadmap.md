@@ -59,10 +59,11 @@ Il percorso METODO comprende standard storico v0.5, metodo generale, piloti e sp
 | PM01.08 | Benchmark circoscritto degli standard riconosciuti | task | completed | METODO | PM00.08 | PM01 | very_high | accepted_with_reservations | [D49](piani/pm01.08-d49.md) |
 | PM01.09 | Nucleo minimo metodo e standard | task | completed | METODO | PM01.08 | PM01 | very_high | accepted_with_reservations | [D48](piani/pm00-d48.md) |
 | PM00.10 | Adozione effettiva dello standard | task | completed | METODO | PM01.09 | PM00 | very_high | accepted_with_reservations | [D51](piani/pm00.10-d51.md) |
-| PM00.09 | Validazione sul campo del metodo e della rappresentazione | task | in_progress | METODO | PM02.06 | PM00 | high | not_submitted | [D55](piani/pm00.09-d55.md) |
+| PM00.09 | Validazione sul campo del metodo e della rappresentazione | task | suspended | METODO | PM02.06, PM02.08 | PM00 | high | not_submitted | [D55](piani/pm00.09-d55.md) |
 | PM02.07 | Adeguamento del motore allo standard adottato | task | planned | v0.9 | PM00.09, PM02.06 | PM02 | high | not_submitted | [D48](piani/pm00-d48.md) |
 | PM00.11 | Sperimentazione reale e miglioramento | task | planned | METODO | PM03.05 | PM00 | high | not_submitted | [D48](piani/pm00-d48.md) |
 | PM02.06 | Integrazione privata affidabile e acquisizione Issue/PR | task | completed | v0.9 | PM00.10 | PM02 | high | accepted_with_reservations | [D52](piani/pm02.06-d52.md) |
+| PM02.08 | Distribuzione stabile del connettore privato | task | planned | v0.9 | PM02.06 | PM02 | very_high | not_submitted | [D57](piani/pm02.08-d57.md) |
 | PM03.05 | Dashboard minima coerente con lo standard adottato | task | planned | v0.9 | PM02.07 | PM03 | Non determinabile | not_submitted | [D48](piani/pm00-d48.md) |
 
 ## Condizioni e limiti
@@ -133,3 +134,5 @@ Sequenza prevalente per le nuove attività: completamento PM00.08; benchmark cir
 - D55 A: PM02.03 superata come incarico autonomo da D39, requisiti ricompresi in PM02.05 (D41), senza attestazione di supporto universale. v0.9 in_progress per PM02.06 anticipata e conclusa D54; non implica mandato attivo per altri figli. La dipendenza v0.9 da v0.8 resta riferita al traguardo complessivo, non è gate per ogni figlio (D52). PM02.07 segue PM00.09 e PM02.06. v0.5 e v0.6 mantengono gli stati e le accettazioni aggregate documentate: risultati dei figli accettati, ma pronuncia aggregata non dimostrata; v0.5 verifica sperimentale distinta da certificazione. v0.8 resta sospesa D44, candidata pubblicata e cinque figli accettati; chiusura del traguardo non deliberata. [Checkpoint](piani/pm00.09-d55.md).
 
 - D56 A–C (Daniele, 2027-01-01): v0.5, v0.6 e v0.8 completate e accettate con riserve. v0.5 sperimentale, nessuna certificazione PMDS; v0.6 motore sperimentale, PM02.03 superata; v0.8 chiusura del perimetro realizzato, superamento della sospensione D44 limitatamente alla chiusura. Residui di validazione e tracciabilità a PM00.09, interpretazione e associazioni a PM02.07, rappresentazione a PM03.05; panoramica globale rinviata. Limiti storici conservati. Nessun nuovo mandato, modifica applicativa o PMDS; METODO e v0.9 invariati. B–E non avviati. [D55/D56](piani/pm00.09-d55.md).
+
+- D57: PM00.09 sospesa al checkpoint C; PM02.08 autorizzata, presa in carico pendente. Ripresa C dopo accettazione; restante sequenza D52 invariata.
