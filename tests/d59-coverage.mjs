@@ -43,3 +43,7 @@ const haRow=id=>'| '+id+' | A1 | Test | HA01 | Alta | - | - | - | - | - | comple
 const ha=parseHomeAssistantRegister(['## Fase 1 – Test',haHeader,haRow('M01'),'',haRow('M02')].join('\n'));
 assert.equal(ha.records.length,1);assert.ok(ha.warnings.some(w=>w.code==='uninterpreted_register_row'&&w.id==='M02'&&w.line===5));
 console.log('PASS D59 HA interrupted register');
+
+import {cvRowCoverage} from '../adapters/chords-viewer.mjs';
+assert.deepEqual(cvRowCoverage('| M02 | Known |\n\n| M04 | Missing |','road.md',sha,['M02']),[{code:'CV_ROW_NOT_PROJECTED',id:'M04',path:'road.md',line:3,revision:sha}]);
+console.log('PASS D59 CV coverage');
