@@ -12,6 +12,7 @@ if (Get-ScheduledTask -TaskName 'ProjectMonitor-Local' -ErrorAction SilentlyCont
 $cfg = Get-Content -LiteralPath $ConfigPath -Raw | ConvertFrom-Json
 if ($cfg.schemaVersion -ne 1 -or !$cfg.projects) { throw 'Configurazione non valida' }
 foreach ($p in $cfg.projects) { if ($p.projectId -notmatch '^[a-z0-9][a-z0-9-]*$') { throw 'ID non valido' } }
+$phase = 'preparazione directory'
 try {
 New-Item -ItemType Directory -Path $private,$app -Force | Out-Null
 $sid = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
@@ -23,9 +24,10 @@ foreach ($name in @('index.html','core','ui','adapters','config','projects','loc
  Copy-Item -LiteralPath (Join-Path $source $name) -Destination $app -Recurse
 }
 Copy-Item -LiteralPath $ConfigPath -Destination (Join-Path $private 'config.json')
+$phase = 'protezione credenziali'
 foreach ($p in $cfg.projects) {
  $secret = Read-Host ('Token GitHub per '+$p.projectId) -AsSecureString
- try { $secret | ConvertFrom-SecureString | Set-Content -LiteralPath (Join-Path $private ($p.projectId+'.dpapi')) -Encoding ASCII }
+ try { $secret | ConvertFrom-SecureString | Set-Content -LiteralPath (Join-Path $private ($p.projectId+'.dpapi')) -Encoding ASCII -NoNewline }
  finally { $secret.Dispose() }
 }
 $ps = Join-Path $env:SystemRoot 'System32/WindowsPowerShell/v1.0/powershell.exe'
@@ -35,12 +37,14 @@ $user = [Security.Principal.WindowsIdentity]::GetCurrent().Name
 $trigger = New-ScheduledTaskTrigger -AtLogOn -User $user
 $principal = New-ScheduledTaskPrincipal -UserId $user -LogonType Interactive -RunLevel Limited
 $settings = New-ScheduledTaskSettingsSet -ExecutionTimeLimit ([TimeSpan]::Zero) -MultipleInstances IgnoreNew -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
+$phase = 'registrazione task'
 Register-ScheduledTask -TaskName 'ProjectMonitor-Local' -Action $action -Trigger $trigger -Principal $principal -Settings $settings | Out-Null
+$phase = 'avvio e controllo salute'
 Start-PM
 } catch {
  if (Get-ScheduledTask -TaskName 'ProjectMonitor-Local' -ErrorAction SilentlyContinue) { Stop-PM }
  Unregister-ScheduledTask -TaskName 'ProjectMonitor-Local' -Confirm:$false -ErrorAction SilentlyContinue
  Remove-Item -LiteralPath $app -Recurse -Force -ErrorAction SilentlyContinue
  # Preserve private files for explicit recovery; never erase credentials implicitly.
- throw 'Installazione incompleta: consultare recupero D57'
+ throw "Installazione incompleta nella fase: $phase. Consultare recupero D57"
 }

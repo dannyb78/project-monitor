@@ -37,7 +37,15 @@ jobs:
           }
           $s=ConvertTo-SecureString 'synthetic-only' -AsPlainText -Force
           $cipher=ConvertFrom-SecureString $s
-          $round=ConvertTo-SecureString $cipher
+          $file=Join-Path $env:RUNNER_TEMP 'd57-synthetic.dpapi'
+          try {
+            Set-Content -LiteralPath $file -Value $cipher -Encoding ASCII -NoNewline
+            if ((Get-Content -LiteralPath $file -Raw) -cne $cipher) { throw 'DPAPI file mismatch' }
+            $round=ConvertTo-SecureString ((Get-Content -LiteralPath $file -Raw).Trim())
+            $round.Dispose()
+            Set-Content -LiteralPath $file -Value $cipher -Encoding ASCII
+            $round=ConvertTo-SecureString ((Get-Content -LiteralPath $file -Raw).Trim())
+          } finally { Remove-Item -LiteralPath $file -Force }
           $p=[Runtime.InteropServices.Marshal]::SecureStringToBSTR($round)
           try { if ([Runtime.InteropServices.Marshal]::PtrToStringBSTR($p) -ne 'synthetic-only') { throw 'DPAPI mismatch' } }
           finally { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($p); $s.Dispose(); $round.Dispose() }
