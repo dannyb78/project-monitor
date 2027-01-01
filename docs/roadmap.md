@@ -59,7 +59,7 @@ Il percorso METODO comprende standard storico v0.5, metodo generale, piloti e sp
 | PM01.08 | Benchmark circoscritto degli standard riconosciuti | task | completed | METODO | PM00.08 | PM01 | very_high | accepted_with_reservations | [D49](piani/pm01.08-d49.md) |
 | PM01.09 | Nucleo minimo metodo e standard | task | completed | METODO | PM01.08 | PM01 | very_high | accepted_with_reservations | [D48](piani/pm00-d48.md) |
 | PM00.10 | Adozione effettiva dello standard | task | completed | METODO | PM01.09 | PM00 | very_high | accepted_with_reservations | [D51](piani/pm00.10-d51.md) |
-| PM00.09 | Validazione sul campo del metodo e della rappresentazione | task | suspended | METODO | PM02.06, PM02.08 | PM00 | high | not_submitted | [D55](piani/pm00.09-d55.md) |
+| PM00.09 | Validazione sul campo del metodo e della rappresentazione | task | in_progress | METODO | PM02.06, PM02.08 | PM00 | high | not_submitted | [D55](piani/pm00.09-d55.md) |
 | PM02.07 | Adeguamento del motore allo standard adottato | task | planned | v0.9 | PM00.09, PM02.06 | PM02 | high | not_submitted | [D48](piani/pm00-d48.md) |
 | PM00.11 | Sperimentazione reale e miglioramento | task | planned | METODO | PM03.05 | PM00 | high | not_submitted | [D48](piani/pm00-d48.md) |
 | PM02.06 | Integrazione privata affidabile e acquisizione Issue/PR | task | completed | v0.9 | PM00.10 | PM02 | high | accepted_with_reservations | [D52](piani/pm02.06-d52.md) |
@@ -142,3 +142,5 @@ Sequenza prevalente per le nuove attività: completamento PM00.08; benchmark cir
 
 
 - Chiusura D57 (2027-01-01): Daniele trasmette output PowerShell D57 RELEASE: PASS; clone pulito e checkout f524d019e94c30bf7e9aa71ac3a5d21211d66c0f, due generazioni tramite package.ps1 con SHA256 identico AE502742BAEE868C9A37EFDC53BEB5B5A2A70C656DD03ABC342ACAF098B65AC6. Pacchetto ProjectMonitor-D57-Windows.zip generato localmente; nessuna GitHub Release, nessuna verifica indipendente dei byte del file locale. PM02.08 completata e accettata con limiti dichiarati; distribuzione intermedia, non chiusura v0.9. D52 e PMDS invariati. Riserve HA destinate a D55 C, prossimo blocco già autorizzato; ripresa subordinata al completamento della successione PM00. Nessun nuovo mandato.
+
+
