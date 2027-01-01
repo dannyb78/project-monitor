@@ -28,3 +28,11 @@ assert.equal(claim.value,'v0.8.2');assert.equal(claim.sources[0].line,2);assert.
 assert.equal(productionClaim('## Baseline\n- Produzione v0.8.2\n- Produzione v0.7.2','docs/STATUS.md',sha).reason,'conflict');
 assert.equal(productionClaim('## Baseline\n- Candidato v0.8.2\n## Storico\n- Produzione v0.7.2','docs/STATUS.md',sha).value,null);
 console.log('PASS D59 competent production claim');
+
+import {sourceInventory,propertyClaim} from '../core/source-inventory.mjs';
+const inventory=sourceInventory({sha,docs:{'a.md':'private synthetic'},sourceResults:{'b.md':{status:'missing',revision:sha}}},{sources:[{path:'a.md'},{path:'b.md'},{path:'c.md'}]});
+assert.deepEqual(inventory.map(x=>x.acquisition),['acquired','missing','not_acquired']);
+assert.ok(inventory.every(x=>x.validity==='unknown'&&x.competence==='unknown'));
+assert.ok(!JSON.stringify(inventory).includes('private synthetic'));
+assert.equal(propertyClaim({path:'a.md',line:2,revision:sha,rule:'synthetic'}).validity,'unknown');
+console.log('PASS D59 source inventory');
