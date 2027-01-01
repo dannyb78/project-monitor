@@ -17,7 +17,7 @@ export function interpret(d,project){
  const records=new Map(),children=Object.create(null),edges=[],evidence=Object.create(null),blockers=Object.create(null),groups=Object.create(null),groupLabels=Object.create(null),aggregations=Object.create(null);
  for(const r of result.records.values()){
   const url=base+r.source.path+(r.source.line?'#L'+r.source.line:'');
-  records.set(r.key,{id:r.key,displayId:label(r),name:r.title,state:own(states,r.status)??r.status,url,type:r.type,status:r.status,dimensions:r.dimensions,dependencyCheck:r.dependencyCheck,source:r.source,raw:r.raw,extra:r.extra});
+  records.set(r.key,{id:r.key,displayId:label(r),name:r.title,state:own(states,r.status)??r.status,url,type:r.type,status:r.status,dimensions:r.dimensions,dependencyCheck:r.dependencyCheck,source:r.source,propertyProvenance:{name:propertyClaim({...r.source,rule:'pmds-record-title',competence:'identity'}),type:propertyClaim({...r.source,rule:'pmds-record-type',competence:'identity'}),status:propertyClaim({...r.source,rule:'pmds-record-status',classification:r.status==='unknown'?'unknown':'derived',competence:'record_status',reason:r.status==='unknown'?'not_determined':null})},raw:r.raw,extra:r.extra});
   if(r.evidence)evidence[r.key]=r.evidence.raw;
   for(const [rel,name] of Object.entries(relations)){
    for(const target of r.references[rel]?.keys??[]){
