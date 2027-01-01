@@ -133,3 +133,6 @@
 
 
 - Successione PM00: Daniele valida esplicitamente la ricostruzione sulla baseline 378aec1540f1a6401e242035ddf387a7ba6948c9 con i limiti dichiarati e dispone ripresa D55 C già autorizzata. D57 conclusa; PM00.09 unico fronte, D/E non avviati. Metodo, facoltà, riserve e PMDS invariati. Nessun nuovo mandato.
+
+
+- D55 A–G (Daniele, 2027-01-01): PM00.09 completata e accettata con riserve; D51 confermato sperimentale, S01–S03 approvate come precisazioni semantiche, 17 requisiti acquisiti nella pianificazione PM02.07/PM03.05 senza attivazione. PR #13 squash b30dd6a03b2a741f69043ff36fb01babaecbf707, head 929735c3, blob identico; CI non applicabili per filtri path. Riserve applicative, universalità non certificata e sostenibilità non misurata conservate. D52 e PMDS invariati; D58 non approvata. Nessun fronte operativo attivo; prossimo mandato PM02.07 da autorizzare. [Piano D55](docs/piani/pm00.09-d55.md).

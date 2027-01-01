@@ -17,3 +17,11 @@ Facoltà: titolare, atto, ambito, fonte competente, condizioni e validità; dist
 
 ## Dimensioni indipendenti
 Avanzamento: proposto, pianificato, in corso, in revisione, concluso, sospeso, annullato, superato. Autorizzazione: concessa, negata, revocata, esaurita, pendente, non richiesta, ignota. Operatività: libera, a rischio, bloccata, ignota. Verifica: positiva, negativa, inconcludente, non eseguita, non richiesta, ignota. Accettazione: non richiesta, non sottoposta, pendente, accettata, accettata con riserve, respinta, ignota. Distribuzione: locale, branch, PR, integrata, pubblicata o altra forma dichiarata; più eventi possono coesistere. Vocabolari candidati, non nuovi token PMDS. Nessuna transizione implicita fra dimensioni. Decisione proposta/approvata/respinta/sospesa/revocata/superata distinta dall'avanzamento. Conservare valori locali e mapping espliciti.
+
+## Precisazioni semantiche D55 S01–S03 (approvate da Daniele, 2027-01-01)
+
+- S01: distinguere identificativo permanente, titolo, tipologia strategica ed eventuale linea/versione; preservare identità storiche e separare gerarchia progettuale, organizzazione e dipendenze.
+- S02: condizioni di avvio, ripresa e verifica indipendenti dall'avanzamento; distinguere attività ricorrente permanente e singole esecuzioni.
+- S03: conclusione circoscritta con residui esplicitamente trasferiti, preservando provenienza, responsabilità e tracciabilità; nessuna facoltà implicita.
+
+Precisazioni di indirizzo D51, nessun nuovo token o modifica PMDS. Riferimento: [D55](../../piani/pm00.09-d55.md).
