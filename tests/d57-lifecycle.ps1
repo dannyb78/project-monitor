@@ -3,6 +3,7 @@ $ErrorActionPreference='Stop'
 $script:running=$false
 $script:listener=$false
 $script:started=0
+function Get-CimInstance { param($ClassName,$Filter) }
 function Get-ScheduledTask { param($TaskName) @{State=$(if($script:running){'Running'}else{'Ready'})} }
 function Get-NetTCPConnection { param($LocalPort,$State) if($script:listener){@{LocalPort=8765}} }
 function Start-ScheduledTask { param($TaskName) $script:started++;$script:running=$true;$script:listener=$true }

@@ -52,6 +52,9 @@ jobs:
       - name: Synthetic lifecycle
         shell: powershell
         run: ./tests/d57-lifecycle.ps1
+      - name: Real selective Node process termination
+        shell: powershell
+        run: ./tests/d57-process.ps1
       - name: Synthetic maintenance
         shell: powershell
         run: ./tests/d57-maintenance.ps1

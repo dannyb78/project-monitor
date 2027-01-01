@@ -12,6 +12,7 @@ $mockState=@{Starts=0; FailFirst=$false; Running=$true; FailedStarts=0; Now=[dat
 function Get-Date { $mockState.Now=$mockState.Now.AddSeconds(10); $mockState.Now }
 function Start-Sleep { param($Milliseconds) }
 function Stop-ScheduledTask { param($TaskName) $mockState.Running=$false }
+function Get-CimInstance { param($ClassName,$Filter) }
 function Get-ScheduledTask { param($TaskName) @{State=$(if($mockState.Running){'Running'}else{'Ready'})} }
 function Get-NetTCPConnection { param($LocalPort,$State) if($mockState.Running){@{LocalPort=8765}} }
 function Start-ScheduledTask { param($TaskName) $mockState.Starts++; if ($mockState.FailFirst) { $mockState.FailFirst=$false; $mockState.FailedStarts++; $mockState.Running=$false } else { $mockState.Running=$true } }
