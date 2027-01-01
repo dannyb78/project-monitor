@@ -106,3 +106,5 @@
 - D51: rapporto HA00 favorevole con riserve, integrazione documentale verificata; istruzioni ChatGPT locali da confermare. AC PR #222 ancora aperta all'ultima verifica. PM00.10 in corso; [raccordo](docs/piani/pm00.10-d51.md).
 
 - D51, 1 gennaio 2027: Daniele conferma aggiornamento delle istruzioni generali ChatGPT HA. Adozione documentale locale HA completata; applicazione incrementale ai ruoli alla ripresa delle attività. Nessuna validazione comportamentale dichiarata.
+
+- D51, 1 gennaio 2027: AC00 comunica integrazione autorizzata PR #222; PM00 verifica merge, main eaffcf24610426849f370cf62a35d782027ce185, CI 53127228868 success, tre soli file documentali e identità dei contenuti dei tre file rispetto al candidato. Identità dell'intero tree riferita da AC00, non verificata direttamente. Adozione repository AC conclusa; conferma istruzioni ChatGPT AC ancora da acquisire. PM00.10 non ancora accettata; PM00.09 separata.
