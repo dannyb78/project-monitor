@@ -15,15 +15,16 @@ try{
   assert.equal(new URL(url).origin,'https://api.github.com');
   if(limited)return new Response('',{status:429,headers:{'retry-after':'60'}});
   if(url.includes('/commits/'))return new Response(JSON.stringify({sha}));
+  if(/\/(issues|pulls)\?/.test(url))return new Response('[]');
   assert.equal(new URL(url).searchParams.get('ref'),sha);return new Response('synthetic '+sha);
  }});
  const acquire=createPrivateAcquirer({...identity,sources,reader});
  const cfg={publicRoot,privateRoot,identity,sources},store=await createPrivateStore(cfg);
- const first=await store.refresh(acquire);assert.equal(first.updated,true);assert.equal(calls,4);
- const second=await store.refresh(acquire);assert.equal(second.updated,true);assert.equal(calls,5);
- sha='b'.repeat(40);const third=await store.refresh(acquire);assert.equal(third.updated,true);assert.equal(calls,9);
- limited=true;const failed=await store.refresh(acquire);assert.equal(failed.updated,false);assert.equal(calls,10);
- assert.equal((await store.refresh(acquire)).updated,false);assert.equal(calls,10);
+ const first=await store.refresh(acquire);assert.equal(first.updated,true);assert.equal(calls,6);
+ const second=await store.refresh(acquire);assert.equal(second.updated,true);assert.equal(calls,9);
+ sha='b'.repeat(40);const third=await store.refresh(acquire);assert.equal(third.updated,true);assert.equal(calls,15);
+ limited=true;const failed=await store.refresh(acquire);assert.equal(failed.updated,false);assert.equal(calls,16);
+ assert.equal((await store.refresh(acquire)).updated,false);assert.equal(calls,16);
  const reopened=await createPrivateStore(cfg);assert.deepEqual(await reopened.load(),JSON.parse(JSON.stringify(third.snapshot)));
  console.log('PASS private integration: acquisition, reuse, revision change, quota, persistent fallback');
 }finally{await rm(root,{recursive:true,force:true})}

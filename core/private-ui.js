@@ -54,7 +54,7 @@ async function mountPrivateProject(entry){
   $('syncState').textContent=status;
   $('syncMeta').textContent=current?'SHA '+current.sha.slice(0,8)+' · Documenti acquisiti '+new Date(current.documentsAt).toLocaleString('it-IT'):'Nessuna fotografia valida';
   $('syncWarnings').textContent=[...(model?.warnings||[]),error].filter(Boolean).join(' · ');
-  $('diagMeta').textContent='Cache sul servizio locale · aggiornamento ogni 5 minuti a pagina visibile · Issue e PR non acquisite';
+  $('diagMeta').textContent='Cache sul servizio locale · aggiornamento ogni 5 minuti a pagina visibile · '+['issues','prs'].map(k=>(k==='issues'?'Issue':'PR')+': '+(current?.availability?.[k]==='acquired'?new Date(current[k+'At']).toLocaleString('it-IT'):'non acquisite')).join(' · ');
   $('diagSources').textContent=p.sources.map(s=>s.path).join(' · ');
   $('diagLog').textContent=lastAttempt?'Ultimo tentativo: '+new Date(lastAttempt).toLocaleString('it-IT'):'Nessun tentativo in questa sessione.';
   if(typeof renderDiagnosticPanel==='function')renderDiagnosticPanel(model?.diagnostics??model?.warnings??[],current,error);
