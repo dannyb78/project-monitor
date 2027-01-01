@@ -21,3 +21,10 @@ for(const path of ['README.md','status.md']){
 }
 assert.equal(extended.sources.some(s=>s.path==='req.md'),false);
 console.log('PASS D59 interrupted index and checkpoint diagnostic');
+
+import {productionClaim} from '../adapters/chords-viewer.mjs';
+const claim=productionClaim('## Baseline\n- Produzione v0.8.2, build X\n## Storico\n- Produzione v0.7.2','docs/STATUS.md',sha);
+assert.equal(claim.value,'v0.8.2');assert.equal(claim.sources[0].line,2);assert.equal(claim.sources[0].revision,sha);
+assert.equal(productionClaim('## Baseline\n- Produzione v0.8.2\n- Produzione v0.7.2','docs/STATUS.md',sha).reason,'conflict');
+assert.equal(productionClaim('## Baseline\n- Candidato v0.8.2\n## Storico\n- Produzione v0.7.2','docs/STATUS.md',sha).value,null);
+console.log('PASS D59 competent production claim');
