@@ -20,7 +20,25 @@ export function createPrivateReader({repository,branch,sources,token,fetcher=glo
    throw error}
   try{return accept==='application/vnd.github.raw+json'?await r.text():await r.json()}catch{throw Error('Risposta GitHub non leggibile')}
  }
+ async function list(kind){
+  const result=[],seen=new Set();
+  for(let page=1;page<=100;page++){
+   const rows=await get('/'+kind+'?state=open&per_page=100&page='+page,'application/vnd.github+json');
+   if(!Array.isArray(rows)||rows.length>100)throw Error('Lista GitHub non valida');
+   for(const row of rows){
+    if(!Number.isSafeInteger(row?.number)||row.number<1||typeof row.title!=='string'||seen.has(row.number))throw Error('Lista GitHub incoerente');
+    seen.add(row.number);
+    if(kind==='issues'&&row.pull_request)continue;
+    if(kind==='pulls'&&typeof row.draft!=='boolean')throw Error('PR non valida');
+    result.push(kind==='pulls'?{number:row.number,title:row.title,draft:row.draft}:{number:row.number,title:row.title});
+   }
+   if(rows.length<100)return result;
+  }
+  throw Error('Limite paginazione GitHub raggiunto');
+ }
  return Object.freeze({
+  issues:()=>list('issues'),
+  prs:()=>list('pulls'),
   async head(){const d=await get('/commits/'+encodeURIComponent(branch),'application/vnd.github+json');if(!shaValid(d?.sha))throw Error('SHA non valido');return {sha:d.sha}},
   async document(path,sha){if(!allowed.has(path)||!shaValid(sha))throw Error('Fonte o revisione non autorizzata');return get('/contents/'+path.split('/').map(encodeURIComponent).join('/')+'?ref='+sha,'application/vnd.github.raw+json')}
  });
