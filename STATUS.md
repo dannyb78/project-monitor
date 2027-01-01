@@ -130,3 +130,6 @@
 
 
 - Chiusura D57 (2027-01-01): Daniele trasmette output PowerShell D57 RELEASE: PASS; clone pulito e checkout f524d019e94c30bf7e9aa71ac3a5d21211d66c0f, due generazioni tramite package.ps1 con SHA256 identico AE502742BAEE868C9A37EFDC53BEB5B5A2A70C656DD03ABC342ACAF098B65AC6. Pacchetto ProjectMonitor-D57-Windows.zip generato localmente; nessuna GitHub Release, nessuna verifica indipendente dei byte del file locale. PM02.08 completata e accettata con limiti dichiarati; distribuzione intermedia, non chiusura v0.9. D52 e PMDS invariati. Riserve HA destinate a D55 C, prossimo blocco già autorizzato; ripresa subordinata al completamento della successione PM00. Nessun nuovo mandato.
+
+
+- Successione PM00: Daniele valida esplicitamente la ricostruzione sulla baseline 378aec1540f1a6401e242035ddf387a7ba6948c9 con i limiti dichiarati e dispone ripresa D55 C già autorizzata. D57 conclusa; PM00.09 unico fronte, D/E non avviati. Metodo, facoltà, riserve e PMDS invariati. Nessun nuovo mandato.
