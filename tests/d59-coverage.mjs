@@ -55,3 +55,8 @@ assert.equal(scoped.classification,'derived');
 assert.equal(scoped.validity,'unknown');
 assert.deepEqual(scoped.sources,[{path:'register.md',line:4,revision:sha}]);
 console.log('PASS D59 scoped property provenance');
+
+import {statusOf} from '../adapters/chords-viewer.mjs';
+assert.equal(statusOf('M04 stato non specificato'),'Stato da riconciliare');
+assert.equal(statusOf('M04 pianificata'),'Pianificata');
+console.log('PASS D59 conservative CV status');
