@@ -7,8 +7,8 @@
 | Versione applicativa | v0.8 candidata integrata; pubblicazione confermata da Daniele |
 | Baseline applicativa | main 35814fb315fec04001b1a949f0edefdb4b02eb91 (PR #6) |
 | Contratto sperimentale | [PMDS v0.1](https://github.com/dannyb78/project-monitor/blob/751dcea6749411aebf306661d313c538315664a3/docs/standards/pmds-v0.1.md) |
-| Ultimo blocco | D51: adozione interna, istruzioni ChatGPT sostituite su conferma Daniele; AGENTS riallineato |
-| Prossimo punto di ripresa | [PM00.10 D51](docs/piani/pm00.10-d51.md): riscontri conclusivi AC/HA e accettazione complessiva |
+| Ultimo blocco | D51: adozione documentale PM, AC e HA completata; istruzioni ChatGPT confermate da Daniele |
+| Prossimo punto di ripresa | [PM00.10 D51](docs/piani/pm00.10-d51.md): accettazione complessiva riservata a Daniele; PM00.09 da attivare |
 | Criticità | Causa storica HTTP 403 ignota; riduzione non misurata su traffico reale prolungato; fallback senza Web Locks non atomico, nessun coordinamento fra dispositivi; priorità Issue non associate, leggibilità diagnostica; tracciabilità SD e catalogo V incompleti |
 | Autorizzazioni pendenti | Accettazione PM00.10 riservata a Daniele; modifiche esterne solo secondo autorizzazioni locali; software e migrazioni sospesi |
 
@@ -108,3 +108,5 @@
 - D51, 1 gennaio 2027: Daniele conferma aggiornamento delle istruzioni generali ChatGPT HA. Adozione documentale locale HA completata; applicazione incrementale ai ruoli alla ripresa delle attività. Nessuna validazione comportamentale dichiarata.
 
 - D51, 1 gennaio 2027: AC00 comunica integrazione autorizzata PR #222; PM00 verifica merge, main eaffcf24610426849f370cf62a35d782027ce185, CI 53127228868 success, tre soli file documentali e identità dei contenuti dei tre file rispetto al candidato. Identità dell'intero tree riferita da AC00, non verificata direttamente. Adozione repository AC conclusa; conferma istruzioni ChatGPT AC ancora da acquisire. PM00.10 non ancora accettata; PM00.09 separata.
+
+- D51: Daniele conferma aggiornamento istruzioni ChatGPT AC. Tutti e tre i progetti allineati documentalmente; risultato sottoposto ad accettazione, nessuna validazione comportamentale dichiarata.
