@@ -12,3 +12,12 @@ assert.equal(result.records.has('test:default:A'),true);
 assert.equal(result.records.has('test:default:B'),false);
 assert.ok(result.diagnostics.some(d=>d.code==='TABLE_ROW_UNINTERPRETED'&&d.path==='road.md'&&d.line===6&&d.revision===sha));
 console.log('PASS D59 interrupted table diagnostic');
+
+const cfg={projectId:'test',sections:{roadmap:'Records',decisions:'Records',status:'Checkpoint'}};
+const interrupted={...docs,'README.md':docs['README.md']+'\n\n| requirements | [Req](req.md) | default |','status.md':docs['status.md']+'\n\n| Extra | Omitted |'};
+const extended=interpretPMDS({sha,docs:interrupted,at:'2027-01-01T00:00:00Z'},cfg);
+for(const path of ['README.md','status.md']){
+ assert.ok(extended.diagnostics.some(d=>d.code==='TABLE_ROW_UNINTERPRETED'&&d.path===path&&d.revision===sha));
+}
+assert.equal(extended.sources.some(s=>s.path==='req.md'),false);
+console.log('PASS D59 interrupted index and checkpoint diagnostic');
