@@ -7,6 +7,6 @@ export function sourceInventory(snapshot,project){
   return {path,configured:configured.includes(path),acquisition:result?.status??(present?'acquired':'not_acquired'),revision:result?.revision??(present?snapshot.sha:null),acquiredAt:present?(snapshot.documentsAt??snapshot.at??null):null,competence:'unknown',validity:'unknown'};
  });
 }
-export function propertyClaim({path,line,revision,rule,classification='documented',reason=null}){
- return {classification,reason,rule,validity:'unknown',sources:[{path,line,revision}]};
+export function propertyClaim({path,line,revision,rule,classification='documented',reason=null,competence='unknown',raw=null}){
+ return {classification,reason,rule,competence,raw,validity:'unknown',sources:[{path,line,revision}]};
 }
