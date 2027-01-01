@@ -4,13 +4,13 @@
 | Campo | Valore |
 |---|---|
 | Data | 2027-01-01 |
-| Versione applicativa | v0.8 candidata integrata; pubblicazione confermata da Daniele |
-| Baseline applicativa | main 35814fb315fec04001b1a949f0edefdb4b02eb91 (PR #6) |
+| Versione applicativa | v0.8 candidata; recupero privato D54 integrato, deploy da verificare |
+| Baseline applicativa | main b923e606b67aab5e088a87754a357bdd522da46b (PR #10) |
 | Contratto sperimentale | [PMDS v0.1](https://github.com/dannyb78/project-monitor/blob/751dcea6749411aebf306661d313c538315664a3/docs/standards/pmds-v0.1.md) |
-| Ultimo blocco | D52: PM00.10 accettata con riserve |
-| Prossimo punto di ripresa | [PM02.06 D52](docs/piani/pm02.06-d52.md): integrazione privata locale, UI invariata |
+| Ultimo blocco | D54: PM02.06 completata e accettata con riserve |
+| Prossimo punto di ripresa | PM00.09 pianificata, non attivata; attendere mandato |
 | Criticità | Causa storica HTTP 403 ignota; riduzione non misurata su traffico reale prolungato; fallback senza Web Locks non atomico, nessun coordinamento fra dispositivi; priorità Issue non associate, leggibilità diagnostica; tracciabilità SD e catalogo V incompleti |
-| Autorizzazioni pendenti | Accettazione, merge e pubblicazione PM02.06 riservati; PM00.09 e altri sviluppi non attivati |
+| Autorizzazioni pendenti | D54: merge eseguito, pubblicazione autorizzata; PM00.09 e altri sviluppi non attivati |
 
 ## Evidenze e contesto
 - D10: squash PR #1 riuscito; precedente collaudo Pages con due progetti navigabili riferito positivo da Daniele, problema di sincronizzazione successivamente affrontato da PM02.02.
@@ -112,3 +112,5 @@
 - D51: Daniele conferma aggiornamento istruzioni ChatGPT AC. Tutti e tre i progetti allineati documentalmente; risultato sottoposto ad accettazione, nessuna validazione comportamentale dichiarata.
 
 - D52: un solo fronte operativo PM alla volta per sostenibilità del coordinamento umano. PM02.06 attiva; riallineamento fonti dopo integrazione privata, senza modifiche UI.
+
+- D53 B: verifiche integrative autorizzate da Daniele e concluse; V01 mitigata, V02/V03 sciolte nei casi verificati, V04 residua. D54: accettazione con riserve e squash PR #10 `b923e606b67aab5e088a87754a357bdd522da46b`; tree identico alla head candidata, CI 53154829746 success. [Rapporto integrativo](docs/piani/pm02.06-d53-b.md). PMDS e D52 invariati; PM00.09 non attivata.
