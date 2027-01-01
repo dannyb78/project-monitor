@@ -44,6 +44,9 @@ jobs:
       - name: Synthetic lifecycle
         shell: powershell
         run: ./tests/d57-lifecycle.ps1
+      - name: Synthetic maintenance
+        shell: powershell
+        run: ./tests/d57-maintenance.ps1
       - name: Reproducible package
         shell: powershell
         run: |
