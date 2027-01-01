@@ -47,3 +47,11 @@ console.log('PASS D59 HA interrupted register');
 import {cvRowCoverage} from '../adapters/chords-viewer.mjs';
 assert.deepEqual(cvRowCoverage('| M02 | Known |\n\n| M04 | Missing |','road.md',sha,['M02']),[{code:'CV_ROW_NOT_PROJECTED',id:'M04',path:'road.md',line:3,revision:sha}]);
 console.log('PASS D59 CV coverage');
+
+const scoped=propertyClaim({path:'register.md',line:4,revision:sha,rule:'ha-register-status',competence:'local_status',raw:'completata',classification:'derived'});
+assert.equal(scoped.competence,'local_status');
+assert.equal(scoped.raw,'completata');
+assert.equal(scoped.classification,'derived');
+assert.equal(scoped.validity,'unknown');
+assert.deepEqual(scoped.sources,[{path:'register.md',line:4,revision:sha}]);
+console.log('PASS D59 scoped property provenance');
