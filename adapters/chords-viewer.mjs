@@ -16,11 +16,11 @@ export function productionClaim(text,path,revision){
   if(m)candidates.push({value:m[1],path,line:i+1,revision});
  }
  const values=[...new Set(candidates.map(x=>x.value))];
- return {value:values.length===1?values[0]:null,classification:values.length===1?'documented':'unknown',reason:values.length>1?'conflict':values.length===0?'not_interpreted':null,sources:candidates,rule:'cv-status-baseline-production'};
+ return {value:values.length===1?values[0]:null,classification:values.length===1?'documented':'unknown',competence:'production_declaration',validity:'unknown',reason:values.length>1?'conflict':values.length===0?'not_interpreted':null,sources:candidates,rule:'cv-status-baseline-production'};
 }
 function section(t,name){let lines=t.split(/\r?\n/),i=lines.findIndex(l=>l.startsWith('## ')&&l.toLowerCase().includes(name.toLowerCase()));if(i<0)return '';let end=lines.findIndex((l,j)=>j>i&&l.startsWith('## '));return lines.slice(i+1,end<0?undefined:end).join('\n')}
 function rows(t){return t.split(/\r?\n/).filter(l=>l.trim().startsWith('|')).map(l=>l.trim().slice(1,-1).split('|').map(v=>v.trim())).filter(r=>r.length>=2&&!r[0].startsWith('---'))}
-function statusOf(text){if(/accettat[aoe].{0,35}riserva/i.test(text))return 'Accettata con riserva #137';if(/non accettat|non chius|da accettare/i.test(text))return 'Stato da riconciliare';if(/chius[ao] tecnicamente/i.test(text))return 'Chiusa tecnicamente';if(/accettat[aoe]/i.test(text))return 'Accettata';if(/chius[ao]/i.test(text))return 'Chiusa';if(/in corso/i.test(text))return 'In corso';return 'Pianificata'}
+function statusOf(text){if(/accettat[aoe].{0,35}riserva/i.test(text))return 'Accettata con riserva #137';if(/non accettat|non chius|da accettare/i.test(text))return 'Stato da riconciliare';if(/chius[ao] tecnicamente/i.test(text))return 'Chiusa tecnicamente';if(/accettat[aoe]/i.test(text))return 'Accettata';if(/chius[ao]/i.test(text))return 'Chiusa';if(/in corso/i.test(text))return 'In corso';if(/pianificat|previst|da avviare/i.test(text))return 'Pianificata';return 'Stato da riconciliare'}
 export function validateDocumentStructure(d,project){const paths=project.sources.map(s=>s.path);if(!section(d.docs[paths[1]],'Milestone')||!section(d.docs[paths[2]],'Esito per fase')||!section(d.docs[paths[0]],'Baseline'))throw Error('Struttura documentale cambiata: interpretazione sospesa');}
 const taskToken=/\bM03\.([1-8])(?!\d|\.\d)/gi;
 function taskIds(text){
