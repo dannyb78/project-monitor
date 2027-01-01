@@ -62,6 +62,7 @@ Fonte primaria per ratifiche. Le decisioni D01–D04 risultavano approvate nella
 | D50 | Accettazione benchmark e mandato nucleo minimo | decision | approved | 2027-01-01 | Daniele | PR #8 integrata; alternativa B indirizzo progettuale, PM01.09 autorizzata, ratifica e merge riservati. [D50](piani/pm01.09-d50.md) |
 | D51 | Ratifica sperimentale metodo e semantica e adozione | decision | approved | 2027-01-01 | Daniele | PM01.09 accettata con riserve; PR #9 integrata; PM00.10 autorizzata. PMDS invariato, software sospeso. [D51](piani/pm00.10-d51.md) |
 
+| D52 | Sequenza operativa unica e integrazione privata | decision | approved | 2027-01-01 | Daniele | PM00.10 accettata con riserve; PM02.06 autorizzata prima di PM00.09; un solo fronte operativo, nessuna modifica esterna. [Mandato](piani/pm02.06-d52.md) |
 | D53 | Verifiche integrative PM02.06 | decision | approved | 2027-01-01 | Daniele | B: V01–V04 senza evoluzione, merge o pubblicazione. [Rapporto](piani/pm02.06-d53-b.md) |
 | D54 | Accettazione e integrazione PM02.06 | decision | approved | 2027-01-01 | Daniele | Accettata con riserve; squash PR #10 e pubblicazione autorizzati; PMDS e D52 invariati, PM00.09 non attivata. [Chiusura](piani/pm02.06-d52.md) |
 

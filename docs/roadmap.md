@@ -37,11 +37,11 @@ Il percorso METODO comprende standard storico v0.5, metodo generale, piloti e sp
 | PM02.01 | Interprete generico e automonitoraggio | task | completed | v0.6 | PM00.04 | PM02 | high | accepted_with_reservations | [Rapporto](piani/pm02.01-d.md) |
 | PM00.05 | Collaudo multiprogetto e valutazione sperimentale | task | completed | v0.6 | PM02.01 | PM00 | Non determinabile | accepted_with_reservations | [D12](decisions.md) |
 | PM02.02 | Affidabilità e ottimizzazione della sincronizzazione | task | completed | v0.6 | PM02.01 | PM02 | high | accepted_with_reservations | [Rapporto](piani/pm02.02.md) |
-| PM02.03 | Associazione esplicita priorità e Issue | task | suspended | v0.6 | PM02.01 | PM02 | medium | not_submitted | [D39: requisiti ricompresi in PM02.05](piani/pm02.05-d39.md) |
+| PM02.03 | Associazione esplicita priorità e Issue | task | superseded | v0.6 | PM02.01 | PM02 | medium | not_submitted | [D39: sostituita da PM02.05](piani/pm02.05-d39.md) |
 | PM03.01 | Leggibilità diagnostica | task | completed | v0.8 | PM02.01 | PM03 | low | accepted_with_reservations | [Mandato D43](piani/pm03-d43.md) |
 | v0.7 | Integrazione Home Assistant | milestone | completed | — | PM00.05 | PM00 | Non determinabile | accepted_with_reservations | [Chiusura D35](piani/pm02.04-d35-closure.md) |
 | v0.8 | Audit e panoramica aggregata | milestone | suspended | — | v0.6, PM00.09 | PM00 | Non determinabile | pending | [Rapporto D43](piani/pm03-d43.md) |
-| v0.9 | Consolidamento e regressioni | milestone | planned | — | v0.8 | PM00 | Non determinabile | not_submitted | — |
+| v0.9 | Consolidamento e regressioni | milestone | in_progress | — | v0.8 | PM00 | Non determinabile | not_submitted | — |
 | v1.0 | Prima release stabile e riutilizzabile | milestone | planned | — | v0.9 | PM00 | Non determinabile | not_submitted | — |
 | PM02.04 | Integrazione pilota Home Assistant | task | completed | v0.7 | PM00.05 | PM02 | high | accepted_with_reservations | [Chiusura D35](piani/pm02.04-d35-closure.md) |
 | PM02.04.A | Accessibilità e sicurezza | task | completed | PM02.04 | PM00.05 | PM02 | Non determinabile | accepted_with_reservations | [Accettazione D31](piani/pm02.04-d31.md) |
@@ -61,7 +61,7 @@ Il percorso METODO comprende standard storico v0.5, metodo generale, piloti e sp
 | PM01.09 | Nucleo minimo metodo e standard | task | completed | METODO | PM01.08 | PM01 | very_high | accepted_with_reservations | [D48](piani/pm00-d48.md) |
 | PM00.10 | Adozione effettiva dello standard | task | completed | METODO | PM01.09 | PM00 | very_high | accepted_with_reservations | [D51](piani/pm00.10-d51.md) |
 | PM00.09 | Validazione sul campo del metodo e della rappresentazione | task | in_progress | METODO | PM02.06 | PM00 | high | not_submitted | [D55](piani/pm00.09-d55.md) |
-| PM02.07 | Adeguamento del motore allo standard adottato | task | planned | v0.9 | PM00.09 | PM02 | high | not_submitted | [D48](piani/pm00-d48.md) |
+| PM02.07 | Adeguamento del motore allo standard adottato | task | planned | v0.9 | PM00.09, PM02.06 | PM02 | high | not_submitted | [D48](piani/pm00-d48.md) |
 | PM00.11 | Sperimentazione reale e miglioramento | task | planned | METODO | PM03.05 | PM00 | high | not_submitted | [D48](piani/pm00-d48.md) |
 | PM02.06 | Integrazione privata affidabile e acquisizione Issue/PR | task | completed | v0.9 | PM00.10 | PM02 | high | accepted_with_reservations | [D52](piani/pm02.06-d52.md) |
 | PM03.05 | Dashboard minima coerente con lo standard adottato | task | planned | v0.9 | PM02.07 | PM03 | Non determinabile | not_submitted | [D48](piani/pm00-d48.md) |
@@ -130,3 +130,5 @@ Sequenza prevalente per le nuove attività: completamento PM00.08; benchmark cir
 - D54: PM02.06 completata e accettata con riserve; PR #10 integrata. PM00.09 pianificata, non attivata. [Rapporto](piani/pm02.06-d53-b.md).
 
 - D55: PM00.09 attiva, blocco A PM; B–E successivi in sequenza. [Mandato](piani/pm00.09-d55.md).
+
+- D55 A: PM02.03 superata come incarico autonomo da D39, requisiti ricompresi in PM02.05 (D41), senza attestazione di supporto universale. v0.9 in_progress per PM02.06 anticipata e conclusa D54; non implica mandato attivo per altri figli. La dipendenza v0.9 da v0.8 resta riferita al traguardo complessivo, non è gate per ogni figlio (D52). PM02.07 segue PM00.09 e PM02.06. v0.5 e v0.6 mantengono gli stati e le accettazioni aggregate documentate: risultati dei figli accettati, ma pronuncia aggregata non dimostrata; v0.5 verifica sperimentale distinta da certificazione. v0.8 resta sospesa D44, candidata pubblicata e cinque figli accettati; chiusura del traguardo non deliberata. [Checkpoint](piani/pm00.09-d55.md).
