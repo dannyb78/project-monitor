@@ -1,3 +1,4 @@
+import {sourceInventory,propertyClaim} from '../core/source-inventory.mjs';
 // Only explicit production declarations in the competent checkpoint section.
 export function productionClaim(text,path,revision){
  const lines=text.split(/\r?\n/),start=lines.findIndex(l=>/^##\s+Baseline\s*$/i.test(l.trim()));
@@ -118,5 +119,5 @@ const originalRecords=new Map([...records].map(([k,v])=>[k,{...v}]));
  // Shared Issue nodes retain M02 positions; M03 layout places them on the lower row independently.
  edges.push(...m03edges);
 const activeM03=children.M03.filter(id=>records.get(id).state==='In corso');const phase=m03State==='In corso'?(activeM03.length?activeM03.join(', '):'M03'):milestones.find(m=>m[2]==='In corso')?.[0]||'Da verificare';
- return {nodes,edges,milestones,records,children,evidence,blockers,issues,prs,priorities,warnings,groups:{M03:m03Ids,M02:historicalIds},defaultGroup:'M03',defaultSelection:'M03',release:releaseClaim.value??'Non rilevata',propertyProvenance:{release:releaseClaim},phase};
+ return {sourceInventory:sourceInventory(d,project),nodes,edges,milestones,records,children,evidence,blockers,issues,prs,priorities,warnings,groups:{M03:m03Ids,M02:historicalIds},defaultGroup:'M03',defaultSelection:'M03',release:releaseClaim.value??'Non rilevata',propertyProvenance:{release:releaseClaim},phase};
 }
