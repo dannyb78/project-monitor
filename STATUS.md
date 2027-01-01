@@ -7,10 +7,10 @@
 | Versione applicativa | v0.8 candidata; recupero privato D54 integrato; deploy verificato success |
 | Baseline applicativa | main b923e606b67aab5e088a87754a357bdd522da46b (PR #10) |
 | Contratto sperimentale | [PMDS v0.1](https://github.com/dannyb78/project-monitor/blob/751dcea6749411aebf306661d313c538315664a3/docs/standards/pmds-v0.1.md) |
-| Ultimo blocco | D54: PM02.06 completata e accettata con riserve |
-| Prossimo punto di ripresa | PM00.09 pianificata, non attivata; attendere mandato |
+| Ultimo blocco | D55: PM00.09 attiva, blocco A |
+| Prossimo punto di ripresa | [PM00.09 D55](docs/piani/pm00.09-d55.md): riconciliazione interna PM |
 | Criticità | Causa storica HTTP 403 ignota; riduzione non misurata su traffico reale prolungato; fallback senza Web Locks non atomico, nessun coordinamento fra dispositivi; priorità Issue non associate, leggibilità diagnostica; tracciabilità SD e catalogo V incompleti |
-| Autorizzazioni pendenti | D54: merge eseguito, pubblicazione verificata; PM00.09 e altri sviluppi non attivati |
+| Autorizzazioni pendenti | D55: correzioni documentali interne autorizzate; sviluppo e modifiche esterne esclusi; accettazione finale riservata |
 
 ## Evidenze e contesto
 - D10: squash PR #1 riuscito; precedente collaudo Pages con due progetti navigabili riferito positivo da Daniele, problema di sincronizzazione successivamente affrontato da PM02.02.
@@ -116,3 +116,5 @@
 - D53 B: verifiche integrative autorizzate da Daniele e concluse; V01 mitigata, V02/V03 sciolte nei casi verificati, V04 residua. D54: accettazione con riserve e squash PR #10 `b923e606b67aab5e088a87754a357bdd522da46b`; tree identico alla head candidata, CI 53154829746 success. [Rapporto integrativo](docs/piani/pm02.06-d53-b.md). PMDS e D52 invariati; PM00.09 non attivata.
 
 - D54: Pages run 53155132696 success sulla baseline 7bdfdbb164c87edf2bd681661f0e7c06407061ac; controllo mirato tree e differenziale senza nuove fotografie private o configurazioni private. Nessun collaudo browser indipendente o scansione integrale; PM00.09 non attivata.
+
+- D55: Daniele autorizza PM00.09 A–E in sequenza D52. Blocco A avviato; [mandato e checkpoint](docs/piani/pm00.09-d55.md). Nessuna attivazione software.

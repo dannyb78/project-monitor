@@ -65,6 +65,8 @@ Fonte primaria per ratifiche. Le decisioni D01–D04 risultavano approvate nella
 | D53 | Verifiche integrative PM02.06 | decision | approved | 2027-01-01 | Daniele | B: V01–V04 senza evoluzione, merge o pubblicazione. [Rapporto](piani/pm02.06-d53-b.md) |
 | D54 | Accettazione e integrazione PM02.06 | decision | approved | 2027-01-01 | Daniele | Accettata con riserve; squash PR #10 e pubblicazione autorizzati; PMDS e D52 invariati, PM00.09 non attivata. [Chiusura](piani/pm02.06-d52.md) |
 
+| D55 | Validazione sul campo PM00.09 | decision | approved | 2027-01-01 | Daniele | A–E in sequenza D52; correzioni documentali interne fondate su evidenze; nessuna modifica applicativa, PMDS o scrittura esterna. [Mandato](piani/pm00.09-d55.md) |
+
 ## Evidenze e limiti
 - D01–D04: registro precedente collegato sopra; mantenute formulazioni originarie e storico Git.
 - D05–D09: raccordo PM01 del 29 dicembre 2026, verifica PM00 e accettazione esplicita di Daniele nella chat PM00; questa registrazione è evidenza documentale, non un test dell'interprete.

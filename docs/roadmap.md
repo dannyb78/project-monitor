@@ -60,7 +60,7 @@ Il percorso METODO comprende standard storico v0.5, metodo generale, piloti e sp
 | PM01.08 | Benchmark circoscritto degli standard riconosciuti | task | completed | METODO | PM00.08 | PM01 | very_high | accepted_with_reservations | [D49](piani/pm01.08-d49.md) |
 | PM01.09 | Nucleo minimo metodo e standard | task | completed | METODO | PM01.08 | PM01 | very_high | accepted_with_reservations | [D48](piani/pm00-d48.md) |
 | PM00.10 | Adozione effettiva dello standard | task | completed | METODO | PM01.09 | PM00 | very_high | accepted_with_reservations | [D51](piani/pm00.10-d51.md) |
-| PM00.09 | Validazione sul campo del metodo e della rappresentazione | task | planned | METODO | PM02.06 | PM00 | high | not_submitted | [D52](piani/pm02.06-d52.md) |
+| PM00.09 | Validazione sul campo del metodo e della rappresentazione | task | in_progress | METODO | PM02.06 | PM00 | high | not_submitted | [D55](piani/pm00.09-d55.md) |
 | PM02.07 | Adeguamento del motore allo standard adottato | task | planned | v0.9 | PM00.09 | PM02 | high | not_submitted | [D48](piani/pm00-d48.md) |
 | PM00.11 | Sperimentazione reale e miglioramento | task | planned | METODO | PM03.05 | PM00 | high | not_submitted | [D48](piani/pm00-d48.md) |
 | PM02.06 | Integrazione privata affidabile e acquisizione Issue/PR | task | completed | v0.9 | PM00.10 | PM02 | high | accepted_with_reservations | [D52](piani/pm02.06-d52.md) |
@@ -128,3 +128,5 @@ Sequenza prevalente per le nuove attività: completamento PM00.08; benchmark cir
 - D52: PM00.10 accettata con riserve; sequenza operativa unica PM02.06 → PM00.09 → PM02.07 → PM03.05 → PM00.11. PM02.06 attiva per integrazione privata locale senza modifiche UI; PM00.09 riallineamento dei tre progetti uno alla volta dopo integrazione. [Mandato](piani/pm02.06-d52.md). Nessuna riconciliazione storica anticipata.
 
 - D54: PM02.06 completata e accettata con riserve; PR #10 integrata. PM00.09 pianificata, non attivata. [Rapporto](piani/pm02.06-d53-b.md).
+
+- D55: PM00.09 attiva, blocco A PM; B–E successivi in sequenza. [Mandato](piani/pm00.09-d55.md).
