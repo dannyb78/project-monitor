@@ -1,5 +1,6 @@
 param([Parameter(Mandatory=$true)][string]$ConfigPath)
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'lifecycle.ps1')
 $root = Join-Path $env:LOCALAPPDATA 'ProjectMonitor'
 $private = Join-Path $root 'managed-private'
 $app = Join-Path $root 'managed-app'
@@ -35,9 +36,9 @@ $trigger = New-ScheduledTaskTrigger -AtLogOn -User $user
 $principal = New-ScheduledTaskPrincipal -UserId $user -LogonType Interactive -RunLevel Limited
 $settings = New-ScheduledTaskSettingsSet -ExecutionTimeLimit ([TimeSpan]::Zero) -MultipleInstances IgnoreNew -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
 Register-ScheduledTask -TaskName 'ProjectMonitor-Local' -Action $action -Trigger $trigger -Principal $principal -Settings $settings | Out-Null
-Start-ScheduledTask -TaskName 'ProjectMonitor-Local'
+Start-PM
 } catch {
- Stop-ScheduledTask -TaskName 'ProjectMonitor-Local' -ErrorAction SilentlyContinue
+ if (Get-ScheduledTask -TaskName 'ProjectMonitor-Local' -ErrorAction SilentlyContinue) { Stop-PM }
  Unregister-ScheduledTask -TaskName 'ProjectMonitor-Local' -Confirm:$false -ErrorAction SilentlyContinue
  Remove-Item -LiteralPath $app -Recurse -Force -ErrorAction SilentlyContinue
  # Preserve private files for explicit recovery; never erase credentials implicitly.

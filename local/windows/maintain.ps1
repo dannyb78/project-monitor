@@ -1,5 +1,6 @@
 param([Parameter(Mandatory=$true)][ValidateSet('Update','Rollback','Uninstall')][string]$Action,[string]$Source)
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'lifecycle.ps1')
 $root = Join-Path $env:LOCALAPPDATA 'ProjectMonitor'
 $app = Join-Path $root 'managed-app'
 $previous = Join-Path $root 'managed-previous'
@@ -23,12 +24,7 @@ if ($Action -eq 'Update') {
  }
 }
 if ($Action -eq 'Rollback' -and !(Test-Path -LiteralPath $previous)) { throw 'Versione precedente assente' }
-Stop-ScheduledTask -TaskName $task
-$deadline = (Get-Date).AddSeconds(20)
-while ((Get-ScheduledTask -TaskName $task).State -eq 'Running') {
- if ((Get-Date) -gt $deadline) { throw 'Arresto non confermato' }
- Start-Sleep -Milliseconds 250
-}
+Stop-PM -Task $task
 if ($Action -eq 'Uninstall') {
  Unregister-ScheduledTask -TaskName $task -Confirm:$false
  Remove-Item -LiteralPath $app -Recurse -Force
@@ -38,11 +34,19 @@ if ($Action -eq 'Uninstall') {
 if ($Action -eq 'Update') {
  Move-Item -LiteralPath $app -Destination $previous
  try { Move-Item -LiteralPath $stage -Destination $app }
- catch { Move-Item -LiteralPath $previous -Destination $app; Start-ScheduledTask -TaskName $task; throw }
+ catch { Move-Item -LiteralPath $previous -Destination $app; Start-PM -Task $task; throw }
 } else {
  Move-Item -LiteralPath $app -Destination $stage
  try { Move-Item -LiteralPath $previous -Destination $app }
- catch { Move-Item -LiteralPath $stage -Destination $app; Start-ScheduledTask -TaskName $task; throw }
+ catch { Move-Item -LiteralPath $stage -Destination $app; Start-PM -Task $task; throw }
  Move-Item -LiteralPath $stage -Destination $previous
 }
-Start-ScheduledTask -TaskName $task
+try { Start-PM -Task $task }
+catch {
+ Stop-PM -Task $task
+ Move-Item -LiteralPath $app -Destination $stage
+ Move-Item -LiteralPath $previous -Destination $app
+ Move-Item -LiteralPath $stage -Destination $previous
+ Start-PM -Task $task
+ throw 'Avvio candidato fallito: versione precedente ripristinata'
+}

@@ -1,15 +1,10 @@
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'lifecycle.ps1')
 $root = Join-Path $env:LOCALAPPDATA 'ProjectMonitor/managed-private'
-# Restart invalidates old browser sessions and creates a fresh five-minute code.
-Stop-ScheduledTask -TaskName 'ProjectMonitor-Local'
-$deadline = (Get-Date).AddSeconds(20)
-while ((Get-ScheduledTask -TaskName 'ProjectMonitor-Local').State -eq 'Running') {
- if ((Get-Date) -gt $deadline) { throw 'Arresto non confermato' }
- Start-Sleep -Milliseconds 250
-}
+Stop-PM
 $path = Join-Path $root 'session-code'
 Remove-Item -LiteralPath $path -Force -ErrorAction SilentlyContinue
-Start-ScheduledTask -TaskName 'ProjectMonitor-Local'
+Start-PM
 $deadline = (Get-Date).AddSeconds(20)
 while (!(Test-Path -LiteralPath $path)) {
  if ((Get-Date) -gt $deadline) { throw 'Codice non disponibile' }
