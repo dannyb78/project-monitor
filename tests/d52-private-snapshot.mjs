@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict';
+import {createPrivateAcquirer} from '../local/private-snapshot.mjs';
+import {createPrivateStore} from '../local/private-store.mjs';
+import {mkdtemp,mkdir,rm,readFile} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import vm from 'node:vm';
+const root=await mkdtemp(join(tmpdir(),'pm-d52-'));
+try{
+ const publicRoot=join(root,'public'),privateRoot=join(root,'private');
+ await mkdir(publicRoot);await mkdir(privateRoot);
+ const identity={projectId:'synthetic',repository:'example/private',branch:'main'},sources=['README.md'];
+ const reader={head:async()=>({sha:'a'.repeat(40)}),document:async()=>'synthetic'};
+ const old=await createPrivateAcquirer({reader,...identity,sources})();
+ const store=await createPrivateStore({publicRoot,privateRoot,identity,sources});
+ assert.equal((await store.refresh(async()=>old)).updated,true);
+ reader.issues=async()=>[];reader.prs=async()=>[{number:1,title:'synthetic',draft:true}];
+ const acquire=createPrivateAcquirer({reader,...identity,sources});
+ const result=await store.refresh(acquire);assert.equal(result.updated,true);
+ const snap=await store.load();assert.equal(snap.availability.issues,'acquired');assert.deepEqual(snap.issues,[]);assert.equal(snap.prs[0].draft,true);assert.equal(snap.documentsAt,old.documentsAt);
+ const ctx=vm.createContext({});vm.runInContext(await readFile(new URL('../core/model.js',import.meta.url),'utf8'),ctx);
+ const project={id:identity.projectId,repository:identity.repository,branch:identity.branch,sources:sources.map(path=>({path}))};
+ assert.equal(ctx.validatePrivateSnapshot(snap,project),snap);assert.equal(ctx.validatePrivateSnapshot(old,project),old);
+ const invalid={...snap,issues:[{number:1,title:'x'},{number:1,title:'y'}]};
+ assert.throws(()=>ctx.validatePrivateSnapshot(invalid,project));assert.equal((await store.refresh(async()=>invalid)).updated,false);
+ reader.prs=async()=>{throw Object.assign(Error('denied'),{accessDenied:true})};
+ await assert.rejects(acquire(snap),e=>e.accessDenied===true);
+ assert.equal((await store.refresh(acquire)).updated,false);assert.deepEqual(await store.load(),snap);
+ console.log('PASS D52 snapshot, legacy compatibility, empty lists, persistence, client validation, failure');
+}finally{await rm(root,{recursive:true,force:true})}
