@@ -1,3 +1,11 @@
+export function cvRowCoverage(text,path,revision,knownIds){
+ const lines=text.split(/\r?\n/),known=new Set(knownIds),diagnostics=[];
+ for(let i=0;i<lines.length;i++){
+  const m=lines[i].match(/^\s*\|\s*(?:\*\*)?((?:M|I)\d+(?:\.\d+[a-z]?)?|v\d+(?:\.\d+)+[a-z]?)(?=\s|\*|\|)/i);
+  if(m&&!known.has(m[1]))diagnostics.push({code:'CV_ROW_NOT_PROJECTED',id:m[1],path,line:i+1,revision});
+ }
+ return diagnostics;
+}
 import {sourceInventory,propertyClaim} from '../core/source-inventory.mjs';
 // Only explicit production declarations in the competent checkpoint section.
 export function productionClaim(text,path,revision){
@@ -119,5 +127,7 @@ const originalRecords=new Map([...records].map(([k,v])=>[k,{...v}]));
  // Shared Issue nodes retain M02 positions; M03 layout places them on the lower row independently.
  edges.push(...m03edges);
 const activeM03=children.M03.filter(id=>records.get(id).state==='In corso');const phase=m03State==='In corso'?(activeM03.length?activeM03.join(', '):'M03'):milestones.find(m=>m[2]==='In corso')?.[0]||'Da verificare';
- return {sourceInventory:sourceInventory(d,project),nodes,edges,milestones,records,children,evidence,blockers,issues,prs,priorities,warnings,groups:{M03:m03Ids,M02:historicalIds},defaultGroup:'M03',defaultSelection:'M03',release:releaseClaim.value??'Non rilevata',propertyProvenance:{release:releaseClaim},phase};
+ const diagnostics=[...cvRowCoverage(rp,paths[1],d.sha,records.keys()),...cvRowCoverage(mp,paths[2],d.sha,records.keys())];
+ warnings.push(...diagnostics.map(x=>x.code+' · '+x.id));
+ return {diagnostics,sourceInventory:sourceInventory(d,project),nodes,edges,milestones,records,children,evidence,blockers,issues,prs,priorities,warnings,groups:{M03:m03Ids,M02:historicalIds},defaultGroup:'M03',defaultSelection:'M03',release:releaseClaim.value??'Non rilevata',propertyProvenance:{release:releaseClaim},phase};
 }
