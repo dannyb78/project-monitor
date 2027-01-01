@@ -63,7 +63,7 @@ Il percorso METODO comprende standard storico v0.5, metodo generale, piloti e sp
 | PM02.07 | Adeguamento del motore allo standard adottato | task | planned | v0.9 | PM00.09, PM02.06 | PM02 | high | not_submitted | [D48](piani/pm00-d48.md) |
 | PM00.11 | Sperimentazione reale e miglioramento | task | planned | METODO | PM03.05 | PM00 | high | not_submitted | [D48](piani/pm00-d48.md) |
 | PM02.06 | Integrazione privata affidabile e acquisizione Issue/PR | task | completed | v0.9 | PM00.10 | PM02 | high | accepted_with_reservations | [D52](piani/pm02.06-d52.md) |
-| PM02.08 | Distribuzione stabile del connettore privato | task | in_progress | v0.9 | PM02.06 | PM02 | very_high | accepted_with_reservations | [D57](piani/pm02.08-d57.md) |
+| PM02.08 | Distribuzione stabile del connettore privato | task | completed | v0.9 | PM02.06 | PM02 | very_high | accepted_with_reservations | [D57](piani/pm02.08-d57.md) |
 | PM03.05 | Dashboard minima coerente con lo standard adottato | task | planned | v0.9 | PM02.07 | PM03 | Non determinabile | not_submitted | [D48](piani/pm00-d48.md) |
 
 ## Condizioni e limiti
@@ -139,3 +139,6 @@ Sequenza prevalente per le nuove attività: completamento PM00.08; benchmark cir
 
 
 - D57 (2027-01-01): Daniele accetta PM02.08 con limiti dichiarati e autorizza squash e rilascio Windows. PR #12 integrata in f524d019e94c30bf7e9aa71ac3a5d21211d66c0f; branch eliminato, 17/17 blob identici alla head bef740e72c0397b3a5eaa7129806fab82cfa40ea. CI candidate 53206851313 e 53206851325 positive; nessuna CI post-merge rilevata. T01–T09 accettati nel perimetro documentato. Rilascio ancora pendente: pacchetto da revisione Git tramite local/windows/package.ps1, nessuna Release GitHub prescritta esplicitamente dal mandato. Limiti sicurezza e riserve di rappresentazione preservati nel rapporto; raccordo D55 C sospeso fino a chiusura distributiva. D52 e PMDS invariati; nessun nuovo mandato.
+
+
+- Chiusura D57 (2027-01-01): Daniele trasmette output PowerShell D57 RELEASE: PASS; clone pulito e checkout f524d019e94c30bf7e9aa71ac3a5d21211d66c0f, due generazioni tramite package.ps1 con SHA256 identico AE502742BAEE868C9A37EFDC53BEB5B5A2A70C656DD03ABC342ACAF098B65AC6. Pacchetto ProjectMonitor-D57-Windows.zip generato localmente; nessuna GitHub Release, nessuna verifica indipendente dei byte del file locale. PM02.08 completata e accettata con limiti dichiarati; distribuzione intermedia, non chiusura v0.9. D52 e PMDS invariati. Riserve HA destinate a D55 C, prossimo blocco già autorizzato; ripresa subordinata al completamento della successione PM00. Nessun nuovo mandato.
