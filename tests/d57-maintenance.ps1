@@ -7,18 +7,16 @@ $app=Join-Path $root 'managed-app'
 $prev=Join-Path $root 'managed-previous'
 $stage=Join-Path $root 'managed-stage'
 $private=Join-Path $root 'managed-private'
-$script:starts=0
-$script:failFirst=$false
-$clockState=@{Now=[datetime]'2027-01-01'}
-function Get-Date { $clockState.Now=$clockState.Now.AddSeconds(10); $clockState.Now }
+$mockState=@{Starts=0; FailFirst=$false; Running=$true; FailedStarts=0; Now=[datetime]'2027-01-01'}
+# Mutate a shared object: nested script invocations have their own script scope.
+function Get-Date { $mockState.Now=$mockState.Now.AddSeconds(10); $mockState.Now }
 function Start-Sleep { param($Milliseconds) }
-$script:running=$true
-function Stop-ScheduledTask { param($TaskName) $script:running=$false }
-function Get-ScheduledTask { param($TaskName) @{State=$(if($script:running){'Running'}else{'Ready'})} }
-function Get-NetTCPConnection { param($LocalPort,$State) if($script:running){@{LocalPort=8765}} }
-function Start-ScheduledTask { param($TaskName) $script:starts++; if ($script:failFirst) { $script:failFirst=$false; $script:running=$false } else { $script:running=$true } }
-function Invoke-RestMethod { param($Uri,$TimeoutSec) if (!$script:running) { throw 'Synthetic startup failure' }; @{status='ok';privateMode=$true} }
-function Unregister-ScheduledTask { [CmdletBinding(SupportsShouldProcess)]param($TaskName) $script:running=$false }
+function Stop-ScheduledTask { param($TaskName) $mockState.Running=$false }
+function Get-ScheduledTask { param($TaskName) @{State=$(if($mockState.Running){'Running'}else{'Ready'})} }
+function Get-NetTCPConnection { param($LocalPort,$State) if($mockState.Running){@{LocalPort=8765}} }
+function Start-ScheduledTask { param($TaskName) $mockState.Starts++; if ($mockState.FailFirst) { $mockState.FailFirst=$false; $mockState.FailedStarts++; $mockState.Running=$false } else { $mockState.Running=$true } }
+function Invoke-RestMethod { param($Uri,$TimeoutSec) if (!$mockState.Running) { throw 'Synthetic startup failure' }; @{status='ok';privateMode=$true} }
+function Unregister-ScheduledTask { [CmdletBinding(SupportsShouldProcess)]param($TaskName) $mockState.Running=$false }
 function Assert-Version($path,$value) { if ((Get-Content (Join-Path $path 'version') -Raw).Trim() -ne $value) { throw 'Version mismatch' } }
 try {
  New-Item -ItemType Directory -Path $app,$prev,$private -Force | Out-Null
@@ -29,12 +27,15 @@ try {
  & (Join-Path $PSScriptRoot '../local/windows/maintain.ps1') -Action Rollback
  Assert-Version $app 'old'
  Assert-Version $prev 'new'
- $script:failFirst=$true
- $before=$script:starts
+ $mockState.FailFirst=$true
+ $before=$mockState.Starts
  $failed=$false
  try { & (Join-Path $PSScriptRoot '../local/windows/maintain.ps1') -Action Rollback }
  catch { if ($_.Exception.Message -ne 'Avvio candidato fallito: versione precedente ripristinata') { throw }; $failed=$true }
- if (!$failed -or !$script:running -or $script:starts -ne ($before+2)) { throw 'Automatic rollback not verified' }
+ if (!$failed) { throw 'Failed startup did not propagate rollback error' }
+ if (!$mockState.Running) { throw 'Restored application not running' }
+ if ($mockState.Starts -ne ($before+2)) { throw "Expected two startup attempts; got $($mockState.Starts-$before)" }
+ if ($mockState.FailedStarts -ne 1 -or $mockState.FailFirst) { throw 'Synthetic failure not consumed exactly once' }
  Assert-Version $app 'old'
  Assert-Version $prev 'new'
  if (Test-Path $stage) { throw 'Unexpected staging after automatic rollback' }
