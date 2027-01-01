@@ -19,17 +19,14 @@ function Read-Host { throw 'Unexpected credential prompt' }
 try {
  New-Item -ItemType Directory -Path $private,$previous -Force | Out-Null
  $sid=[Security.Principal.WindowsIdentity]::GetCurrent().User.Value
- & icacls.exe $private /inheritance:r /grant:r "*${sid}:(OI)(CI)F" '*S-1-5-18:(OI)(CI)F' | Out-Null
- if ($LASTEXITCODE) { throw 'Fixture ACL failed' }
- # Remove explicit grants as well as inherited grants in the synthetic fixture.
- $acl=Get-Acl -LiteralPath $private
+ # Build a fresh DACL only: do not round-trip owner, group or SACL.
+ $acl=New-Object System.Security.AccessControl.DirectorySecurity
  $acl.SetAccessRuleProtection($true,$false)
- foreach ($ace in @($acl.Access)) { $acl.RemoveAccessRuleSpecific($ace) }
  foreach ($identity in @($sid,'S-1-5-18')) {
   $rule=New-Object System.Security.AccessControl.FileSystemAccessRule -ArgumentList ([Security.Principal.SecurityIdentifier]::new($identity)), 'FullControl','ContainerInherit,ObjectInherit','None','Allow'
   $acl.AddAccessRule($rule)
  }
- Set-Acl -LiteralPath $private -AclObject $acl
+ [IO.Directory]::SetAccessControl($private,$acl)
  Set-Content (Join-Path $private 'config.json') '{"schemaVersion":1,"projects":[{"projectId":"synthetic"}]}' -Encoding ASCII
  $s=ConvertTo-SecureString 'synthetic-only' -AsPlainText -Force
  try { ConvertFrom-SecureString $s | Set-Content (Join-Path $private 'synthetic.dpapi') -Encoding ASCII } finally { $s.Dispose() }
