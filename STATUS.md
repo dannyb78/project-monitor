@@ -104,3 +104,5 @@
 - PM00.10: istruzioni ChatGPT sostituite (conferma Daniele); AGENTS consolidato in sintesi vigente, fonti selettive per ruolo, nessuna variazione di facoltà. AC candidato favorevole, integrazione autorizzata da Daniele alle condizioni locali, esito pendente. HA riscontro pendente. [Checkpoint](docs/piani/pm00.10-d51.md).
 
 - D51: rapporto HA00 favorevole con riserve, integrazione documentale verificata; istruzioni ChatGPT locali da confermare. AC PR #222 ancora aperta all'ultima verifica. PM00.10 in corso; [raccordo](docs/piani/pm00.10-d51.md).
+
+- D51, 1 gennaio 2027: Daniele conferma aggiornamento delle istruzioni generali ChatGPT HA. Adozione documentale locale HA completata; applicazione incrementale ai ruoli alla ripresa delle attività. Nessuna validazione comportamentale dichiarata.
