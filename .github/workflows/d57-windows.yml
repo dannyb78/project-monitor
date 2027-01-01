@@ -18,6 +18,9 @@ jobs:
       - name: Node regressions
         shell: pwsh
         run: |
+          $chrome = Join-Path $env:ProgramFiles 'Google/Chrome/Application/chrome.exe'
+          if (!(Test-Path $chrome)) { throw 'Chrome not installed' }
+          $env:CHROME_BIN = $chrome
           git config core.autocrlf false
           git reset --hard HEAD
           foreach ($f in Get-ChildItem tests/*.mjs) {
