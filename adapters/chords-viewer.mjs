@@ -1,3 +1,14 @@
+// Only explicit production declarations in the competent checkpoint section.
+export function productionClaim(text,path,revision){
+ const lines=text.split(/\r?\n/),start=lines.findIndex(l=>/^##\s+Baseline\s*$/i.test(l.trim()));
+ const candidates=[];
+ if(start>=0)for(let i=start+1;i<lines.length&&!/^##\s/.test(lines[i]);i++){
+  const m=lines[i].match(/^\s*[-*]?\s*(?:\*\*)?Produzione(?:\*\*)?\s*:?\s*(v\d+(?:\.\d+)+)(?![\w.-])/i);
+  if(m)candidates.push({value:m[1],path,line:i+1,revision});
+ }
+ const values=[...new Set(candidates.map(x=>x.value))];
+ return {value:values.length===1?values[0]:null,classification:values.length===1?'documented':'unknown',reason:values.length>1?'conflict':values.length===0?'not_interpreted':null,sources:candidates,rule:'cv-status-baseline-production'};
+}
 function section(t,name){let lines=t.split(/\r?\n/),i=lines.findIndex(l=>l.startsWith('## ')&&l.toLowerCase().includes(name.toLowerCase()));if(i<0)return '';let end=lines.findIndex((l,j)=>j>i&&l.startsWith('## '));return lines.slice(i+1,end<0?undefined:end).join('\n')}
 function rows(t){return t.split(/\r?\n/).filter(l=>l.trim().startsWith('|')).map(l=>l.trim().slice(1,-1).split('|').map(v=>v.trim())).filter(r=>r.length>=2&&!r[0].startsWith('---'))}
 function statusOf(text){if(/accettat[aoe].{0,35}riserva/i.test(text))return 'Accettata con riserva #137';if(/non accettat|non chius|da accettare/i.test(text))return 'Stato da riconciliare';if(/chius[ao] tecnicamente/i.test(text))return 'Chiusa tecnicamente';if(/accettat[aoe]/i.test(text))return 'Accettata';if(/chius[ao]/i.test(text))return 'Chiusa';if(/in corso/i.test(text))return 'In corso';return 'Pianificata'}
@@ -67,6 +78,8 @@ const m03edges=[...m03Names.map((_,i)=>['M03','M03.'+(i+1),'include']),...m03Nam
 const originalMilestones=milestones.slice(),originalNodes=nodes.slice(),originalEdges=edges.slice();
 const originalRecords=new Map([...records].map(([k,v])=>[k,{...v}]));
  const currentDoc=base+'/blob/'+d.sha+'/docs/',rp=d.docs[paths[1]],st=d.docs[paths[0]],mp=d.docs[paths[2]],statusBaseline=section(st,'Baseline');
+ const releaseClaim=productionClaim(st,paths[0],d.sha);
+ if(releaseClaim.reason)warnings.push('Produzione: '+releaseClaim.reason);
  const milestoneRows=rows(section(rp,'Milestone')), phaseRows=rows(section(mp,'Esito per fase'));
  if(!milestoneRows.some(r=>/^M03\b/.test(r[0]))||!phaseRows.some(r=>/^I08\b/.test(r[0])))warnings.push('Struttura delle fasi cambiata: controllare le fonti.');
  for(const m of milestones){const r=milestoneRows.find(r=>r[0].split(/\s/)[0]===m[0]);m[2]=r?statusOf(r[0]):'Stato da riconciliare';records.get(m[0]).state=m[2];records.get(m[0]).url=currentDoc+'06_roadmap.md'}
@@ -105,5 +118,5 @@ const originalRecords=new Map([...records].map(([k,v])=>[k,{...v}]));
  // Shared Issue nodes retain M02 positions; M03 layout places them on the lower row independently.
  edges.push(...m03edges);
 const activeM03=children.M03.filter(id=>records.get(id).state==='In corso');const phase=m03State==='In corso'?(activeM03.length?activeM03.join(', '):'M03'):milestones.find(m=>m[2]==='In corso')?.[0]||'Da verificare';
- return {nodes,edges,milestones,records,children,evidence,blockers,issues,prs,priorities,warnings,groups:{M03:m03Ids,M02:historicalIds},defaultGroup:'M03',defaultSelection:'M03',release:statusBaseline.match(/Produzione\s+(v[\d.]+)/i)?.[1]||'Non rilevata',phase};
+ return {nodes,edges,milestones,records,children,evidence,blockers,issues,prs,priorities,warnings,groups:{M03:m03Ids,M02:historicalIds},defaultGroup:'M03',defaultSelection:'M03',release:releaseClaim.value??'Non rilevata',propertyProvenance:{release:releaseClaim},phase};
 }
