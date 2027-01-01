@@ -40,7 +40,7 @@ Il percorso METODO comprende standard storico v0.5, metodo generale, piloti e sp
 | PM02.03 | Associazione esplicita priorità e Issue | task | superseded | v0.6 | PM02.01 | PM02 | medium | not_submitted | [D39: sostituita da PM02.05](piani/pm02.05-d39.md) |
 | PM03.01 | Leggibilità diagnostica | task | completed | v0.8 | PM02.01 | PM03 | low | accepted_with_reservations | [Mandato D43](piani/pm03-d43.md) |
 | v0.7 | Integrazione Home Assistant | milestone | completed | — | PM00.05 | PM00 | Non determinabile | accepted_with_reservations | [Chiusura D35](piani/pm02.04-d35-closure.md) |
-| v0.8 | Audit e panoramica aggregata | milestone | completed | — | v0.6, PM00.09 | PM00 | Non determinabile | accepted_with_reservations | [Rapporto D43](piani/pm03-d43.md) |
+| v0.8 | Audit e panoramica aggregata | milestone | completed | — | v0.6 | PM00 | Non determinabile | accepted_with_reservations | [Rapporto D43](piani/pm03-d43.md) |
 | v0.9 | Consolidamento e regressioni | milestone | in_progress | — | v0.8 | PM00 | Non determinabile | not_submitted | — |
 | v1.0 | Prima release stabile e riutilizzabile | milestone | planned | — | v0.9 | PM00 | Non determinabile | not_submitted | — |
 | PM02.04 | Integrazione pilota Home Assistant | task | completed | v0.7 | PM00.05 | PM02 | high | accepted_with_reservations | [Chiusura D35](piani/pm02.04-d35-closure.md) |
@@ -52,7 +52,6 @@ Il percorso METODO comprende standard storico v0.5, metodo generale, piloti e sp
 | PM03.02 | Evoluzione delle viste di governo | task | completed | v0.8 | PM02.05 | PM03 | Non determinabile | accepted_with_reservations | [Mandato D43](piani/pm03-d43.md) |
 | PM03.03 | Riepilogo immediato dei fronti aperti | task | completed | v0.8 | PM02.04 | PM03 | medium | accepted_with_reservations | [Mandato D43](piani/pm03-d43.md) |
 | PM03.04 | Icona progetto, favicon e identità grafica | task | completed | v0.8 | Nessuno | PM03 | low | accepted_with_reservations | [Mandato D43](piani/pm03-d43.md) |
-
 | PM01.05 | Consolidamento teorico del metodo organizzativo | task | completed | METODO | PM01.04 | PM01 | very_high | accepted_with_reservations | [D44](piani/pm01-d44.md) |
 | PM01.06 | Allineamento del linguaggio e del contratto PMDS | task | completed | METODO | PM01.05 | PM01 | very_high | accepted_with_reservations | [D44](piani/pm01-d44.md) |
 | PM01.07 | Istruzioni trasferibili ai Master e procedura di adozione | task | completed | METODO | PM01.06 | PM01 | very_high | accepted_with_reservations | [D44](piani/pm01-d44.md) |
