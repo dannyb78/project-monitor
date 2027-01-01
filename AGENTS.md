@@ -21,3 +21,5 @@ Main permanente; branch temporanei dedicati ai mandati e PR dedicate, non riusar
 GPT-6.2 Instant predefinito anche per sviluppo, blocchi verificabili; cambio bloccato da Daniele. Se insufficiente/incerto sospendere il blocco, checkpoint e segnalazione; nessuna escalation autonoma. Se revocato il blocco, richiedere livello minimo motivato, attendere autorizzazione e cambio effettivo, poi ritorno a Instant. Ogni prompt operativo indica modello, ragionamento, motivazione e condizioni di escalation. Evitare chiamate/test ridondanti, modalità agentiche non necessarie e sottoagenti non autorizzati.
 ## Disposizioni vigenti
 D51 riferimento sperimentale; PMDS invariato, sviluppo applicativo e migrazioni sospesi. [PM00.10](docs/piani/pm00.10-d51.md) per adozione. D38/D42/D44/D45/D46/D48/D50 restano fonti storiche delle decisioni e delle facoltà applicabili; questa sintesi non conferisce o revoca facoltà.
+
+- D52: fino a diversa disposizione di Daniele, un solo fronte operativo di sviluppo PM alla volta, per sostenibilità del coordinamento umano. Verificare mandato corrente in STATUS; autonomia entro il mandato invariata.

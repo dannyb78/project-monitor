@@ -95,3 +95,5 @@ Fonte primaria per ratifiche. Le decisioni D01–D04 risultavano approvate nella
 - Addendum D44 (31 dicembre 2026): Daniele autorizza integrazione immediata dei requisiti di consapevolezza del perimetro, successione verificabile e valutazione della rappresentabilità della ricostruibilità. Caso AC05 riferito, non verificato indipendentemente. Nessuna nuova fase o implementazione. [Mandato aggiornato](piani/pm01-d44.md).
 
 - D45 vigente: metodo D44 ratificato con riserve; PR #7 integrata squash `b7e2073cb05ca68ce02ce2905492bed3c762323c`, cinque blob identici al candidato, branch temporaneo eliminato. Prove reali non eseguite, nessuna CI associata alla head. PMDS invariato. PM00.08 avviata; PM00.09 successiva, sviluppo sospeso. [Decisione e adozione](piani/pm00.08-d45.md).
+
+- D52 (1 gennaio 2027): Daniele approva la proposta revisionata, accetta PM00.10 con riserve e autorizza PM02.06 come unico fronte operativo PM. Integrazione privata locale prima del riallineamento, UI invariata, nessuna scrittura esterna; PM00.09 e successive fasi non attivate. [Mandato e sequenza](piani/pm02.06-d52.md).

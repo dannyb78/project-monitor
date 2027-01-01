@@ -59,11 +59,11 @@ Il percorso METODO comprende standard storico v0.5, metodo generale, piloti e sp
 | PM00.08 | Propagazione e riallineamento documentale dei progetti | task | completed | METODO | PM01.07 | PM00 | very_high | accepted_with_reservations | [D49](piani/pm01.08-d49.md) |
 | PM01.08 | Benchmark circoscritto degli standard riconosciuti | task | completed | METODO | PM00.08 | PM01 | very_high | accepted_with_reservations | [D49](piani/pm01.08-d49.md) |
 | PM01.09 | Nucleo minimo metodo e standard | task | completed | METODO | PM01.08 | PM01 | very_high | accepted_with_reservations | [D48](piani/pm00-d48.md) |
-| PM00.10 | Adozione effettiva dello standard | task | completed | METODO | PM01.09 | PM00 | very_high | pending | [D51](piani/pm00.10-d51.md) |
-| PM00.09 | Validazione sul campo del metodo e della rappresentazione | task | planned | METODO | PM00.10 | PM00 | high | not_submitted | [D48](piani/pm00-d48.md) |
+| PM00.10 | Adozione effettiva dello standard | task | completed | METODO | PM01.09 | PM00 | very_high | accepted_with_reservations | [D51](piani/pm00.10-d51.md) |
+| PM00.09 | Validazione sul campo del metodo e della rappresentazione | task | planned | METODO | PM02.06 | PM00 | high | not_submitted | [D52](piani/pm02.06-d52.md) |
 | PM02.07 | Adeguamento del motore allo standard adottato | task | planned | v0.9 | PM00.09 | PM02 | high | not_submitted | [D48](piani/pm00-d48.md) |
 | PM00.11 | Sperimentazione reale e miglioramento | task | planned | METODO | PM03.05 | PM00 | high | not_submitted | [D48](piani/pm00-d48.md) |
-| PM02.06 | Acquisizione sicura di Issue e PR private | task | planned | v0.9 | PM00.09 | PM02 | medium | not_submitted | [D44](piani/pm01-d44.md) |
+| PM02.06 | Integrazione privata affidabile e acquisizione Issue/PR | task | in_progress | v0.9 | PM00.10 | PM02 | high | not_submitted | [D52](piani/pm02.06-d52.md) |
 | PM03.05 | Dashboard minima coerente con lo standard adottato | task | planned | v0.9 | PM02.07 | PM03 | Non determinabile | not_submitted | [D48](piani/pm00-d48.md) |
 
 ## Condizioni e limiti
@@ -124,3 +124,5 @@ Sequenza prevalente per le nuove attività: completamento PM00.08; benchmark cir
 - D50: PM01.08 conclusa e accettata con riserve; PM01.09 autorizzata, presa in carico da comunicare. [Mandato](piani/pm01.09-d50.md).
 
 - D51: PM01.09 conclusa con riserve; PM00.10 autorizzata per adozione sperimentale, PM00.09 successiva. [Mandato](piani/pm00.10-d51.md).
+
+- D52: PM00.10 accettata con riserve; sequenza operativa unica PM02.06 → PM00.09 → PM02.07 → PM03.05 → PM00.11. PM02.06 attiva per integrazione privata locale senza modifiche UI; PM00.09 riallineamento dei tre progetti uno alla volta dopo integrazione. [Mandato](piani/pm02.06-d52.md). Nessuna riconciliazione storica anticipata.
