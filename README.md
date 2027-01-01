@@ -45,3 +45,6 @@ Sviluppo applicativo sospeso al checkpoint D43. Priorità assoluta al metodo, al
 [Metodo D44](docs/metodo/candidato-d44/01-metodo-organizzativo.md) ratificato con riserve; la denominazione storica candidato non annulla D45. [Adozione](docs/piani/pm00.08-d45.md) in corso, PMDS invariato, sviluppo applicativo sospeso.
 
 [D46 — ricostruibilità delle autorizzazioni vigenti](docs/piani/pm00.08-d46.md): mitigazione RA08 durante adozione e validazione.
+
+## D51 — Metodo e semantica sperimentali vigenti
+[Metodo](docs/metodo/candidato-d50/01-metodo.md), [semantica](docs/metodo/candidato-d50/02-semantica.md), [profili e istruzioni](docs/metodo/candidato-d50/03-profili-istruzioni.md) ratificati sperimentalmente con riserve. Le intestazioni storiche candidato non annullano D51. [Adozione PM00.10](docs/piani/pm00.10-d51.md). PMDS vigente invariato; software sospeso.
