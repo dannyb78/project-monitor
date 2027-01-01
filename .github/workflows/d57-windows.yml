@@ -1,0 +1,71 @@
+name: D57 Windows candidate
+on:
+  pull_request:
+    branches: [main]
+    paths: ['local/**','tests/**','.github/workflows/d57-windows.yml']
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Node regressions
+        shell: pwsh
+        run: |
+          $chrome = Join-Path $env:ProgramFiles 'Google/Chrome/Application/chrome.exe'
+          if (!(Test-Path $chrome)) { throw 'Chrome not installed' }
+          $env:CHROME_BIN = $chrome
+          git config core.autocrlf false
+          git reset --hard HEAD
+          foreach ($f in Get-ChildItem tests/*.mjs) {
+            node $f.FullName
+            if ($LASTEXITCODE -ne 0) { throw "Failed: $($f.Name)" }
+          }
+      - name: PowerShell syntax and DPAPI synthetic roundtrip
+        shell: powershell
+        run: |
+          foreach ($f in Get-ChildItem local/windows/*.ps1) {
+            $tokens=$null; $errors=$null
+            [void][System.Management.Automation.Language.Parser]::ParseFile($f.FullName,[ref]$tokens,[ref]$errors)
+            if ($errors.Count) { throw "Syntax: $($f.Name)" }
+          }
+          $s=ConvertTo-SecureString 'synthetic-only' -AsPlainText -Force
+          $cipher=ConvertFrom-SecureString $s
+          $file=Join-Path $env:RUNNER_TEMP 'd57-synthetic.dpapi'
+          try {
+            Set-Content -LiteralPath $file -Value $cipher -Encoding ASCII -NoNewline
+            if ((Get-Content -LiteralPath $file -Raw) -cne $cipher) { throw 'DPAPI file mismatch' }
+            $round=ConvertTo-SecureString ((Get-Content -LiteralPath $file -Raw).Trim())
+            $round.Dispose()
+            Set-Content -LiteralPath $file -Value $cipher -Encoding ASCII
+            $round=ConvertTo-SecureString ((Get-Content -LiteralPath $file -Raw).Trim())
+          } finally { Remove-Item -LiteralPath $file -Force }
+          $p=[Runtime.InteropServices.Marshal]::SecureStringToBSTR($round)
+          try { if ([Runtime.InteropServices.Marshal]::PtrToStringBSTR($p) -ne 'synthetic-only') { throw 'DPAPI mismatch' } }
+          finally { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($p); $s.Dispose(); $round.Dispose() }
+      - name: Synthetic lifecycle
+        shell: powershell
+        run: ./tests/d57-lifecycle.ps1
+      - name: Real selective Node process termination
+        shell: powershell
+        run: ./tests/d57-process.ps1
+      - name: Synthetic maintenance
+        shell: powershell
+        run: ./tests/d57-maintenance.ps1
+      - name: Synthetic reinstall with retained archive
+        shell: powershell
+        run: ./tests/d57-reinstall.ps1
+      - name: Reproducible package
+        shell: powershell
+        run: |
+          $a=Join-Path $env:RUNNER_TEMP 'd57-a.zip'
+          $b=Join-Path $env:RUNNER_TEMP 'd57-b.zip'
+          ./local/windows/package.ps1 -Revision $env:GITHUB_SHA -Output $a
+          ./local/windows/package.ps1 -Revision $env:GITHUB_SHA -Output $b
+          if ((Get-FileHash $a).Hash -ne (Get-FileHash $b).Hash) { throw 'Package mismatch' }
