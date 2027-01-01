@@ -41,6 +41,9 @@ jobs:
           $p=[Runtime.InteropServices.Marshal]::SecureStringToBSTR($round)
           try { if ([Runtime.InteropServices.Marshal]::PtrToStringBSTR($p) -ne 'synthetic-only') { throw 'DPAPI mismatch' } }
           finally { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($p); $s.Dispose(); $round.Dispose() }
+      - name: Synthetic lifecycle
+        shell: powershell
+        run: ./tests/d57-lifecycle.ps1
       - name: Reproducible package
         shell: powershell
         run: |
