@@ -7,10 +7,10 @@
 | Versione applicativa | v0.8 candidata integrata; pubblicazione confermata da Daniele |
 | Baseline applicativa | main 35814fb315fec04001b1a949f0edefdb4b02eb91 (PR #6) |
 | Contratto sperimentale | [PMDS v0.1](https://github.com/dannyb78/project-monitor/blob/751dcea6749411aebf306661d313c538315664a3/docs/standards/pmds-v0.1.md) |
-| Ultimo blocco | D49: PM00.08 chiusa con riserve; RA08 PM accettato |
-| Prossimo punto di ripresa | [D49: PM01.08](docs/piani/pm01.08-d49.md), benchmark B01–B08; PM02 contributo B06 |
+| Ultimo blocco | D50: PM01.08 accettata con riserve, PR #8 integrata |
+| Prossimo punto di ripresa | [D50: PM01.09](docs/piani/pm01.09-d50.md), nucleo minimo e profili |
 | Criticità | Causa storica HTTP 403 ignota; riduzione non misurata su traffico reale prolungato; fallback senza Web Locks non atomico, nessun coordinamento fra dispositivi; priorità Issue non associate, leggibilità diagnostica; tracciabilità SD e catalogo V incompleti |
-| Autorizzazioni pendenti | Accettazione benchmark, ratifica e merge riservati a Daniele; software e migrazioni sospesi |
+| Autorizzazioni pendenti | Ratifica, accettazione e merge PM01.09 riservati a Daniele; software e migrazioni sospesi |
 
 ## Evidenze e contesto
 - D10: squash PR #1 riuscito; precedente collaudo Pages con due progetti navigabili riferito positivo da Daniele, problema di sincronizzazione successivamente affrontato da PM02.02.
@@ -94,3 +94,5 @@
 - PM00.08: ricognizione interna e verifica branch/PR effettuate; zero PR aperte, branch storico pilota conservato. Audit indipendente RA08 PM e accettazione residui; benchmark D48 non attivo. [D46](docs/piani/pm00.08-d46.md).
 
 - D49 approvata da Daniele il 01/01/2027: RA08 PM 7/7 con due riserve non bloccanti (audit riferito), PM00.08 accettata con riserve e chiusa; PM01.08 autorizzata, PM01 capofila e PM02 B06. Presa in carico da comunicare. Le annotazioni precedenti sono storiche. [Mandato](docs/piani/pm01.08-d49.md).
+
+- D50 approvata da Daniele il 01/01/2027: PM01.08 accettata con riserve, PR #8 squash 5865a3421ca3e7940bf630658e0e47b5a8fd60d5, documento identico al candidato, branch temporaneo eliminato. PM01.09 autorizzata, presa in carico da comunicare. Alternativa B indirizzo, non norma. [Mandato](docs/piani/pm01.09-d50.md).

@@ -57,8 +57,8 @@ Il percorso METODO comprende standard storico v0.5, metodo generale, piloti e sp
 | PM01.06 | Allineamento del linguaggio e del contratto PMDS | task | completed | METODO | PM01.05 | PM01 | very_high | accepted_with_reservations | [D44](piani/pm01-d44.md) |
 | PM01.07 | Istruzioni trasferibili ai Master e procedura di adozione | task | completed | METODO | PM01.06 | PM01 | very_high | accepted_with_reservations | [D44](piani/pm01-d44.md) |
 | PM00.08 | Propagazione e riallineamento documentale dei progetti | task | completed | METODO | PM01.07 | PM00 | very_high | accepted_with_reservations | [D49](piani/pm01.08-d49.md) |
-| PM01.08 | Benchmark circoscritto degli standard riconosciuti | task | in_progress | METODO | PM00.08 | PM01 | very_high | not_submitted | [D49](piani/pm01.08-d49.md) |
-| PM01.09 | Nucleo minimo metodo e standard | task | planned | METODO | PM01.08 | PM01 | very_high | not_submitted | [D48](piani/pm00-d48.md) |
+| PM01.08 | Benchmark circoscritto degli standard riconosciuti | task | completed | METODO | PM00.08 | PM01 | very_high | accepted_with_reservations | [D49](piani/pm01.08-d49.md) |
+| PM01.09 | Nucleo minimo metodo e standard | task | in_progress | METODO | PM01.08 | PM01 | very_high | not_submitted | [D48](piani/pm00-d48.md) |
 | PM00.10 | Adozione effettiva dello standard | task | planned | METODO | PM01.09 | PM00 | very_high | not_submitted | [D48](piani/pm00-d48.md) |
 | PM00.09 | Validazione sul campo del metodo e della rappresentazione | task | planned | METODO | PM00.10 | PM00 | high | not_submitted | [D48](piani/pm00-d48.md) |
 | PM02.07 | Adeguamento del motore allo standard adottato | task | planned | v0.9 | PM00.09 | PM02 | high | not_submitted | [D48](piani/pm00-d48.md) |
@@ -120,3 +120,5 @@ Sequenza prevalente per le nuove attività: completamento PM00.08; benchmark cir
 - D47: caso pilota HA concluso, accettato e RA08 locale chiusa; riserve non bloccanti conservate. Nessun nuovo obbligo metodologico, nessuna replica AC. PM00.08 resta in_progress per verifica interna; D48 in attesa di feedback. [Chiusura](piani/pm00.08-d47.md).
 
 - D49 (01/01/2027): PM00.08 conclusa con riserve; PM01.08 autorizzata, presa in carico da comunicare. PM02 contribuisce B06 entro il mandato; nessuna ripresa applicativa. Le annotazioni precedenti di attesa sono storiche.
+
+- D50: PM01.08 conclusa e accettata con riserve; PM01.09 autorizzata, presa in carico da comunicare. [Mandato](piani/pm01.09-d50.md).
