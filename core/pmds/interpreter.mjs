@@ -57,8 +57,12 @@ export function discover(indexText,{projectId,indexPath='README.md',sections={},
  return {identity,sources,diagnostics};
 }
 function extract(lines,source,diagnostics){
+ // Detect orphan table rows without changing the PMDS grammar or accepting them.
+ const parsed=tables(lines);
+ const covered=new Set(parsed.flatMap(t=>[t.line,t.line+1,...t.body.map(r=>r.line)]));
+ for(const row of lines){if(/^\s*\|.*\|\s*$/.test(row.text)&&!covered.has(row.line))diag(diagnostics,'warning','TABLE_ROW_UNINTERPRETED',{...source,line:row.line});}
  const raw=[];
- for(const t of tables(lines)){
+ for(const t of parsed){
   const fields=t.header.map(x=>own(aliases,norm(x))??x);
   if(!fields.includes('id')&&!fields.includes('type'))continue;
   if(!fields.includes('id')||!fields.includes('type')||new Set(fields).size!==fields.length){diag(diagnostics,'error','TABLE_INVALID',{...source,line:t.line});continue}
