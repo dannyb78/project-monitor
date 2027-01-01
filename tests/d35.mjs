@@ -31,7 +31,7 @@ try{
   let time=0;
   const cfg={publicRoot,privateRoot,identity:{projectId:'test',repository:'example/test',branch:'main'},
    sources:['test.md'],token:'synthetic',now:()=>time,
-   fetcher:async url=>time?new Response('',{status}):new Response(url.includes('/commits/')?JSON.stringify({sha:'a'.repeat(40)}):'Synthetic')};
+   fetcher:async url=>time?new Response('',{status}):new Response( /\/(issues|pulls)\?/.test(url)?'[]':url.includes('/commits/')?JSON.stringify({sha:'a'.repeat(40)}):'Synthetic')};
   const project=await createPrivateProject(cfg);
   assert.equal(await project.load(),null);
   assert.ok((await project.refresh()).updated);
@@ -41,6 +41,18 @@ try{
   assert.equal(Boolean(await project.load()),status===429);
   assert.equal(Boolean(result.denied),status!==429);
  }
+ for(const endpoint of ['issues','pulls']){
+  let time=0;
+  const project=await createPrivateProject({publicRoot,privateRoot,identity:{projectId:'list-denial-'+endpoint,repository:'example/test',branch:'main'},sources:['test.md'],token:'synthetic',now:()=>time,fetcher:async url=>{
+   if(time&&url.includes('/'+endpoint+'?'))return new Response('',{status:403});
+   return new Response(/\/(issues|pulls)\?/.test(url)?'[]':url.includes('/commits/')?JSON.stringify({sha:'a'.repeat(40)}):'Synthetic');
+  }});
+  assert.ok((await project.refresh()).updated);
+  time=60000;
+  const result=await project.refresh();
+  assert.equal(result.denied,true);assert.equal(result.snapshot,null);assert.equal(await project.load(),null);
+ }
+ console.log('PASS D52 denial during list acquisition');
  console.log('PASS D35 local HTML, in-flight revocation, restart, permission loss and quota');
 }finally{
  server?.close();
