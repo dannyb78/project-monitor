@@ -36,3 +36,10 @@ assert.ok(inventory.every(x=>x.validity==='unknown'&&x.competence==='unknown'));
 assert.ok(!JSON.stringify(inventory).includes('private synthetic'));
 assert.equal(propertyClaim({path:'a.md',line:2,revision:sha,rule:'synthetic'}).validity,'unknown');
 console.log('PASS D59 source inventory');
+
+import {parseHomeAssistantRegister} from '../adapters/home-assistant-register.mjs';
+const haHeader='| ID | ID originali | Intervento | Responsabile | Priorità | Beneficio | Rischio | Impegno | Tipo | Nuovo HW | Stato | Dipendenze | Accettazione / note |';
+const haRow=id=>'| '+id+' | A1 | Test | HA01 | Alta | - | - | - | - | - | completata | - | - |';
+const ha=parseHomeAssistantRegister(['## Fase 1 – Test',haHeader,haRow('M01'),'',haRow('M02')].join('\n'));
+assert.equal(ha.records.length,1);assert.ok(ha.warnings.some(w=>w.code==='uninterpreted_register_row'&&w.id==='M02'&&w.line===5));
+console.log('PASS D59 HA interrupted register');
