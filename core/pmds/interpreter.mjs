@@ -27,8 +27,14 @@ export function resolveLocal(from,href){
   if(file)for(const p of file.split('/')){if(!p||p==='.')continue;if(p==='..'){if(!parts.length)return null;parts.pop()}else if(/^[\w.-]+$/.test(p))parts.push(p);else return null}
   const path=parts.join('/');return /\.md$/i.test(path)?{path,section:fragment||null}:null;
 }
+function diagnoseOrphanRows(lines, parsed, diagnostics, source){
+ const covered=new Set(parsed.flatMap(t=>[t.line,t.line+1,...t.body.map(r=>r.line)]));
+ for(const row of lines)if(/^\s*\|.*\|\s*$/.test(row.text)&&!covered.has(row.line))diag(diagnostics,'warning','TABLE_ROW_UNINTERPRETED',{...source,line:row.line});
+}
 function fieldTable(lines, diagnostics, source, code){
- const candidates=tables(lines).filter(t=>t.header.length===2&&['campo','field'].includes(norm(t.header[0]))&&['valore','value'].includes(norm(t.header[1])));
+ const parsed=tables(lines);
+ diagnoseOrphanRows(lines,parsed,diagnostics,source);
+ const candidates=parsed.filter(t=>t.header.length===2&&['campo','field'].includes(norm(t.header[0]))&&['valore','value'].includes(norm(t.header[1])));
  if(candidates.length!==1){diag(diagnostics,'error',code,source);return null}
  const result=Object.create(null);
  for(const row of candidates[0].body){
@@ -43,7 +49,9 @@ export function discover(indexText,{projectId,indexPath='README.md',sections={},
  const identity=fieldTable(section(lines,'Standard documentale').lines,diagnostics,src,'IDENTITY_TABLE_INVALID');
  if(!identity||norm(identity.standard??'')!=='pmds'||identity['versione standard']!=='0.1'){diag(diagnostics,'critical','VERSION_UNSUPPORTED',src);return {diagnostics,sources:[]}}
  if(identity['identificativo progetto']!==projectId||!token.test(projectId))diag(diagnostics,'error','IDENTITY_MISMATCH',src);
- const s=section(lines,'Fonti ufficiali'), indices=tables(s.lines).filter(t=>t.header.length===3&&norm(t.header[0])==='ruolo'&&norm(t.header[1])==='documento'&&norm(t.header[2])==='namespace'),table=indices.length===1?indices[0]:null;
+ const s=section(lines,'Fonti ufficiali'), parsed=tables(s.lines);
+ diagnoseOrphanRows(s.lines,parsed,diagnostics,src);
+ const indices=parsed.filter(t=>t.header.length===3&&norm(t.header[0])==='ruolo'&&norm(t.header[1])==='documento'&&norm(t.header[2])==='namespace'),table=indices.length===1?indices[0]:null;
  const sources=[{path:indexPath,role:'identity',namespace:'default',section:null,required:true}];
  if(!table)diag(diagnostics,'critical','SOURCE_INDEX_MISSING',src);
  for(const row of table?.body??[]){
@@ -59,8 +67,7 @@ export function discover(indexText,{projectId,indexPath='README.md',sections={},
 function extract(lines,source,diagnostics){
  // Detect orphan table rows without changing the PMDS grammar or accepting them.
  const parsed=tables(lines);
- const covered=new Set(parsed.flatMap(t=>[t.line,t.line+1,...t.body.map(r=>r.line)]));
- for(const row of lines){if(/^\s*\|.*\|\s*$/.test(row.text)&&!covered.has(row.line))diag(diagnostics,'warning','TABLE_ROW_UNINTERPRETED',{...source,line:row.line});}
+ diagnoseOrphanRows(lines,parsed,diagnostics,source);
  const raw=[];
  for(const t of parsed){
   const fields=t.header.map(x=>own(aliases,norm(x))??x);
