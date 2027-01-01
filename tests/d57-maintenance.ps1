@@ -9,8 +9,8 @@ $stage=Join-Path $root 'managed-stage'
 $private=Join-Path $root 'managed-private'
 $script:starts=0
 $script:failFirst=$false
-$script:clock=[datetime]'2027-01-01'
-function Get-Date { $script:clock=$script:clock.AddSeconds(10); $script:clock }
+$clockState=@{Now=[datetime]'2027-01-01'}
+function Get-Date { $clockState.Now=$clockState.Now.AddSeconds(10); $clockState.Now }
 function Start-Sleep { param($Milliseconds) }
 $script:running=$true
 function Stop-ScheduledTask { param($TaskName) $script:running=$false }
