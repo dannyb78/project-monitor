@@ -11,13 +11,14 @@ if (Get-ScheduledTask -TaskName 'ProjectMonitor-Local' -ErrorAction SilentlyCont
 $cfg = Get-Content -LiteralPath $ConfigPath -Raw | ConvertFrom-Json
 if ($cfg.schemaVersion -ne 1 -or !$cfg.projects) { throw 'Configurazione non valida' }
 foreach ($p in $cfg.projects) { if ($p.projectId -notmatch '^[a-z0-9][a-z0-9-]*$') { throw 'ID non valido' } }
+try {
 New-Item -ItemType Directory -Path $private,$app -Force | Out-Null
 $sid = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
 foreach ($dir in @($private,$app)) {
  & icacls.exe $dir /inheritance:r /grant:r "*${sid}:(OI)(CI)F" '*S-1-5-18:(OI)(CI)F' | Out-Null
  if ($LASTEXITCODE -ne 0) { throw 'Protezione directory non riuscita' }
 }
-foreach ($name in @('index.html','core','ui','adapters','config','local')) {
+foreach ($name in @('index.html','core','ui','adapters','config','projects','local')) {
  Copy-Item -LiteralPath (Join-Path $source $name) -Destination $app -Recurse
 }
 Copy-Item -LiteralPath $ConfigPath -Destination (Join-Path $private 'config.json')
@@ -26,7 +27,7 @@ foreach ($p in $cfg.projects) {
  try { $secret | ConvertFrom-SecureString | Set-Content -LiteralPath (Join-Path $private ($p.projectId+'.dpapi')) -Encoding ASCII }
  finally { $secret.Dispose() }
 }
-$ps = Join-Path $PSHOME 'powershell.exe'
+$ps = Join-Path $env:SystemRoot 'System32/WindowsPowerShell/v1.0/powershell.exe'
 $arguments = '-NoProfile -NonInteractive -File "'+(Join-Path $app 'local/windows/start.ps1')+'" -PrivateRoot "'+$private+'" -Node "'+$node+'"'
 $action = New-ScheduledTaskAction -Execute $ps -Argument $arguments
 $user = [Security.Principal.WindowsIdentity]::GetCurrent().Name
@@ -35,3 +36,10 @@ $principal = New-ScheduledTaskPrincipal -UserId $user -LogonType Interactive -Ru
 $settings = New-ScheduledTaskSettingsSet -ExecutionTimeLimit ([TimeSpan]::Zero) -MultipleInstances IgnoreNew -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
 Register-ScheduledTask -TaskName 'ProjectMonitor-Local' -Action $action -Trigger $trigger -Principal $principal -Settings $settings | Out-Null
 Start-ScheduledTask -TaskName 'ProjectMonitor-Local'
+} catch {
+ Stop-ScheduledTask -TaskName 'ProjectMonitor-Local' -ErrorAction SilentlyContinue
+ Unregister-ScheduledTask -TaskName 'ProjectMonitor-Local' -Confirm:$false -ErrorAction SilentlyContinue
+ Remove-Item -LiteralPath $app -Recurse -Force -ErrorAction SilentlyContinue
+ # Preserve private files for explicit recovery; never erase credentials implicitly.
+ throw 'Installazione incompleta: consultare recupero D57'
+}
