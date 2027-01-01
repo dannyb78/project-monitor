@@ -102,3 +102,5 @@
 - D51 approvata da Daniele 01/01/2027: PM01.09 accettata con riserve, PR #9 squash c11b6ce2c7c0ef401167c32a6c732a14a0870cbb, 7/7 documenti identici, branch eliminato. Metodo e semantica ratificati sperimentalmente; PM00.10 attiva. [Mandato](docs/piani/pm00.10-d51.md).
 
 - PM00.10: istruzioni ChatGPT sostituite (conferma Daniele); AGENTS consolidato in sintesi vigente, fonti selettive per ruolo, nessuna variazione di facoltà. AC candidato favorevole, integrazione autorizzata da Daniele alle condizioni locali, esito pendente. HA riscontro pendente. [Checkpoint](docs/piani/pm00.10-d51.md).
+
+- D51: rapporto HA00 favorevole con riserve, integrazione documentale verificata; istruzioni ChatGPT locali da confermare. AC PR #222 ancora aperta all'ultima verifica. PM00.10 in corso; [raccordo](docs/piani/pm00.10-d51.md).
