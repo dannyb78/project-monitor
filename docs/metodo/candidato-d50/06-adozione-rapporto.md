@@ -1,0 +1,16 @@
+# PM01.09 D50 — Adozione, verifica e rapporto candidato
+Baseline b61dd8d57d51a4e65df9ce90366bbb9a0b032ff2; 1 gennaio 2027. Non ratificato.
+
+## B08 — Adozione
+Per un progetto nuovo definire finalità, titolare, fonti, attività e facoltà applicabili; introdurre deleghe, coordinamento e verifiche solo quando necessari. Per un progetto esistente censire le fonti e responsabilità effettive, mappare senza rinumerare, distinguere lacune storiche da impedimenti attuali, riconciliare le sole facoltà necessarie prima dell'atto. Concordare adeguamenti con l'autorità locale; solo i responsabili autorizzati modificano le fonti. Nessuna doppia compilazione permanente. PM00.10 resta distinto e non avviato da questo dossier.
+
+## Criteri di verifica e accettazione
+- R01–R12 e CB01–CB18: copertura concettuale documentata in 04; nessuna compensazione di lacune autorizzative mediante altri esiti positivi.
+- Ricostruire da fonti competenti un mandato attivo, titolare, facoltà residue, risultati, dipendenze e prossimo atto; distinguere ricostruito, validato e ripresa consentita. Eseguire una successione documentale specialistica e, se applicabile, del coordinamento; validazione dell'autorità prima della ripresa delegata. Nei progetti individuali verificare la riprendibilità senza ruoli fittizi.
+- Verificare che un miglioramento interno non richieda un gate superiore, che una decisione riservata raggiunga l'autorità competente e che gli impatti trasversali siano coordinati. Provare revoca, esaurimento, conflitto e accesso non autorizzato; sospendere solo gli atti interessati.
+- Valutare leggibilità, tempo di consultazione, duplicazioni e onere ordinario con esempi reali; nessuna soglia universale o beneficio quantitativo già dimostrato.
+- PM00.09 distingue qualità della fonte, semantica, profilo, capacità del lettore e proiezione. Nessuna conformità automatica; eventuali prove software sono successive e separate.
+
+## B09 — Rapporto a PM00
+Alternativa B confermata: riuso concettuale selettivo di ORG (ruoli/assegnazioni), PROV-O (provenienza), ODRL (facoltà/condizioni), Essence (stati/criteri), MOISE+ (distinzione strutturale, funzionale e deontica). Nessuna incorporazione di testi normativi o dipendenza tecnica; nessuna dichiarazione di conformità. A conserva maggiormente il PMDS ma lascia lacune organizzative; C, intesa come riferimenti esterni senza regole locali equivalenti, non risolve le esigenze identificate. Costi qualitativi, non misurati. Riserve D49 mantenute: licenze non integralmente auditate, rappresentazioni esterne non provate caso per caso, nessuna conversione o reversibilità dimostrata. Contributo B06 originale da conservare se disponibile e pubblicabile, senza ricostruirlo come originale.
+Checkpoint High: autorità distribuita, autonomia distinta da esecuzione, operatività ripristinata, pertinenza informativa e coordinamento per eccezioni. B01–B08 predisposti; B09 consegna candidata, non accettazione. PMDS vigente invariato; nessuna migrazione, implementazione o modifica dei progetti monitorati. Ratifica e merge riservati a Daniele. Prossimo: valutazione PM00 e decisione di Daniele, poi eventuale adozione autorizzata. Modello previsto Instant; escalation solo previa autorizzazione.
