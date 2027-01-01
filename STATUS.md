@@ -96,3 +96,5 @@
 - D49 approvata da Daniele il 01/01/2027: RA08 PM 7/7 con due riserve non bloccanti (audit riferito), PM00.08 accettata con riserve e chiusa; PM01.08 autorizzata, PM01 capofila e PM02 B06. Presa in carico da comunicare. Le annotazioni precedenti sono storiche. [Mandato](docs/piani/pm01.08-d49.md).
 
 - D50 approvata da Daniele il 01/01/2027: PM01.08 accettata con riserve, PR #8 squash 5865a3421ca3e7940bf630658e0e47b5a8fd60d5, documento identico al candidato, branch temporaneo eliminato. PM01.09 autorizzata, presa in carico da comunicare. Alternativa B indirizzo, non norma. [Mandato](docs/piani/pm01.09-d50.md).
+
+- Addendum D50 approvato: PM01.09 include contesto operativo minimo sufficiente e precisazione dell'instradamento delle proposte, senza nuova fase o modifica normativa immediata. [Mandato](docs/piani/pm01.09-d50.md).
