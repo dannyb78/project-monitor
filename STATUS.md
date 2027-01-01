@@ -7,8 +7,8 @@
 | Versione applicativa | v0.8 candidata; recupero privato D54 integrato; deploy verificato success |
 | Baseline applicativa | main b923e606b67aab5e088a87754a357bdd522da46b (PR #10) |
 | Contratto sperimentale | [PMDS v0.1](https://github.com/dannyb78/project-monitor/blob/751dcea6749411aebf306661d313c538315664a3/docs/standards/pmds-v0.1.md) |
-| Ultimo blocco | D55: PM00.09 attiva, blocco A — stati e dipendenze riconciliati parzialmente |
-| Prossimo punto di ripresa | [PM00.09 D55](docs/piani/pm00.09-d55.md): riconciliazione interna PM |
+| Ultimo blocco | D56 A–C: chiusure aggregate approvate; PM00.09 A in corso |
+| Prossimo punto di ripresa | [PM00.09 D55](docs/piani/pm00.09-d55.md): confronto fotografia aggiornata |
 | Criticità | Causa storica HTTP 403 ignota; riduzione non misurata su traffico reale prolungato; fallback senza Web Locks non atomico, nessun coordinamento fra dispositivi; priorità Issue non associate, leggibilità diagnostica; tracciabilità SD e catalogo V incompleti |
 | Autorizzazioni pendenti | D55: correzioni documentali interne autorizzate; sviluppo e modifiche esterne esclusi; accettazione finale riservata |
 
@@ -120,3 +120,5 @@
 - D55: Daniele autorizza PM00.09 A–E in sequenza D52. Blocco A avviato; [mandato e checkpoint](docs/piani/pm00.09-d55.md). Nessuna attivazione software.
 
 - D55 A: PM02.03 superata da PM02.05, v0.9 avviata per D52/D54, dipendenza PM02.07 esplicitata. Pronunce aggregate storiche non dimostrate; mantenute. [Checkpoint](docs/piani/pm00.09-d55.md).
+
+- D56 A–C (Daniele, 2027-01-01): v0.5, v0.6 e v0.8 completate e accettate con riserve. v0.5 sperimentale, nessuna certificazione PMDS; v0.6 motore sperimentale, PM02.03 superata; v0.8 chiusura del perimetro realizzato, superamento della sospensione D44 limitatamente alla chiusura. Residui di validazione e tracciabilità a PM00.09, interpretazione e associazioni a PM02.07, rappresentazione a PM03.05; panoramica globale rinviata. Limiti storici conservati. Nessun nuovo mandato, modifica applicativa o PMDS; METODO e v0.9 invariati. B–E non avviati.
