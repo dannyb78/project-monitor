@@ -26,7 +26,8 @@ export function parseHomeAssistantRegister(markdown){
   if(!phase||!line.trim().startsWith('|')||!line.trim().endsWith('|')){table=false;continue}
   const c=cells(line);
   if(c[0]==='ID'){if(JSON.stringify(c)!==JSON.stringify(header))throw Error('Intestazione registro incompatibile');table=true;continue}
-  if(!table||c.every(x=>/^:?-+:?$/.test(x)))continue;
+  if(!table){if(/^(B|M)\d+$/.test(c[0]))warnings.push({id:c[0],code:'uninterpreted_register_row',line:index+1});continue}
+  if(c.every(x=>/^:?-+:?$/.test(x)))continue;
   if(c.length!==header.length||! /^(B|M)\d+$/.test(c[0])||!c[2]||!c[10])throw Error('Riga registro non valida: '+(index+1));
   if(seen.has(c[0]))throw Error('ID gruppo duplicato');seen.add(c[0]);
   const [id,originalsRaw,name,responsible,priority,benefit,risk,effort,type,hardware,statusRaw,dependenciesRaw,acceptanceRaw]=c;

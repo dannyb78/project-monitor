@@ -1,3 +1,6 @@
+import {semanticModel} from '../core/semantic-model.mjs';
+import {governanceProfile} from '../core/governance-profile.mjs';
+import {sourceInventory,propertyClaim} from '../core/source-inventory.mjs';
 // One configurable adapter for every public PMDS project. The parser and
 // acquisition modules remain independent of DOM and presentation.
 import {interpretPMDS,aggregateTerminal} from '../core/pmds/interpreter.mjs';
@@ -8,6 +11,42 @@ const own=(o,k)=>Object.hasOwn(o,k)?o[k]:undefined;
 const activityTypes=new Set(['project','milestone','task','workstream']);
 const label=r=>r.namespace==='default'?r.id:r.namespace+':'+r.id;
 const relations={parent:'gerarchia',depends_on:'prerequisito',governed_by:'governato da',satisfies:'soddisfa',supersedes:'sostituisce',related_to:'correlato a'};
+export function structuralDeclarations(result,project,d){
+ const declarations=[],closureGroups=[];
+ if(project.id!=='project-monitor')return {declarations,closureGroups};
+ const all=[...result.records.values()],find=id=>all.find(r=>r.id===id&&r.namespace==='default');
+ const road=result.sources.find(s=>s.role==='roadmap'),lines=(d.docs[road?.path]??'').split(/\r?\n/);
+ const source=i=>({path:road.path,line:i+1,revision:d.sha});
+ const i=lines.findIndex(l=>l.startsWith('Il percorso METODO comprende standard storico v0.5, metodo generale, piloti e specifica tecnica.'));
+ if(i>=0&&find('METODO')){
+  declarations.push({subject:find('METODO').key,kind:'strategic_type',value:'line',raw:lines[i],source:source(i)});
+  if(find('v0.5'))declarations.push({subject:find('v0.5').key,kind:'line',value:'METODO',raw:lines[i],source:source(i)});
+ }
+ let decision=find('D56');
+ // The source may contain a competent decision outside the legacy record
+ // projection. Admit only an exact, unique row, never a mention elsewhere.
+ if(!decision){
+  const ds=result.sources.find(s=>s.role==='decisions');
+  const decisionRows=(d.docs[ds?.path]??'').split(/\r?\n/);
+  const matches=decisionRows.flatMap((line,index)=>{
+   const m=/^\| D56 \| Chiusura aggregata v0\.5, v0\.6 e v0\.8 \| decision \| approved \| (\d{4}-\d{2}-\d{2}) \| ([^|]+) \| ([^|]+) \|$/.exec(line.trim());
+   return m?[{key:project.id+':default:D56',type:'decision',status:'approved',title:'Chiusura aggregata v0.5, v0.6 e v0.8',raw:{content:m[3].trim()},source:{path:ds.path,line:index+1,revision:d.sha}}]:[];
+  });
+  if(matches.length===1&&decisionRows.filter(l=>/^\|\s*D56\s*\|/.test(l.trim())).length===1)decision=matches[0];
+ }
+ if(decision?.type==='decision'&&decision.status==='approved'&&/^Chiusura aggregata v0\.5, v0\.6 e v0\.8$/.test(decision.title)&&/trasferimento residui/i.test(decision.raw.content??'')){
+  const subjects=['v0.5','v0.6','v0.8'].map(find).filter(Boolean).map(r=>r.key);
+  const j=lines.findIndex(l=>/^- D56 A–C \(Daniele, [\d-]+\):/.test(l)&&/v0\.5, v0\.6 e v0\.8 completate e accettate con riserve/.test(l));
+  const raw=j>=0?lines[j]:null;
+  const transfers=[];
+  // The source assigns residues to targets at group scope, not per milestone.
+  if(raw)for(const m of raw.matchAll(/(?:Residui di |, )(validazione e tracciabilità|interpretazione e associazioni|rappresentazione) a (PM\d+\.\d+)(?=[,;])/g))
+   transfers.push({description:m[1],target:find(m[2])?.key??null,targetReference:m[2],source:source(j)});
+  if(subjects.length===3)closureGroups.push({id:decision.key,subjects,scope:'declared_perimeter',decisionSource:decision.source,raw:decision.raw.content,detailSource:j>=0?source(j):null,detail:raw,transfers});
+  for(const subject of subjects)declarations.push({subject,kind:'residual',reference:decision.key,transfer:'declared',scope:'aggregate_closure',raw:decision.raw.content,source:decision.source});
+ }
+ return {declarations,closureGroups};
+}
 export function interpret(d,project){
  const result=interpretPMDS(d,project.pmds);
  if(!result.valid)throw Error('PMDS: '+result.diagnostics.filter(x=>['error','critical'].includes(x.severity)).map(x=>[x.code,x.path,x.line,x.record].filter(Boolean).join(' · ')).join('; '));
@@ -16,7 +55,7 @@ export function interpret(d,project){
  const records=new Map(),children=Object.create(null),edges=[],evidence=Object.create(null),blockers=Object.create(null),groups=Object.create(null),groupLabels=Object.create(null),aggregations=Object.create(null);
  for(const r of result.records.values()){
   const url=base+r.source.path+(r.source.line?'#L'+r.source.line:'');
-  records.set(r.key,{id:r.key,displayId:label(r),name:r.title,state:own(states,r.status)??r.status,url,type:r.type,status:r.status,dimensions:r.dimensions,dependencyCheck:r.dependencyCheck,source:r.source,raw:r.raw,extra:r.extra});
+  records.set(r.key,{id:r.key,displayId:label(r),name:r.title,state:own(states,r.status)??r.status,url,type:r.type,status:r.status,dimensions:r.dimensions,dependencyCheck:r.dependencyCheck,source:r.source,propertyProvenance:{name:propertyClaim({...r.source,rule:'pmds-record-title',competence:'identity'}),type:propertyClaim({...r.source,rule:'pmds-record-type',competence:'identity'}),status:propertyClaim({...r.source,rule:'pmds-record-status',classification:r.status==='unknown'?'unknown':'derived',competence:'record_status',reason:r.status==='unknown'?'not_determined':null})},raw:r.raw,extra:r.extra});
   if(r.evidence)evidence[r.key]=r.evidence.raw;
   for(const [rel,name] of Object.entries(relations)){
    for(const target of r.references[rel]?.keys??[]){
@@ -47,7 +86,7 @@ export function interpret(d,project){
  const checkpoint=result.checkpoint.map(c=>({date:c.date,next:c.next,fields:c.fields,source:c.source}));
  const checkpointVersion=checkpoint.map(c=>c.fields['versione applicativa']).find(Boolean);
  const issues=d.issues.slice().sort((a,b)=>b.number-a.number),prs=d.prs.slice().sort((a,b)=>b.number-a.number);
- return {mode:'pmds',records,children,edges,nodes,groups,groupLabels,milestones:milestoneRoots.length?milestoneRoots:[[defaultSelection]],defaultGroup,defaultSelection,
+ return {semantic:semanticModel(records,{profile:'pmds',revision:d.sha,projectId:project.id,governance:governanceProfile(d,project,'pmds',result.sources,result),structure:{children,edges,nodes,nativeRecords:result.records,...structuralDeclarations(result,project,d)}}),sourceInventory:sourceInventory(d,project),mode:'pmds',records,children,edges,nodes,groups,groupLabels,milestones:milestoneRoots.length?milestoneRoots:[[defaultSelection]],defaultGroup,defaultSelection,
   evidence,blockers,issues,prs,priorities:{},warnings:result.diagnostics.map(x=>[x.code,x.path,x.line,x.record].filter(Boolean).join(' · ')),diagnostics:result.diagnostics,
   release:checkpointVersion??'Non rilevata',releaseLabel:checkpointVersion?'Versione applicativa documentata':'Release documentata',
   phase:active.length?active.map(label).join(', '):'Nessuna in corso documentata',checkpoint,sourceList:result.sources,aggregations,aggregation:result.aggregation};

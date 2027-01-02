@@ -46,7 +46,7 @@ async function mountPrivateProject(entry){
  function adopt(d){
   if(ended)return;
   validatePrivateSnapshot(d,p);
-  const m=validateModel(adapter.interpret(d,p));
+  const m=validateModel(adapter.interpret(d,p),p,d);
   mountModel(p,d,m);current=d;model=m;
  }
  function show(status,error=''){

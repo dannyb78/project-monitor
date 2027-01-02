@@ -27,6 +27,8 @@ export async function createPrivateStore({publicRoot,privateRoot,identity,source
  async function load(){let raw;try{raw=await readFile(file,'utf8')}catch(e){if(e.code==='ENOENT')return null;throw Error('Lettura archivio non riuscita')}try{return validate(JSON.parse(raw))}catch{throw Error('Snapshot privato non valido')}}
  async function save(s){validate(s);const tmp=file+'.'+randomUUID()+'.tmp';let h;try{h=await open(tmp,'wx',0o600);await h.writeFile(JSON.stringify(s));await h.sync();await h.close();h=null;await rename(tmp,file)}catch{if(h)await h.close().catch(()=>{});await unlink(tmp).catch(()=>{});throw Error('Persistenza privata non riuscita')}return s}
  let pending=null;
- function refresh(acquire){if(pending)return pending;pending=(async()=>{const previous=await load();try{return {snapshot:await save(await acquire(previous)),updated:true}}catch{return {snapshot:previous,updated:false,error:'Aggiornamento privato non riuscito'}}})().finally(()=>{pending=null});return pending}
+ // The caller may supply an already validated in-memory prior. This keeps
+ // a newly altered or unreadable archive out of the refresh/fallback path.
+ function refresh(acquire,prior=undefined){if(pending)return pending;pending=(async()=>{const previous=prior===undefined?await load():prior===null?null:validate(prior);try{return {snapshot:await save(await acquire(previous)),updated:true}}catch{return {snapshot:previous,updated:false,error:'Aggiornamento privato non riuscito'}}})().finally(()=>{pending=null});return pending}
  return {load,refresh};
 }

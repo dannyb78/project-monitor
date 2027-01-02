@@ -30,7 +30,7 @@ jobs:
       - name: PowerShell syntax and DPAPI synthetic roundtrip
         shell: powershell
         run: |
-          foreach ($f in Get-ChildItem local/windows/*.ps1) {
+          foreach ($f in (@(Get-ChildItem local/windows/*.ps1) + @(Get-Item tests/d59-operational.ps1))) {
             $tokens=$null; $errors=$null
             [void][System.Management.Automation.Language.Parser]::ParseFile($f.FullName,[ref]$tokens,[ref]$errors)
             if ($errors.Count) { throw "Syntax: $($f.Name)" }

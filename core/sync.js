@@ -41,10 +41,13 @@ function startSync(p,adapter,initial){
  function freshnessText(d){const f=d?.freshness;return 'SHA verificato: '+fmt(Date.parse(f?.headAt))+' · Documenti acquisiti: '+fmt(Date.parse(f?.documentsAt))+' · Issue: '+fmt(Date.parse(f?.issuesAt))+' · PR: '+fmt(Date.parse(f?.prsAt))}
  function updateMeta(){$('syncMeta').textContent='Ultima fotografia valida: '+(current?fmt(Date.parse(current.at))+' · '+p.branch+' '+current.sha.slice(0,8):'—')+' | Ultima acquisizione riuscita: '+(lastAcquisition?fmt(Date.parse(lastAcquisition.at))+' · '+lastAcquisition.sha.slice(0,8):'—')+' | Ultimo tentativo: '+fmt(Math.max(lastAttempt,attempts[0]?.at||0))+' | '+freshnessText(current);renderDiag()}
  function label(status,error=''){$('syncState').textContent=status;$('syncWarnings').textContent=[...(currentModel?.warnings||[]),error].filter(Boolean).join(' · ');updateMeta();if(typeof renderDiagnosticPanel==='function')renderDiagnosticPanel(currentModel?.diagnostics??currentModel?.warnings??[],current,error)}
- function interpret(d){return validateModel(adapter.interpret(validateSnapshot(d,p),p))}
+ function interpret(d){return validateModel(adapter.interpret(validateSnapshot(d,p),p),p,d)}
  function commit(d,m){mountModel(p,d,m);current=d;currentModel=m}
  const cached=storage.read(key);
- for(const candidate of [cached,initial].filter(Boolean).sort((a,b)=>Date.parse(b.at)-Date.parse(a.at))){try{commit(candidate,interpret(candidate));cacheStatus=candidate===cached?'Recuperata':'Snapshot incorporato';break}catch{}}
+ // A cache from changed acquisition settings or a future clock is not an
+ // authorized fallback for this configuration. Preserve its bytes, not its view.
+ const eligible=d=>d&&Number.isFinite(Date.parse(d.at))&&Date.parse(d.at)<=Date.now()&&(!d.freshness||d.freshness.config===config);
+ for(const candidate of [cached,initial].filter(eligible).sort((a,b)=>Date.parse(b.at)-Date.parse(a.at))){try{commit(candidate,interpret(candidate));cacheStatus=candidate===cached?'Recuperata':'Snapshot incorporato';break}catch{}}
  function adoptShared(){
   readHistory();readControl();
   const candidate=storage.read(key),at=Date.parse(candidate?.at),old=Date.parse(current?.at);
@@ -78,7 +81,7 @@ function startSync(p,adapter,initial){
      const fresh=await reader.acquire(current,{forceLists:manual,owns});
      if(!owns())throw Error('Coordinamento acquisizione perso; fotografia non sostituita');
      lastAcquisition={at:fresh.at,sha:fresh.sha};storage.write(key+':acquisition',lastAcquisition);
-     diagnostics.interpret='In validazione';const model=interpret(fresh);commit(fresh,model);
+     diagnostics.interpret='In validazione';if(!eligible(fresh)||fresh.freshness?.config!==config)throw Error('Configurazione acquisizione non coerente');const model=interpret(fresh);commit(fresh,model);
      diagnostics.interpret=model.warnings.length?'Interpretato · '+model.warnings.length+' segnalazioni':'Interpretato';
      cacheStatus=storage.write(key,fresh)?'Salvata':'Non disponibile; fotografia in memoria';result='Riuscita';
     }catch(e){error=String(e.message||e);result='Fallita: '+error;if(diagnostics.interpret==='In validazione')diagnostics.interpret='Errore: '+error}

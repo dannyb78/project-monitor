@@ -23,7 +23,7 @@ for(const id of ids){
  const originalPath=new URL('cases/'+id+'.json',corpus);
  const originalBytes=readFileSync(originalPath);
  const hash=createHash('sha1').update('blob '+originalBytes.byteLength+'\0').update(originalBytes).digest('hex');
- assert.equal(hash,normalized.source.sourceBlob,id+' source blob changed');
+ assert.equal(hash,normalized.source.sourceBlob,id+' source blob changed; bytes='+originalBytes.length+' CRLF='+((originalBytes.toString('utf8').match(/\r\n/g)||[]).length));
  assert.equal(normalized.source.scenarioPath,'docs/standards/pmds-v0.2/corpus/cases/'+id+'.json');
  assert.equal(normalized.source.oraclePath,'docs/standards/pmds-v0.2/corpus/attesi/'+id+'.json');
  assert.equal(normalized.variant,'D40-normalized-integration');

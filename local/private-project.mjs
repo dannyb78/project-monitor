@@ -9,10 +9,13 @@ export async function createPrivateProject({publicRoot,privateRoot,identity,sour
  const metadata={id:identity.projectId,repository:identity.repository,branch:identity.branch,sources:sources.map(path=>({path})),adapter:identity.projectId==='home-assistant'?'home-assistant':null};
  const validate=validateCandidate??(metadata.adapter==='home-assistant'?(d)=>{
   const m=interpret(d,metadata);
-  if(!m.records.has(m.defaultSelection)||!m.activitySummary.total||m.edges.some(e=>!m.records.has(e[0])||!m.records.has(e[1]))||m.diagnostics.some(x=>x.code==='dependency_cycle'))throw Error('Modello privato non valido');
+  if(m.semantic?.projectId!==metadata.id||m.semantic?.revision!==d.sha||m.semantic?.structure?.projectId!==metadata.id||m.semantic?.structure?.revision!==d.sha||!m.records.has(m.defaultSelection)||!m.activitySummary.total||m.edges.some(e=>!m.records.has(e[0])||!m.records.has(e[1]))||m.diagnostics.some(x=>x.code==='dependency_cycle'))throw Error('Modello privato non valido');
  }:()=>{});
- let pending=null,last=-Infinity,authorized=false,denied=false;
- async function load(){return authorized?store.load():null}
+ let pending=null,last=-Infinity,lastValid=null,denied=false;
+ // A session only authorizes bytes validated and successfully persisted by
+ // this service instance. Never return arbitrary later contents of the file.
+ const visible=()=>!denied&&lastValid?structuredClone(lastValid):null;
+ async function load(){return visible()}
  function refresh(){
   if(denied)return Promise.resolve({denied:true});
   if(pending)return pending;
@@ -24,13 +27,13 @@ export async function createPrivateProject({publicRoot,privateRoot,identity,sour
     await validate(d);
     return d;
    }catch(error){
-    if(error.accessDenied){authorized=false;denied=true}
+    if(error.accessDenied){lastValid=null;denied=true}
     throw error;
    }
-  }).then(result=>{
-   if(result.updated)authorized=true;
-   return authorized?result:{updated:false,denied,snapshot:null};
-  }).finally(()=>{pending=null});
+  },lastValid).then(result=>{
+   if(result.updated&&!denied)lastValid=structuredClone(result.snapshot);
+   return {...result,updated:result.updated&&!denied,denied,snapshot:visible()};
+  }).catch(()=>({updated:false,denied,snapshot:visible(),error:'Aggiornamento privato non riuscito'})).finally(()=>{pending=null});
   return pending;
  }
  return Object.freeze({id:identity.projectId,metadata,load,refresh});
