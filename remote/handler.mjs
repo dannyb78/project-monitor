@@ -1,3 +1,4 @@
+import {syntheticRuntime} from './synthetic.mjs';
 import {createPrivateReader} from '../local/github-reader.mjs';
 import {createPrivateAcquirer} from '../local/private-snapshot.mjs';
 import {interpret} from '../adapters/home-assistant.mjs';
@@ -34,9 +35,9 @@ export async function remoteRequest({method,url,headers={},env={},fetcher=global
  if(op==='refresh'){
   if(!headers.host||headers.origin!=='https://'+headers.host||!['same-origin','none',undefined].includes(headers['sec-fetch-site'])||headers['x-pm-remote']!=='refresh'||headers['transfer-encoding']||Number(headers['content-length']||0)!==0||headers['content-type'])return response(403,{error:'Accesso negato'});
  }else if(headers.origin&&headers.origin!=='https://'+headers.host)return response(403,{error:'Accesso negato'});
- let cfg;try{cfg=config(env)}catch{return response(503,{error:'Configurazione privata non disponibile'})}
+ let cfg,synthetic;try{const runtime=syntheticRuntime(env,fetcher);cfg=config(runtime.env);fetcher=runtime.fetcher;synthetic=runtime.synthetic}catch{return response(503,{error:'Configurazione privata non disponibile'})}
  const p=cfg.project;
- if(op==='projects')return response(200,{projects:[{id:p.projectId,name:'Home Assistant',repository:p.repository,branch:p.branch,adapter:'home-assistant',sources:p.sources.map(path=>({path}))}]});
+ if(op==='projects')return response(200,{projects:[{id:p.projectId,name:synthetic?'Home Assistant — COLLAUDO SINTETICO':'Home Assistant',...(synthetic?{synthetic:true}:{}),repository:p.repository,branch:p.branch,adapter:'home-assistant',sources:p.sources.map(path=>({path}))}]});
  if(id!==p.projectId)return response(404,{error:'Progetto non disponibile'});
  let calls=0;
  const budget=async(u,opts)=>{if(++calls>16)throw Error('Budget');return fetcher(u,opts)};
@@ -48,6 +49,6 @@ export async function remoteRequest({method,url,headers={},env={},fetcher=global
   const meta={id:p.projectId,repository:p.repository,branch:p.branch,sources:p.sources.map(path=>({path})),adapter:'home-assistant'};
   const model=interpret(snapshot,meta);
   if(model.semantic?.projectId!==meta.id||model.semantic?.revision!==snapshot.sha||model.semantic?.structure?.projectId!==meta.id||model.semantic?.structure?.revision!==snapshot.sha||!model.records.has(model.defaultSelection)||!model.activitySummary.total||model.edges.some(e=>!model.records.has(e[0])||!model.records.has(e[1]))||model.diagnostics.some(x=>x.code==='dependency_cycle'))throw Error('Validation');
-  return response(200,{snapshot,updated:true});
+  return response(200,{snapshot,updated:true,...(synthetic?{synthetic:true}:{})});
  }catch(e){return response(e?.accessDenied?403:503,{error:e?.accessDenied?'Accesso privato revocato o negato':'Acquisizione privata non riuscita'})}
 }

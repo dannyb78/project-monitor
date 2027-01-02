@@ -55,3 +55,50 @@ assert(csp?.includes("frame-ancestors 'none'"));
 assert(!csp.includes('unsafe-eval'));
 assert(readFileSync(new URL('../remote.html',import.meta.url),'utf8').includes('core/remote-ui.js'));
 console.log('PASS D58 preview configuration: branch-only preview, CSP, timeout, entry');
+
+// D58 P05: same reader/acquirer/interpreter, no external fetch or credentials.
+const syntheticEnv={PM_D58_SYNTHETIC:'1',VERCEL_ENV:'preview',VERCEL_GIT_COMMIT_REF:'pm02.09-d58-online-private'};
+let external=0;
+const noNetwork=async()=>{external++;throw Error('External fetch forbidden')};
+const synth=(method,url,headers,override=syntheticEnv)=>call(method,url,headers,override,noNetwork);
+const discovery=await synth('GET','/api/remote?op=projects',get);
+assert.equal(discovery.status,200);
+assert.equal(discovery.body.projects[0].synthetic,true);
+assert.match(discovery.body.projects[0].name,/COLLAUDO SINTETICO/);
+const fixture=await synth('POST','/api/remote?op=refresh&id=home-assistant',post);
+assert.equal(fixture.status,200);
+assert.equal(fixture.body.synthetic,true);
+assert.equal(fixture.body.snapshot.docs['knowledge/10_registro_interventi.md'].includes('Diagnostica sintetica intenzionale'),true);
+assert.equal(fixture.body.snapshot.issues.length,1);
+assert.equal(fixture.body.snapshot.prs.length,1);
+assert.equal(Object.keys(fixture.body.snapshot.docs).length,4);
+assert.equal(fixture.body.snapshot.sha,'d58'.repeat(13)+'0');
+assert.equal(JSON.stringify(fixture).includes('D58-FICTITIOUS-NOT-A-CREDENTIAL'),false);
+assert.equal(fixture.headers['Cache-Control'].includes('no-store'),true);
+for(const override of [
+ {...syntheticEnv,VERCEL_ENV:'production'}, {...syntheticEnv,VERCEL_ENV:'development'},
+ {...syntheticEnv,VERCEL_ENV:undefined}, {...syntheticEnv,VERCEL_GIT_COMMIT_REF:'main'},
+ {...syntheticEnv,VERCEL_GIT_COMMIT_REF:undefined}, {...syntheticEnv,PM_D58_SYNTHETIC:'unexpected'},
+ {...syntheticEnv,PM_REMOTE_CONFIG_JSON:''}, {...syntheticEnv,PM_GITHUB_READ_TOKEN:''},
+ {...syntheticEnv,...env}, {...syntheticEnv,PM_D58_SYNTHETIC:'0'}, {}
+]){
+ assert.equal((await synth('GET','/api/remote?op=projects',get,override)).status,503);
+ assert.equal((await synth('POST','/api/remote?op=refresh&id=home-assistant',post,override)).status,503);
+}
+assert.equal((await synth('POST','/api/remote?op=refresh&id=home-assistant',{...post,origin:'https://evil.invalid'})).status,403);
+assert.equal((await synth('GET','/api/remote?op=projects&synthetic=1',get)).status,404);
+assert.equal((await synth('POST','/api/remote?op=refresh&id=other',post)).status,404);
+assert.equal(external,0);
+const {interpret}=await import('../adapters/home-assistant.mjs');
+const model=interpret(fixture.body.snapshot,discovery.body.projects[0]);
+assert.equal(model.activitySummary.total,3);
+assert.equal(model.diagnostics.filter(x=>x.code==='unmapped_state').length,1);
+assert.ok(model.edges.some(e=>e[2]==='prerequisito'));
+assert.equal(model.issues.length,1);assert.equal(model.prs.length,1);
+console.log('PASS D58 synthetic Preview: full path, 4 documents, 3 tasks, 1 issue, 1 PR, diagnostic, fail-closed and zero external fetch');
+const browserValidators=new Function(readFileSync(new URL('../core/model.js',import.meta.url),'utf8')+'\nreturn {validateModel,validatePrivateSnapshot};')();
+const clientProject={...discovery.body.projects[0],privateLocal:true};
+const wireSnapshot=JSON.parse(JSON.stringify(fixture.body.snapshot));
+browserValidators.validatePrivateSnapshot(wireSnapshot,clientProject);
+browserValidators.validateModel(interpret(wireSnapshot,clientProject),clientProject,wireSnapshot);
+console.log('PASS D58 synthetic browser validators (serialized snapshot and D59 model)');

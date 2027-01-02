@@ -38,21 +38,22 @@ async function mountPrivateProject(p){
  refresh=async(manual=false)=>{
   if(busy||ended)return;
   if(lastAttempt&&Date.now()-lastAttempt<(manual?60000:300000))return;
-  busy=true;lastAttempt=Date.now();$('refresh').disabled=true;show('Acquisizione privata in corso');
+  busy=true;lastAttempt=Date.now();$('refresh').disabled=true;show(p.synthetic?'Acquisizione sintetica D58 in corso':'Acquisizione privata in corso');
   try{
    const result=await remoteRequest(endpoint,{method:'POST',headers:{'X-PM-Remote':'refresh'}});
+   if(Boolean(result.synthetic)!==Boolean(p.synthetic))throw Error('ACCESS_UNVERIFIED');
    adopt(result.snapshot);
-   show('Aggiornato da GitHub · servizio riservato');
+   show(p.synthetic?'COLLAUDO SINTETICO D58 · nessun dato HA reale':'Aggiornato da GitHub · servizio riservato');
   }catch(e){
    if(e.message==='ACCESS_REVOKED'||e.message==='ACCESS_UNVERIFIED'){expire();return}
-   show(current?'Ultima fotografia valida in questa sessione':'Acquisizione non riuscita','Nessun aggiornamento disponibile');
+   show((p.synthetic?'COLLAUDO SINTETICO D58 · ':'')+(current?'Ultima fotografia valida in questa sessione':'Acquisizione non riuscita'),'Nessun aggiornamento disponibile');
   }finally{busy=false;if(!ended)$('refresh').disabled=false}
  };
  async function check(){
   if(ended||document.hidden)return;
   try{
    const r=await remoteRequest('/api/remote?op=projects');
-   if(!r.projects.some(x=>x.id===p.id&&x.repository===p.repository&&x.branch===p.branch)){expire();return}
+   if(!r.projects.some(x=>x.id===p.id&&x.repository===p.repository&&x.branch===p.branch&&Boolean(x.synthetic)===Boolean(p.synthetic))){expire();return}
   }catch{expire();return}
   if(!busy&&Date.now()-lastAttempt>=300000)await refresh();
  }
