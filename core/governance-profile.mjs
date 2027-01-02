@@ -25,6 +25,8 @@ function table(rows,header){
 }
 const cvSources=Object.freeze(['docs/25_governo.md','docs/05_decisions.md']);
 export const cvGovernancePaths=cvSources;
+// Fixed, explicit profile paths; acquisition remains restricted to configured sources.
+export const haE06Sources=Object.freeze(['knowledge/11_governo.md','knowledge/12_decisioni.md']);
 export async function acquireCvDocuments({sha,project,read}){
  const docs=Object.create(null),sourceResults=Object.create(null);
  const required=project.sources.map(s=>s.path);
@@ -101,9 +103,24 @@ export function governanceProfile(d,project,profile,declaredSources=[],legacy={}
    if(!seen.size)diag('GOVERNANCE_DECISIONS_UNINTERPRETED',dp);
   }
  }else if(profile==='ha'){
-  const path='knowledge/09_roadmap_master.md',g=source(path);
-  if(g){
-   const b=section(g,/^## Decisioni consolidate \(registro Master\)\s*$/);
+  const roadmap='knowledge/09_roadmap_master.md',index='knowledge/README.md', [facultyPath,decisionPath]=haE06Sources;
+  // The acquired index declares the moved seats. A configured split profile
+  // is also explicit. Never fall back to stale historical declarations once
+  // the split is indicated, including when a required source is missing.
+  const indexMeta=d.sourceResults?.[index];
+  const indexText=allowed.has(index)&&indexMeta?.revision===d.sha&&indexMeta.status==='acquired'?d.docs?.[index]:null;
+  const splitDeclaration=typeof indexText==='string'&&visibleLines(indexText).some(l=>/\[[^\]]+\]\((?:\.\/)?(?:11_governo|12_decisioni)\.md\)/.test(l.text));
+  const split=splitDeclaration||haE06Sources.some(p=>allowed.has(p));
+  function seat(kind,path){
+   const meta=d.sourceResults?.[path];
+   const issue=!allowed.has(path)?'NOT_CONFIGURED':(!own(d.docs??{},path)||meta?.status==='missing')?'NOT_ACQUIRED':(split&&!meta)||meta&&(meta.revision!==d.sha||meta.status!=='acquired')?'UNVERIFIED':null;
+   if(issue){diag('GOVERNANCE_'+kind+'_SOURCE_'+issue,path);return null}
+   return source(path);
+  }
+  const decPath=split?decisionPath:roadmap,facPath=split?facultyPath:roadmap;
+  const decisionText=seat('DECISIONS',decPath),facultyText=seat('FACULTIES',facPath),authText=seat('MANDATES',decPath);
+  if(decisionText){
+   const path=decPath,b=section(decisionText,/^## Decisioni consolidate \(registro Master\)\s*$/);
    const decs=new Map();
    for(const row of table(b.rows,['ID','Decisione'])){
     if(!/^DEC-\d+$/.test(row.cells[0])){diag('GOVERNANCE_DECISION_UNINTERPRETED',path,row.line);continue}
@@ -112,14 +129,22 @@ export function governanceProfile(d,project,profile,declaredSources=[],legacy={}
     const record=entry('decision',path,row,{id,state:unknownState(path,row.line),authority:null,date:null,content:row.cells[1],declarations:[entry('decision_declaration',path,row)]});
     decs.set(id,record);result.decisions.push(record);
    }
-   if(!result.decisions.length)diag('GOVERNANCE_DECISIONS_UNINTERPRETED',path);
-   const rules=section(g,/^### Facoltà vigenti e ricostruibilità(?:\s|$)/);
+   if(!result.decisions.length){
+    const header=b.rows[0]?.raw,sep=b.rows[1]?.raw;
+    const empty=!b.reason&&b.rows.length===2&&header?.startsWith('|')&&JSON.stringify(cells(header))===JSON.stringify(['ID','Decisione'])&&sep?.startsWith('|')&&cells(sep)?.length===2&&cells(sep).every(v=>/^:?-{3,}:?$/.test(v));
+    diag(empty?'GOVERNANCE_DECISIONS_EMPTY':'GOVERNANCE_DECISIONS_UNINTERPRETED',path);
+   }
+  }
+  if(facultyText){
+   const path=facPath,rules=section(facultyText,/^### Facoltà vigenti e ricostruibilità(?:\s|$)/);
    for(const row of rules.rows.filter(r=>!r.raw.startsWith('#'))){
     const permanent=/^\*\*Permanenti per ruolo, non autorizzazioni di scrittura:/i.test(row.raw);
     result.faculties.push(entry('faculty_statement',path,row,{lifecycle:permanent?'permanent_rule_declared':'unknown',competence:'role_rules',effect:'not_determined'}));
    }
-   if(rules.reason)diag('GOVERNANCE_FACULTIES_UNINTERPRETED',path);
-   const auth=section(g,/^## Baseline autorizzativa D47(?:\s|$)/);
+   if(rules.reason||!result.faculties.length)diag(rules.reason?'GOVERNANCE_FACULTIES_UNINTERPRETED':'GOVERNANCE_FACULTIES_EMPTY',path);
+  }
+  if(authText){
+   const path=decPath,auth=section(authText,/^## Baseline autorizzativa D47(?:\s|$)/);
    // Keep subsequent acceptance separate; no grant survives merely because a
    // historical statement described it. The entire scope remains inspectable.
    let historical=false;
@@ -129,7 +154,7 @@ export function governanceProfile(d,project,profile,declaredSources=[],legacy={}
     const target=permanent?'faculties':'mandates';
     result[target].push(entry(permanent?'faculty_statement':'mandate_statement',path,row,{competence:permanent?'role_rules':'authorization_baseline',lifecycle:permanent?'permanent_rule_declared':historical&&/^Daniele approva la chiusura\b/i.test(row.raw)?'closure_declared':historical?'historical_outcome':'unknown',effect:'not_determined'}));
    }
-   if(auth.reason)diag('GOVERNANCE_MANDATES_UNINTERPRETED',path);
+   if(auth.reason||!result.mandates.length)diag(auth.reason?'GOVERNANCE_MANDATES_UNINTERPRETED':'GOVERNANCE_MANDATES_EMPTY',path);
   }
  }else if(profile==='pmds'){
   // Supplemental projection of explicit rows outside the legacy PMDS table.

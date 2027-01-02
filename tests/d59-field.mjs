@@ -5,7 +5,9 @@ import vm from 'node:vm';
 import {readPrivateConfig} from '../local/config.mjs';
 import {createPrivateStore} from '../local/private-store.mjs';
 import {interpret as ha} from '../adapters/home-assistant.mjs';
-import {governanceProfile} from '../core/governance-profile.mjs';
+import {governanceProfile,haE06Sources} from '../core/governance-profile.mjs';
+import {createPrivateReader} from '../local/github-reader.mjs';
+import {createPrivateAcquirer} from '../local/private-snapshot.mjs';
 import {semanticModel,dimensions} from '../core/semantic-model.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const ctx=vm.createContext({Map,Set});
@@ -47,9 +49,11 @@ function checkHAModel(d,m){
  check('HA-REGISTER-ROW-UNINTERPRETED',()=>assert.ok(!m.diagnostics.some(x=>x.code==='uninterpreted_register_row')));
  check('HA-DEPENDENCY-CYCLE',()=>assert.ok(!m.diagnostics.some(x=>x.code==='dependency_cycle')));
  check('HA-STRUCTURE-DIAGNOSTICS',()=>assert.ok(!st.diagnostics.length));
- check('HA-GOVERNANCE-DECISIONS',()=>assert.ok(s.governance.decisions.length));
- check('HA-GOVERNANCE-MANDATES',()=>assert.ok(s.governance.mandates.length));
- check('HA-GOVERNANCE-FACULTIES',()=>assert.ok(s.governance.faculties.length));
+ for(const [kind,records] of [['DECISIONS',s.governance.decisions],['MANDATES',s.governance.mandates],['FACULTIES',s.governance.faculties]]){
+  // Only a fixed vocabulary, not document identifiers, crosses the boundary.
+  const gap=['SOURCE_NOT_CONFIGURED','SOURCE_NOT_ACQUIRED','SOURCE_UNVERIFIED','UNINTERPRETED','EMPTY'].find(code=>s.governance.diagnostics.some(x=>x.code==='GOVERNANCE_'+kind+'_'+code));
+  check('HA-GOVERNANCE-'+kind+(gap?'-'+gap.replaceAll('_','-'):''),()=>assert.ok(records.length));
+ }
  check('HA-GOVERNANCE-EFFECT',()=>assert.ok(s.governance.mandates.every(x=>x.effect==='not_determined')));
  check('HA-DIMENSIONS',()=>assert.ok(tasks.every(r=>dimensions.every(k=>Object.hasOwn(s.records.get(r.id).dimensions[k],'value')))));
  check('HA-INVENTORY-ACQUISITION',()=>assert.ok(m.sourceInventory.every(x=>x.acquisition==='acquired')));
@@ -59,17 +63,35 @@ if(process.argv.length>2){
  // Explicit local-only invocation. Never print data, paths, errors, SHA,
  // counts, titles, identities or credentials from the private snapshot.
  try{
-  check('HA-ARGUMENT-COUNT',()=>assert.equal(process.argv.length,4));
+  const live=process.argv[4]==='--e06-live';
+  check('HA-ARGUMENT-COUNT',()=>assert.equal(process.argv.length,live?5:4));
   check('HA-ARGUMENT-OPTION',()=>assert.equal(process.argv[2],'--private-config'));
   const cfg=await checkAsync('HA-CONFIG',()=>readPrivateConfig({publicRoot:root,configPath:process.argv[3]}));
   const p=check('HA-CONFIG-PROJECT',()=>{const p=cfg.projects.find(x=>x.projectId==='home-assistant');assert.ok(p);return p});
   const identity={projectId:p.projectId,repository:p.repository,branch:p.branch};
-  const store=await checkAsync('HA-SNAPSHOT-STORE',()=>createPrivateStore({publicRoot:root,privateRoot:cfg.privateRoot,identity,sources:p.sources}));
-  const d=await checkAsync('HA-SNAPSHOT-LOAD',()=>store.load());
+  let d,sources=p.sources;
+  if(live){
+   // Explicit opt-in for this local read-only verification only. No expansion
+   // of the running service's allowlist and no private archive persistence.
+   sources=[...new Set([...sources,'knowledge/README.md',...haE06Sources])];
+   let raw=await checkAsync('HA-LIVE-CREDENTIAL',async()=>{
+    let input='';for await(const chunk of process.stdin){input+=chunk;if(input.length>65536)throw Error('input');}
+    return input;
+   });
+   const token=check('HA-LIVE-CREDENTIAL',()=>{const t=JSON.parse(raw);assert.ok(typeof t==='string'&&t.trim());return t});
+   raw='';
+   d=await checkAsync('HA-LIVE-ACQUISITION',async()=>{
+    const reader=createPrivateReader({...identity,sources,token});
+    return createPrivateAcquirer({...identity,sources,reader})(null);
+   });
+  }else{
+   const store=await checkAsync('HA-SNAPSHOT-STORE',()=>createPrivateStore({publicRoot:root,privateRoot:cfg.privateRoot,identity,sources}));
+   d=await checkAsync('HA-SNAPSHOT-LOAD',()=>store.load());
+  }
   check('HA-SNAPSHOT-PRESENT',()=>assert.ok(d));
   const age=Date.now()-Date.parse(d.at);
   check('HA-FRESHNESS',()=>assert.ok(age>=0&&age<=15*60*1000));
-  checkHA(d,{id:p.projectId,repository:p.repository,branch:p.branch,adapter:'home-assistant',sources:p.sources.map(path=>({path}))});
+  checkHA(d,{id:p.projectId,repository:p.repository,branch:p.branch,adapter:'home-assistant',sources:sources.map(path=>({path}))});
   console.log('PASS D59 T10 HA local snapshot: identity, freshness, coverage, model, governance, aggregation');
  }catch(e){console.log('FAIL D59 T10 '+(e instanceof HAFieldError?e.code:'HA-UNEXPECTED'));process.exitCode=1}
 }else{
@@ -118,5 +140,46 @@ if(process.argv.length>2){
  }
  assert.throws(()=>check('HA-SYNTHETIC',()=>{throw Error('private synthetic marker')}),e=>e.message==='HA-SYNTHETIC'&&e.code==='HA-SYNTHETIC'&&!e.cause);
  console.log('PASS D59 P06 HA granular diagnostic codes and redaction');
+ // E06 profile: no legacy fallback once the current index declares the
+ // split. Synthetic contents only; no real private document is embedded.
+ const [fac,decisions]=haE06Sources,index='knowledge/README.md',road='knowledge/09_roadmap_master.md';
+ const indexText='# Synthetic index\n- [Governo](11_governo.md)\n- [Decisioni](12_decisioni.md)';
+ const dsCurrent={...docs,[index]:indexText,[fac]:'### Facoltà vigenti e ricostruibilità — synthetic\n**Permanenti per ruolo, non autorizzazioni di scrittura:** synthetic.',[decisions]:'## Decisioni consolidate (registro Master)\n| ID | Decisione |\n|---|---|\n| DEC-002 | Synthetic current |\n## Baseline autorizzativa D47 — synthetic\nSola lettura.'};
+ const sourceResults=docs=>Object.fromEntries(Object.keys(docs).map(path=>[path,{status:'acquired',revision:sha}]));
+ const full={...hd,docs:dsCurrent,sourceResults:sourceResults(dsCurrent)};
+ const current={...hp,sources:Object.keys(dsCurrent).map(path=>({path}))};
+ checkHA(full,current);
+ const gm=ha(full,current).semantic.governance;
+ assert.deepEqual(gm.decisions.map(x=>x.id),[id+':decision:DEC-002']);
+ assert.equal(gm.decisions[0].source.path,decisions);
+ assert.equal(gm.faculties[0].source.path,fac);
+ assert.equal(gm.mandates[0].source.path,decisions);
+ assert.ok(gm.mandates.every(x=>x.effect==='not_determined'));
+ const absent={...docs,[index]:indexText};
+ const oldConfig={...hp,sources:Object.keys(absent).map(path=>({path}))};
+ const missing={...hd,docs:absent,sourceResults:sourceResults(absent)};
+ const code=(d,p,c)=>{const g=governanceProfile(d,p,'ha');assert.equal(g.decisions.length,0);assert.ok(g.diagnostics.some(x=>x.code===c),c)};
+ code(missing,oldConfig,'GOVERNANCE_DECISIONS_SOURCE_NOT_CONFIGURED');
+ code(missing,current,'GOVERNANCE_DECISIONS_SOURCE_NOT_ACQUIRED');
+ code({...full,sourceResults:{...full.sourceResults,[decisions]:{revision:'b'.repeat(40),status:'acquired'}}},current,'GOVERNANCE_DECISIONS_SOURCE_UNVERIFIED');
+ code({...full,docs:{...full.docs,[decisions]:'# Unsupported format'}},current,'GOVERNANCE_DECISIONS_UNINTERPRETED');
+ code({...full,docs:{...full.docs,[decisions]:'## Decisioni consolidate (registro Master)\n| ID | Decisione |\n|---|---|'}},current,'GOVERNANCE_DECISIONS_EMPTY');
+ assert.throws(()=>checkHA(missing,oldConfig),e=>e.code==='HA-GOVERNANCE-DECISIONS-SOURCE-NOT-CONFIGURED');
+ // Real pinned acquisition mechanism with synthetic responses and explicit
+ // allowlist; no writes, no external calls.
+ const identity=hd.identity,paths=Object.keys(dsCurrent),calls=[];
+ const reader=createPrivateReader({...identity,sources:paths,token:'synthetic',fetcher:async url=>{
+  calls.push(url);
+  if(url.includes('/commits/'))return new Response(JSON.stringify({sha}));
+  if(url.includes('/contents/')){
+   const path=url.split('/contents/')[1].split('?')[0];assert.ok(paths.includes(path));
+   assert.ok(url.endsWith('?ref='+sha));return new Response(dsCurrent[path]);
+  }
+  return new Response('[]');
+ }});
+ const fresh=await createPrivateAcquirer({...identity,sources:paths,reader})(null);
+ checkHA(fresh,current);
+ assert.ok(calls.filter(x=>x.includes('/contents/')).length===paths.length);
+ console.log('PASS D59 P06 E06 competent seats, legacy isolation, missing/empty/uninterpreted and pinned read-only acquisition');
  console.log('PASS D59 P06 local HA verifier with synthetic data; real HA not asserted');
 }
