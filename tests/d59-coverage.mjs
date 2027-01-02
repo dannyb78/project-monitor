@@ -60,3 +60,35 @@ import {statusOf} from '../adapters/chords-viewer.mjs';
 assert.equal(statusOf('M04 stato non specificato'),'Stato da riconciliare');
 assert.equal(statusOf('M04 pianificata'),'Pianificata');
 console.log('PASS D59 conservative CV status');
+
+import {interpret as interpretCv,extractCvRoadmap} from '../adapters/chords-viewer.mjs';
+import fs from 'node:fs';
+const cvProject=JSON.parse(fs.readFileSync(new URL('../projects/chords-viewer.json',import.meta.url)));
+const cvBase=JSON.parse(fs.readFileSync(new URL('../projects/chords-viewer.snapshot.json',import.meta.url)));
+const [statusPath,roadPath,planPath]=cvProject.sources.map(s=>s.path);
+const modern=structuredClone(cvBase);
+modern.docs[statusPath]='## Checkpoint corrente\n- Produzione: v0.8.3, verifica sintetica\n- Fase corrente: transizione a v0.8.4\n## Baseline storica\n- Produzione v0.7.2\n## M03 storico\nM03.8 pianificata';
+modern.docs[roadPath]=modern.docs[roadPath].replace('## Backlog vigente','| M04 Documentazione · completata | esempio |\n| v0.8.3 · accettata | esempio |\n| v0.8.4 Playlist con Set · implementazione autorizzata | esempio |\n| v2.1 Nuova evoluzione | esempio |\n\n## Gerarchia M03 e stato delle sottoattività\n| ID | Attività | Stato | Evidenza |\n|---|---|---|---|\n'+Array.from({length:9},(_,i)=>'| M03.'+(i+1)+' | Attività '+(i+1)+' | Completata | esempio |').join('\n')+'\n\n## Backlog vigente');
+modern.docs[planPath]=modern.docs[planPath].replace('## Preparazione storica','| I09 | Completata |\n\n## Preparazione storica');
+const cv=interpretCv(modern,cvProject);
+assert.equal(cv.release,'v0.8.3');
+assert.equal(cv.phase,'v0.8.4');assert.equal(cv.defaultGroup,'v0.8.4');
+assert.equal(cv.records.get('M04').state,'Completata');
+assert.equal(cv.records.get('v0.8.4').state,'Stato da riconciliare');
+assert.ok(cv.records.has('v2.1')&&cv.milestones.some(m=>m[0]==='v2.1')&&cv.groups['v2.1'].has('v2.1'));
+assert.equal(cv.children.M03.length,9);assert.equal(cv.records.get('M03.9').state,'Completata');
+assert.equal(cv.records.get('M03.8').state,'Completata');
+assert.equal(cv.records.get('I09').state,'Completata');
+assert.ok(cv.children.M02.includes('I09'));assert.ok(cv.records.has('I06.5'));
+for(const id of ['M04','v0.8.3','v0.8.4','v2.1','M03.9','I09']){
+ const p=cv.records.get(id).propertyProvenance.state;
+ assert.equal(p.sources[0].revision,modern.sha);assert.ok(p.sources[0].line>0);
+}
+assert.equal(cv.records.get('I06.5').propertyProvenance.state.validity,'historical');
+assert.equal(cv.propertyProvenance.release.sources[0].line,2);
+assert.equal(cv.propertyProvenance.phase.sources[0].line,3);
+const dup=extractCvRoadmap('## Milestone\n| Tappa | Condizione |\n|---|---|\n| M99 Test · accettata | x |\n| M99 Test · in corso | y |','road.md',sha);
+assert.equal(dup.records.get('M99').state,'Stato da riconciliare');
+assert.equal(dup.records.get('M99').propertyProvenance.state.sources.length,2);
+assert.ok(dup.diagnostics.some(x=>x.code==='CV_DUPLICATE_ID'&&x.line===5));
+console.log('PASS D59 CV document-driven milestones, additional tasks and phase rows, current checkpoint, historical isolation, conflicts and provenance');
