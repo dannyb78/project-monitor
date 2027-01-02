@@ -1,3 +1,4 @@
+(async()=>{
 // D58: external unauthenticated probes against a synthetic-only protected preview.
 const base=process.env.PM_D58_PREVIEW;
 if(!base||!/^https:\/\/[a-z0-9-]+\.vercel\.app$/.test(base))throw Error('Explicit Vercel preview required');
@@ -21,3 +22,5 @@ for(const [method,path] of probes){
  console.log('PASS D58 anonymous gate: '+method+' '+path+' HTTP '+r.status);
 }
 console.log('PASS D58 anonymous protection: all synthetic-preview surfaces denied');
+
+})().catch(error=>{console.error(error);process.exitCode=1;});
