@@ -2,6 +2,7 @@ name: PMDS v0.2 candidate validation
 on:
   pull_request:
     paths:
+      - '.gitattributes'
       - 'core/**'
       - 'adapters/**'
       - 'tests/**'
@@ -26,3 +27,9 @@ jobs:
             if [ "$test" = "tests/pmds-v02.mjs" ]; then continue; fi
             node "$test"
           done
+
+      - name: D58 anonymous deployment-protection probes (synthetic preview)
+        if: github.head_ref == 'pm02.09-d58-online-private'
+        env:
+          PM_D58_PREVIEW: https://project-monitor-k0jf7ldln-dannyb78.vercel.app
+        run: node tests/d58-anonymous-http.cjs

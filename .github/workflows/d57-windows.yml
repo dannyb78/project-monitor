@@ -2,7 +2,7 @@ name: D57 Windows candidate
 on:
   pull_request:
     branches: [main]
-    paths: ['local/**','tests/**','.github/workflows/d57-windows.yml']
+    paths: ['local/**','tests/**','.gitattributes','.github/workflows/d57-windows.yml']
 permissions:
   contents: read
 jobs:
