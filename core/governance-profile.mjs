@@ -42,7 +42,7 @@ export async function acquireCvDocuments({sha,project,read}){
  const statusPath=project.sources.find(s=>s.id==='status')?.path;
  const currentProfile=statusPath&&/^## Checkpoint corrente\s*$/m.test(docs[statusPath]??'');
  if(project.cvGovernance===true&&currentProfile)for(const path of cvSources)await load(path,true);
- return {docs,sourceResults};
+ return {docs,sourceResults,identity:{projectId:project.id,repository:project.repository,branch:project.branch,adapter:project.adapter}};
 }
 export function governanceProfile(d,project,profile,declaredSources=[]){
  const result={decisions:[],mandates:[],faculties:[],diagnostics:[]};
