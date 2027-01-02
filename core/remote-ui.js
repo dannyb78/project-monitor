@@ -1,9 +1,9 @@
 // Remote private access. Credentials and private data are never persisted here.
 async function remoteRequest(path,options={}){
- const r=await fetch(path,{...options,credentials:'same-origin',cache:'no-store',redirect:'error'});
+ let r;try{r=await fetch(path,{...options,credentials:'same-origin',cache:'no-store',redirect:'error'})}catch{throw Error('ACCESS_UNVERIFIED')}
  if(r.status===401||r.status===403)throw Error('ACCESS_REVOKED');
  if(!r.ok)throw Error('Remote HTTP '+r.status);
- return r.json();
+ try{return await r.json()}catch{throw Error('ACCESS_UNVERIFIED')}
 }
 async function discoverPrivateProjects(){
  try{const r=await remoteRequest('/api/remote?op=projects');return r.projects.filter(p=>p.id==='home-assistant'&&p.adapter==='home-assistant').map(p=>({...p,privateLocal:true}))}catch{return []}
@@ -44,7 +44,7 @@ async function mountPrivateProject(p){
    adopt(result.snapshot);
    show('Aggiornato da GitHub · servizio riservato');
   }catch(e){
-   if(e.message==='ACCESS_REVOKED'){expire();return}
+   if(e.message==='ACCESS_REVOKED'||e.message==='ACCESS_UNVERIFIED'){expire();return}
    show(current?'Ultima fotografia valida in questa sessione':'Acquisizione non riuscita','Nessun aggiornamento disponibile');
   }finally{busy=false;if(!ended)$('refresh').disabled=false}
  };
