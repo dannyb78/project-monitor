@@ -1,0 +1,2 @@
+# D40 immutable source fixtures: preserve exact Git blob bytes across operating systems.
+docs/standards/pmds-v0.2/corpus/cases/*.json -text
