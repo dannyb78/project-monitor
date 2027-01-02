@@ -1,3 +1,4 @@
+import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {remoteRequest} from '../remote/handler.mjs';
 const token='only-in-server-environment',sha='a'.repeat(40);
@@ -41,3 +42,16 @@ assert.equal(denied.status,403);
 const broken=await call('POST','/api/remote?op=refresh&id=home-assistant',post,env,async()=>new Response('invalid'));
 assert.equal(broken.status,503);
 console.log('PASS D58 remote: gated routes, configuration, GitHub GET, scope, snapshot, denial and no-store');
+
+const deployed=JSON.parse(readFileSync(new URL('../vercel.json',import.meta.url),'utf8'));
+assert.equal(deployed.functions['api/remote.js'].maxDuration,60);
+assert.match(deployed.ignoreCommand,/VERCEL_GIT_COMMIT_REF/);
+assert.match(deployed.ignoreCommand,/VERCEL_ENV/);
+assert.match(deployed.ignoreCommand,/preview/);
+const entry=deployed.headers.find(x=>x.source==='/remote.html');
+assert(entry);const csp=entry.headers.find(x=>x.key==='Content-Security-Policy')?.value;
+assert(csp?.includes("script-src 'self'"));
+assert(csp?.includes("frame-ancestors 'none'"));
+assert(!csp.includes('unsafe-eval'));
+assert(readFileSync(new URL('../remote.html',import.meta.url),'utf8').includes('core/remote-ui.js'));
+console.log('PASS D58 preview configuration: branch-only preview, CSP, timeout, entry');
