@@ -42,6 +42,16 @@ function validateModel(m){
   for(const [key,r] of semantic.records){
    if(!m.records.has(key)||r.id!==key||!r.dimensions||!fields.every(f=>{const c=r.dimensions[f];return c&&Object.hasOwn(c,'value')&&typeof c.classification==='string'&&Array.isArray(c.sources)&&c.sources.every(s=>s.revision===semantic.revision&&typeof s.path==='string'&&Number.isInteger(s.line)&&s.line>0)}))throw Error('Dimensione semantica D59 non valida');
   }
+  const structure=semantic.structure;
+  if(structure!==undefined){
+   if(structure.version!==1||structure.projectId!==semantic.projectId||structure.revision!==semantic.revision||!(structure.records instanceof Map)||structure.records.size!==m.records.size||!(structure.aggregates instanceof Map)||structure.aggregates.size!==m.records.size)throw Error('Struttura D59 non valida');
+   for(const [key,r] of structure.records){
+    if(!m.records.has(key)||r.id!==key||r.identity?.projectId!==semantic.projectId||r.identity.key!==key||!Array.isArray(r.parents)||!Array.isArray(r.children)||[...r.parents,...r.children].some(id=>!m.records.has(id)))throw Error('Identità strutturale D59 non valida');
+   }
+   for(const a of [structure.total,...structure.aggregates.values()]){
+    if(!Array.isArray(a?.ids)||a.ids.length!==a.total||new Set(a.ids).size!==a.total||a.ids.some(id=>!m.records.has(id)))throw Error('Aggregazione D59 non valida');
+   }
+  }
   if(!['decisions','mandates','faculties','diagnostics'].every(f=>Array.isArray(semantic.governance?.[f]))||!Array.isArray(semantic.scopedPronouncements)||semantic.scopedPronouncements.some(p=>!semantic.records.has(p.subject)))throw Error('Governo D59 non valido');
  }
 

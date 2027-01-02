@@ -1,3 +1,4 @@
+import {structuralModel} from './structural-model.mjs';
 // D59 P03 — read-only additive projection. Never evaluates permission to act.
 export const dimensions=['advancement','authorization','operativity','verification','acceptance','delivery'];
 const unknown=(reason='not_documented',raw=null,sources=[])=>({value:null,classification:'unknown',reason,raw,sources});
@@ -56,7 +57,7 @@ function projectRecord(r,profile,revision){
 }
 // Governance records are independent of activity records. Never synthesize a
 // grant from approved decisions, responsibility, state, tests, commits or PRs.
-export function semanticModel(records,{profile,revision,projectId,governance={},pronouncements=[]}){
+export function semanticModel(records,{profile,revision,projectId,governance={},pronouncements=[],structure={}}){
  const projected=new Map(),decisions=[],faculties=[],mandates=[];
  for(const r of records.values()){
   const entry=projectRecord(r,profile,revision);projected.set(r.id,entry);
@@ -76,5 +77,5 @@ export function semanticModel(records,{profile,revision,projectId,governance={},
   scoped.push({subject:p.subject.key,dimension:p.dimension,scope:p.scope,subjectRevision:p.revision.value,
    outcome:fromField(p.dimension,p.outcome,p.outcome,loc(p.source,revision)),authority:p.authority,date:p.date,id:p.id});
  }
- return {version:1,projectId,revision,records:projected,governance:{decisions:[...decisions,...(governance.decisions??[])],mandates:[...mandates,...(governance.mandates??[])],faculties:[...faculties,...(governance.faculties??[])],diagnostics:governance.diagnostics??[]},scopedPronouncements:scoped};
+ return {version:1,projectId,revision,records:projected,governance:{decisions:[...decisions,...(governance.decisions??[])],mandates:[...mandates,...(governance.mandates??[])],faculties:[...faculties,...(governance.faculties??[])],diagnostics:governance.diagnostics??[]},scopedPronouncements:scoped,structure:structuralModel(records,projected,{...structure,profile,projectId,revision})};
 }

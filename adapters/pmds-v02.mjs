@@ -61,7 +61,7 @@ export function interpret(d,project){
   const issues=Array.isArray(d.issues)?d.issues.slice().sort((a,b)=>b.number-a.number):[];
   const prs=Array.isArray(d.prs)?d.prs.slice().sort((a,b)=>b.number-a.number):[];
   const version=semantic.checkpoint?.['versione applicativa'];
-  return {semantic:semanticModel(records,{profile:'pmds-v02',revision:d.sha,projectId:project.id,governance:{},pronouncements:[...semantic.effectivePronouncements.values()]}),mode:'pmds-v02',records,children,edges,nodes,groups,groupLabels,milestones:milestones.length?milestones:[[current.key]],
+  return {semantic:semanticModel(records,{profile:'pmds-v02',revision:d.sha,projectId:project.id,governance:{},pronouncements:[...semantic.effectivePronouncements.values()],structure:{children,edges,nodes,nativeRecords:semantic.records,relations:semantic.relations,conditions:semantic.conditions,conditionResults:semantic.conditionResults}}),mode:'pmds-v02',records,children,edges,nodes,groups,groupLabels,milestones:milestones.length?milestones:[[current.key]],
     defaultGroup,defaultSelection:current.key,evidence,blockers,issues,prs,priorities:{},
     warnings:semantic.diagnostics.map(x=>x.code+(x.path?' · '+x.path:'')),
     diagnostics:semantic.diagnostics,sourceList:semantic.sources,
