@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
+import {resolve} from 'node:path';
 import vm from 'node:vm';
 import {readPrivateConfig} from '../local/config.mjs';
 import {createPrivateStore} from '../local/private-store.mjs';
@@ -14,7 +15,7 @@ const ctx=vm.createContext({Map,Set});
 vm.runInContext(await readFile(new URL('../core/model.js',import.meta.url),'utf8'),ctx);
 const sha='a'.repeat(40);
 // Only fixed, locally defined diagnostic codes cross the CLI boundary.
-class HAFieldError extends Error {
+export class HAFieldError extends Error {
  constructor(code){super(code);this.code=code}
 }
 function check(code,fn){
@@ -23,11 +24,12 @@ function check(code,fn){
 async function checkAsync(code,fn){
  try{return await fn()}catch{throw new HAFieldError(code)}
 }
-function checkHA(d,p){
+export function checkHA(d,p){
  check('HA-SNAPSHOT-CONTRACT',()=>ctx.validatePrivateSnapshot(d,p));
  const m=check('HA-INTERPRET',()=>ha(d,p));
  check('HA-MODEL-CONTRACT',()=>ctx.validateModel(m,p,d));
  checkHAModel(d,m);
+ return m;
 }
 function checkHAModel(d,m){
  const registers=check('HA-REGISTER-IDENTIFICATION',()=>Object.entries(d.docs).filter(([,v])=>/^\|\s*ID\s*\|\s*ID originali\s*\|/m.test(v)));
@@ -59,6 +61,7 @@ function checkHAModel(d,m){
  check('HA-INVENTORY-ACQUISITION',()=>assert.ok(m.sourceInventory.every(x=>x.acquisition==='acquired')));
  check('HA-INVENTORY-REVISION',()=>assert.ok(m.sourceInventory.every(x=>x.revision===d.sha)));
 }
+if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
 if(process.argv.length>2){
  // Explicit local-only invocation. Never print data, paths, errors, SHA,
  // counts, titles, identities or credentials from the private snapshot.
@@ -182,4 +185,5 @@ if(process.argv.length>2){
  assert.ok(calls.filter(x=>x.includes('/contents/')).length===paths.length);
  console.log('PASS D59 P06 E06 competent seats, legacy isolation, missing/empty/uninterpreted and pinned read-only acquisition');
  console.log('PASS D59 P06 local HA verifier with synthetic data; real HA not asserted');
+}
 }
