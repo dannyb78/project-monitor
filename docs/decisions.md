@@ -121,3 +121,6 @@ Fonte primaria per ratifiche. Le decisioni D01–D04 risultavano approvate nella
 
 
 - D59 (Daniele, 2027-01-01): approvato mandato unitario PM02.07 P01–P06, R02.01–R02.09, T01–T11 e facoltà/esclusioni. Unico fronte D52, presa in carico PM02 pendente. Nessun merge applicativo, distribuzione, modifica PMDS, UI, scrittura esterna o D58. [Mandato](piani/pm02.07-d59.md).
+
+
+- D58 (2027-01-02, Daniele): riapertura circoscritta alla preparazione Vercel senza deployment. Progetto project-monitor, account dannyb78 Hobby, collegato al repository PM, branch main. Vercel Authentication attiva (all_except_custom_domains), nessun dominio configurato; Ignored Build Step `exit 0` e anteprime disabilitate, impostazioni confermate manualmente da Daniele. Zero deployment rilevati prima del consolidamento. Nessuna credenziale privata, implementazione, pubblicazione, spesa o privatizzazione autorizzata. Protezione effettiva da collaudare prima di dati privati. D57 preservata; PM02.07 unico fronte D52; PMDS invariato.
