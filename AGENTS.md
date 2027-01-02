@@ -23,3 +23,6 @@ GPT-6.2 Instant predefinito anche per sviluppo, blocchi verificabili; cambio blo
 D51 riferimento sperimentale; PMDS invariato, sviluppo applicativo e migrazioni sospesi. [PM00.10](docs/piani/pm00.10-d51.md) per adozione. D38/D42/D44/D45/D46/D48/D50 restano fonti storiche delle decisioni e delle facoltà applicabili; questa sintesi non conferisce o revoca facoltà.
 
 - D52: fino a diversa disposizione di Daniele, un solo fronte operativo di sviluppo PM alla volta, per sostenibilità del coordinamento umano. Verificare mandato corrente in STATUS; autonomia entro il mandato invariata.
+
+## Continuità documentale D60
+Nel mandato definire prodotti prescritti e facoltà di produzione, verifica e consolidamento persistente, dirette o mediante percorso autorizzato esplicito. Segnalare tempestivamente impedimenti. Prima di dichiarare conclusa la consegna verificare disponibilità integrale e recuperabilità nelle fonti competenti, revisione pertinente e residui espliciti. Verifica ordinaria del titolare; indipendente solo se prescritta o giustificata dal rischio. Nessun merge implicito, nuovo registro o gate sistematico. Riferimento: [D51 P01/P02](docs/metodo/candidato-d50/01-metodo.md#precisazioni-d60-daniele-2027-01-02).

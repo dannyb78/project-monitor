@@ -124,3 +124,6 @@ Fonte primaria per ratifiche. Le decisioni D01–D04 risultavano approvate nella
 
 
 - D58 (2027-01-02, Daniele): riapertura circoscritta alla preparazione Vercel senza deployment. Progetto project-monitor, account dannyb78 Hobby, collegato al repository PM, branch main. Vercel Authentication attiva (all_except_custom_domains), nessun dominio configurato; Ignored Build Step `exit 0` e anteprime disabilitate, impostazioni confermate manualmente da Daniele. Zero deployment rilevati prima del consolidamento. Nessuna credenziale privata, implementazione, pubblicazione, spesa o privatizzazione autorizzata. Protezione effettiva da collaudare prima di dati privati. D57 preservata; PM02.07 unico fronte D52; PMDS invariato.
+
+
+- D60 (Daniele, 2027-01-02): approvato parere consultivo PM01 sulla segnalazione AC05 #76 (PR #17, baseline 99a9e5dc). Lacuna prescrittiva circoscritta D51, non strutturale; causa locale e perdita definitiva non accertate. Approvate integralmente P01/P02 nel [metodo D51](metodo/candidato-d50/01-metodo.md#precisazioni-d60-daniele-2027-01-02), recepimento nei profili e AGENTS; integrazione documentale autorizzata previa verifica. Nessuna modifica semantica strutturale, PMDS o applicativa, nessuna riapertura D55. Raccordo informativo AC00/HA00, nessuna scrittura esterna. D52 e PM02.07 invariati.

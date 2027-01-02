@@ -13,3 +13,11 @@ Eseguire e decidere autonomamente entro facoltà. Consultare senza assegnare lav
 
 ## Continuità e consultazione
 Fonti competenti univoche per informazione; riferimenti granulari, revisioni e aggiornamenti significativi. Distinguere metodo generale, profilo locale, istruzioni di ruolo e mandato corrente. Alla presa in carico acquisire il contesto necessario; durante prosecuzione riusare quello vigente e consultare delta; alla ripresa verificare variazioni rilevanti e checkpoint; alla successione ricostruire dalle fonti ufficiali senza dipendere dalla chat. Fonti condizionali solo se necessarie. Per successione specialistica verificare mandato, facoltà, risultati e residui con il coordinatore se presente; per successione del governo ricostruire tutte le linee e ottenere validazione dell'autorità competente prima di riprendere le funzioni delegate. Nessun gate artificiale per il titolare individuale. Lacune storiche esplicite; non inventare autorizzazioni.
+
+## Precisazioni D60 (Daniele, 2027-01-02)
+
+**P01 — Adeguatezza delle facoltà (M04).** Le facoltà conferite devono consentire, direttamente o mediante un percorso autorizzato esplicito, la produzione, la verifica e il consolidamento persistente dei risultati prescritti dal mandato. Eventuali impedimenti devono essere rilevati tempestivamente e sottoposti all'autorità competente.
+
+**P02 — Completezza della consegna (M09/M11).** La conclusione della consegna richiede che i prodotti prescritti siano integralmente disponibili e recuperabili nelle fonti competenti, con identificazione della revisione quando pertinente. Eventuali residui devono essere esplicitamente dichiarati e gestiti secondo le facoltà applicabili.
+
+Non è prescritta la conservazione di bozze, conversazioni o ragionamenti; il prodotto prescritto deve essere recuperabile dai soggetti autorizzati. Verifica ordinaria a cura del titolare, indipendente solo se prescritta o giustificata dal rischio. D51 resta sperimentale.
