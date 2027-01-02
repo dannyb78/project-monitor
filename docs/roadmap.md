@@ -64,7 +64,8 @@ Il percorso METODO comprende standard storico v0.5, metodo generale, piloti e sp
 | PM00.11 | Sperimentazione reale e miglioramento | task | planned | METODO | PM03.05 | PM00 | high | not_submitted | [D48](piani/pm00-d48.md) |
 | PM02.06 | Integrazione privata affidabile e acquisizione Issue/PR | task | completed | v0.9 | PM00.10 | PM02 | high | accepted_with_reservations | [D52](piani/pm02.06-d52.md) |
 | PM02.08 | Distribuzione stabile del connettore privato | task | completed | v0.9 | PM02.06 | PM02 | very_high | accepted_with_reservations | [D57](piani/pm02.08-d57.md) |
-| PM03.05 | Dashboard minima coerente con lo standard adottato | task | planned | v0.9 | PM02.07 | PM03 | Non determinabile | not_submitted | [D48](piani/pm00-d48.md) |
+| PM02.09 | Distribuzione online riservata | task | planned | v0.9 | PM02.07 | PM02 | high | not_submitted | [D58](piani/pm02.09-d58.md) |
+| PM03.05 | Dashboard minima coerente con lo standard adottato | task | planned | v0.9 | PM02.09 | PM03 | Non determinabile | not_submitted | [D48](piani/pm00-d48.md) |
 
 ## Condizioni e limiti
 - Priorità alta di PM02.01 coerente con la priorità dell'automonitoraggio; PM02.02 alta secondo mandato PM00/Daniele; non attribuire livelli alle altre attività senza decisione esplicita. Il caso privato non blocca audit e aggregazione generici.
@@ -153,3 +154,6 @@ Sequenza prevalente per le nuove attività: completamento PM00.08; benchmark cir
 
 
 - D59 chiusura (Daniele, 2027-01-02): PM02.07 completata e accettata nel perimetro tecnico verificato con limiti dichiarati (accepted_with_reservations). P01–P06, R02.01–R02.09, T01–T11 positivi; collaudo operativo HA/E06 attestato da Daniele, riserva operativa sciolta, configurazione stabile da adeguare in distribuzione. PR #15 squash 5eb9612940af8ee28ff501cb41d6668e5f14d27d, head 39e83950a26395e48f71fcc56ad4a305aacd6b96, CI 53306185438 e 53306185441 success; 29/29 blob identici, branch eliminato, D60 preservata. Vercel quattro tentativi CANCELED, nessuna pubblicazione. Limiti di rappresentabilità/vigenza, copertura e sicurezza non certificata preservati; UI a PM03.05. Nessuna distribuzione, D58 implementativa o PM03.05 attivata; nessun fronte specialistico attivo. D52 e PMDS invariati. [Checkpoint](https://github.com/dannyb78/project-monitor/blob/39e83950a26395e48f71fcc56ad4a305aacd6b96/docs/piani/pm02.07-d59-checkpoint.md).
+
+
+- D58 attivazione (Daniele, 2027-01-02): approvato mandato unitario PM02.09 P01–P06, T01–T10, unico fronte D52; presa in carico pendente. Sequenza PM02.09 → PM03.05 → validazione integrata v0.9 → PM00.11. Deployment di collaudo esclusivamente protetti previa verifica sicurezza; nessun merge applicativo, pubblicazione definitiva, privatizzazione, spesa, modifica PMDS, scrittura esterna o attivazione PM03.05. D57 preservata. [Mandato](https://github.com/dannyb78/project-monitor/blob/main/docs/piani/pm02.09-d58.md).
