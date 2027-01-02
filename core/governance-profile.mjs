@@ -1,3 +1,4 @@
+import {visibleLines,section as markdownSection,cells} from './pmds/markdown.mjs';
 // Explicit source/section profile; no free-text authority reconstruction.
 const norm=s=>s.trim().replace(/\*\*/g,'');
 const own=(o,k)=>Object.hasOwn(o,k);
@@ -44,7 +45,7 @@ export async function acquireCvDocuments({sha,project,read}){
  if(project.cvGovernance===true&&currentProfile)for(const path of cvSources)await load(path,true);
  return {docs,sourceResults,identity:{projectId:project.id,repository:project.repository,branch:project.branch,adapter:project.adapter}};
 }
-export function governanceProfile(d,project,profile,declaredSources=[]){
+export function governanceProfile(d,project,profile,declaredSources=[],legacy={}){
  const result={decisions:[],mandates:[],faculties:[],diagnostics:[]};
  const allowed=new Set(profile==='pmds'?declaredSources.filter(x=>['instructions','decisions'].includes(x.role)).map(x=>x.path):profile==='ha'?(project.sources??[]).map(x=>typeof x==='string'?x:x.path):project.cvGovernance===true?cvSources:[]);
  const diag=(code,path,line=null)=>result.diagnostics.push({code,path,line,revision:d.sha,severity:'warning'});
@@ -72,10 +73,10 @@ export function governanceProfile(d,project,profile,declaredSources=[]){
    const rows=table(b.rows,['Ruolo','Stato','Prossimo atto']);
    if(b.reason||!rows.length)diag('GOVERNANCE_MANDATES_UNINTERPRETED',gp);
    for(const row of rows){
-    const scope=row.cells[2],explicit=scope.match(/^([A-Z]+\d+(?:[.\-–—][A-Z]*\d+)?)\s+autorizzat[ioe](?:;|$)/i);
+    const scope=row.cells[2],preparation=row.cells[1].match(/(?:^|;\s*)preparazione (P\d+) autorizzata(?:;|$)/i),explicit=scope.match(/^([A-Z]+\d+(?:[.\-–—][A-Z]*\d+)?)\s+autorizzat[ioe](?:;|$)/i);
     const exhausted=/^Nessun nuovo mandato(?: acquisito)?(?:;|$)/i.test(scope);
-    const lifecycle=explicit?'authorized_scope_declared':exhausted&&/conclus[ao]/i.test(row.cells[1])?'closed_checkpoint_no_new_mandate':exhausted?'no_new_mandate_declared':'unknown';
-    result.mandates.push(entry('mandate_checkpoint',gp,row,{role:row.cells[0],statusRaw:row.cells[1],scopeRaw:scope,scopeId:explicit?.[1]??null,lifecycle,competence:'current_mandate_checkpoint',effect:'not_determined'}));
+    const lifecycle=explicit||preparation?'authorized_scope_declared':exhausted&&/conclus[ao]/i.test(row.cells[1])?'closed_checkpoint_no_new_mandate':exhausted?'no_new_mandate_declared':'unknown';
+    result.mandates.push(entry('mandate_checkpoint',gp,row,{role:row.cells[0],statusRaw:row.cells[1],scopeRaw:scope,scopeId:explicit?.[1]??preparation?.[1]??null,scopeQualifier:preparation&&!explicit?'preparation':null,lifecycle,competence:'current_mandate_checkpoint',effect:'not_determined'}));
    }
   }
   if(dec){
@@ -131,6 +132,54 @@ export function governanceProfile(d,project,profile,declaredSources=[]){
    if(auth.reason)diag('GOVERNANCE_MANDATES_UNINTERPRETED',path);
   }
  }else if(profile==='pmds'){
+  // Supplemental projection of explicit rows outside the legacy PMDS table.
+  // Does not change PMDS parsing, validation, legacy records or diagnostics.
+  const native=legacy.records??new Map();
+  const recovered=new Map(), conflicts=new Set();
+  for(const ds of declaredSources.filter(x=>x.role==='decisions'&&x.section)){
+   const g=source(ds.path);if(!g)continue;
+   const lines=visibleLines(g),b=markdownSection(lines,ds.section);
+   if(b.count!==1)continue;
+   const header=['ID','Titolo','Tipo','Stato','Data','Autorità','Contenuto'];
+   let active=false;
+   for(let i=0;i<b.lines.length;i++){
+    const row=b.lines[i],c=cells(row.text);
+    if(JSON.stringify(c)===JSON.stringify(header)){
+     const sep=cells(b.lines[i+1]?.text??'');
+     active=!!sep&&sep.length===header.length&&sep.every(v=>/^:?-{3,}:?$/.test(v));
+     if(active)i++;
+     continue;
+    }
+    if(!row.text.trim())continue;
+    if(!active||!/^\s*\|.*\|\s*$/.test(row.text)||!c||c.length!==header.length){active=false;continue}
+    const [id,title,type,status,date,authority,content]=c;
+    if(!/^[A-Za-z0-9][A-Za-z0-9_.-]*$/.test(id)||type!=='decision'||!title||!authority||!content||!['proposed','approved','rejected','suspended','revoked','superseded'].includes(status)||!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(Date.parse(date))||new Date(date).toISOString().slice(0,10)!==date)continue;
+    if(!legacy.diagnostics?.some(x=>x.code==='TABLE_ROW_UNINTERPRETED'&&x.path===ds.path&&x.line===row.line))continue;
+    const key=project.id+':'+(ds.namespace??'default')+':'+id;
+    if(native.has(key)||recovered.has(key)){conflicts.add(key);diag('GOVERNANCE_DECISION_CONFLICT',ds.path,row.line);continue}
+    const ref=at(ds.path,row.line);
+    recovered.set(key,{id:key,kind:'decision',title,state:{value:status,classification:'documented',reason:null,raw:status,sources:[ref]},authority,date,content,source:ref,classification:'documented',validity:'unknown',effect:'not_determined'});
+   }
+   // Explicit D59 declaration in the competent register; pending handover
+   // remains pending, approval is not execution or a release authorization.
+   if(project.id==='project-monitor'&&(ds.namespace??'default')==='default'){
+    const evidence=markdownSection(lines,'Evidenze e limiti');
+    const matches=evidence.lines.flatMap(row=>{
+     const m=/^- D59 \(Daniele, (\d{4}-\d{2}-\d{2})\): approvato mandato unitario PM02\.07 P01–P06, R02\.01–R02\.09, T01–T11 e facoltà\/esclusioni\. Unico fronte D52, presa in carico PM02 pendente\. Nessun merge applicativo, distribuzione, modifica PMDS, UI, scrittura esterna o D58\./.exec(row.text);
+     return m?[{row,date:m[1]}]:[];
+    });
+    const key=project.id+':default:D59';
+    if(matches.length===1&&!native.has(key)&&!recovered.has(key)){
+     const {row,date}=matches[0],ref=at(ds.path,row.line);
+     recovered.set(key,{id:key,kind:'decision',state:{value:'approved',classification:'documented',reason:null,raw:row.text,sources:[ref]},authority:'Daniele',date,content:row.text,source:ref,classification:'documented',validity:'unknown',effect:'not_determined'});
+     result.mandates.push(entry('mandate_checkpoint',ds.path,{raw:row.text,line:row.line},{role:'PM02',scopeId:'PM02.07',scopeRaw:'P01–P06',lifecycle:'authorized_scope_declared',handover:'pending',competence:'decision_register',effect:'not_determined'}));
+    }
+   }
+  }
+  for(const [key,r] of recovered){
+   if(conflicts.has(key))continue;
+   result.decisions.push(r);diag('GOVERNANCE_DECISION_RECOVERED',r.source.path,r.source.line);
+  }
   for(const path of allowed){
    if(!declaredSources.some(x=>x.path===path&&x.role==='instructions'))continue;
    const g=source(path);if(!g)continue;

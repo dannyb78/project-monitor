@@ -44,7 +44,8 @@ function projectRecord(r,profile,revision){
   if(p&&p.validity!=='historical'&&p.classification!=='unknown'){
    if(Object.hasOwn(cvAdv,r.state))out.advancement=fromField('advancement',cvAdv[r.state],p.raw,s,'derived');
    if(Object.hasOwn(cvAcc,r.state))out.acceptance=fromField('acceptance',cvAcc[r.state],p.raw,s,'derived');
-  }else if(p?.reason==='conflict')out.advancement=unknown('conflict',p.raw,s);
+   if(out.advancement.value===null&&p.raw!=null)out.advancement=unknown(Object.hasOwn(cvAcc,r.state)?'dimension_not_documented':'not_interpreted',p.raw,s);
+  }else if(p?.raw!=null)out.advancement=unknown(p.reason??'not_interpreted',p.raw,s);
   // Current authorization declaration is independent from legacy state unknown.
   if(p?.competence==='roadmap_status'&&p.reason!=='conflict'&&/·\s*implementazione autorizzata\s*$/i.test(p.raw??''))
    out.authorization=fromField('authorization','granted',p.raw,s,'derived');
