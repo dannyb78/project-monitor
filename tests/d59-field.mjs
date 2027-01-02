@@ -11,51 +11,67 @@ const root=fileURLToPath(new URL('../',import.meta.url));
 const ctx=vm.createContext({Map,Set});
 vm.runInContext(await readFile(new URL('../core/model.js',import.meta.url),'utf8'),ctx);
 const sha='a'.repeat(40);
+// Only fixed, locally defined diagnostic codes cross the CLI boundary.
+class HAFieldError extends Error {
+ constructor(code){super(code);this.code=code}
+}
+function check(code,fn){
+ try{return fn()}catch{throw new HAFieldError(code)}
+}
+async function checkAsync(code,fn){
+ try{return await fn()}catch{throw new HAFieldError(code)}
+}
 function checkHA(d,p){
- ctx.validatePrivateSnapshot(d,p);
- const m=ha(d,p);
- ctx.validateModel(m,p,d);
- const registers=Object.entries(d.docs).filter(([,v])=>/^\|\s*ID\s*\|\s*ID originali\s*\|/m.test(v));
- assert.equal(registers.length,1);
+ check('HA-SNAPSHOT-CONTRACT',()=>ctx.validatePrivateSnapshot(d,p));
+ const m=check('HA-INTERPRET',()=>ha(d,p));
+ check('HA-MODEL-CONTRACT',()=>ctx.validateModel(m,p,d));
+ checkHAModel(d,m);
+}
+function checkHAModel(d,m){
+ const registers=check('HA-REGISTER-IDENTIFICATION',()=>Object.entries(d.docs).filter(([,v])=>/^\|\s*ID\s*\|\s*ID originali\s*\|/m.test(v)));
+ check('HA-REGISTER-UNIQUE',()=>assert.equal(registers.length,1));
  // Independent identity census of the register, including orphan rows.
  const expected=[];let inPhase=false;
  for(const line of registers[0][1].split(/\r?\n/)){
   if(/^#{1,2}\s/.test(line))inPhase=/^##\s+(?:Fase\s+\d+\s*[—–-]|Accantonate\s*$)/.test(line);
   const x=inPhase&&/^\s*\|\s*((?:B|M)\d+)\s*\|/.exec(line);if(x)expected.push(x[1]);
  }
- const tasks=[...m.records.values()].filter(r=>r.type==='task'&&!r.referenceOnly);
- assert.ok(expected.length);
- assert.equal(new Set(expected).size,expected.length);
- assert.deepEqual(tasks.map(r=>r.displayId).sort(),expected.sort());
+ const tasks=check('HA-TASKS-EXTRACT',()=>[...m.records.values()].filter(r=>r.type==='task'&&!r.referenceOnly));
+ check('HA-REGISTER-NONEMPTY',()=>assert.ok(expected.length));
+ check('HA-REGISTER-ID-UNIQUE',()=>assert.equal(new Set(expected).size,expected.length));
+ check('HA-TASK-COVERAGE',()=>assert.deepEqual(tasks.map(r=>r.displayId).sort(),expected.sort()));
  const s=m.semantic,st=s.structure;
- assert.equal(st.total.total,tasks.length-st.total.excluded.length);
- assert.ok(st.total.ids.every(id=>!m.records.get(id).referenceOnly));
- assert.equal(st.total.ids.length,new Set(st.total.ids).size);
- assert.ok(!m.diagnostics.some(x=>['uninterpreted_register_row','dependency_cycle'].includes(x.code)));
- assert.ok(!st.diagnostics.length);
- assert.ok(s.governance.decisions.length&&s.governance.mandates.length&&s.governance.faculties.length);
- assert.ok(s.governance.mandates.every(x=>x.effect==='not_determined'));
- assert.ok(tasks.every(r=>dimensions.every(k=>Object.hasOwn(s.records.get(r.id).dimensions[k],'value'))));
- assert.ok(m.sourceInventory.every(x=>x.acquisition==='acquired'&&x.revision===d.sha));
+ check('HA-AGGREGATE-TOTAL',()=>assert.equal(st.total.total,tasks.length-st.total.excluded.length));
+ check('HA-AGGREGATE-REFERENCES',()=>assert.ok(st.total.ids.every(id=>!m.records.get(id).referenceOnly)));
+ check('HA-AGGREGATE-ID-UNIQUE',()=>assert.equal(st.total.ids.length,new Set(st.total.ids).size));
+ check('HA-REGISTER-ROW-UNINTERPRETED',()=>assert.ok(!m.diagnostics.some(x=>x.code==='uninterpreted_register_row')));
+ check('HA-DEPENDENCY-CYCLE',()=>assert.ok(!m.diagnostics.some(x=>x.code==='dependency_cycle')));
+ check('HA-STRUCTURE-DIAGNOSTICS',()=>assert.ok(!st.diagnostics.length));
+ check('HA-GOVERNANCE-DECISIONS',()=>assert.ok(s.governance.decisions.length));
+ check('HA-GOVERNANCE-MANDATES',()=>assert.ok(s.governance.mandates.length));
+ check('HA-GOVERNANCE-FACULTIES',()=>assert.ok(s.governance.faculties.length));
+ check('HA-GOVERNANCE-EFFECT',()=>assert.ok(s.governance.mandates.every(x=>x.effect==='not_determined')));
+ check('HA-DIMENSIONS',()=>assert.ok(tasks.every(r=>dimensions.every(k=>Object.hasOwn(s.records.get(r.id).dimensions[k],'value')))));
+ check('HA-INVENTORY-ACQUISITION',()=>assert.ok(m.sourceInventory.every(x=>x.acquisition==='acquired')));
+ check('HA-INVENTORY-REVISION',()=>assert.ok(m.sourceInventory.every(x=>x.revision===d.sha)));
 }
 if(process.argv.length>2){
  // Explicit local-only invocation. Never print data, paths, errors, SHA,
  // counts, titles, identities or credentials from the private snapshot.
- let stage='HA-CONFIG';
  try{
-  assert.equal(process.argv.length,4);assert.equal(process.argv[2],'--private-config');
-  const cfg=await readPrivateConfig({publicRoot:root,configPath:process.argv[3]});
-  const p=cfg.projects.find(x=>x.projectId==='home-assistant');assert.ok(p);
-  stage='HA-SNAPSHOT';
+  check('HA-ARGUMENT-COUNT',()=>assert.equal(process.argv.length,4));
+  check('HA-ARGUMENT-OPTION',()=>assert.equal(process.argv[2],'--private-config'));
+  const cfg=await checkAsync('HA-CONFIG',()=>readPrivateConfig({publicRoot:root,configPath:process.argv[3]}));
+  const p=check('HA-CONFIG-PROJECT',()=>{const p=cfg.projects.find(x=>x.projectId==='home-assistant');assert.ok(p);return p});
   const identity={projectId:p.projectId,repository:p.repository,branch:p.branch};
-  const store=await createPrivateStore({publicRoot:root,privateRoot:cfg.privateRoot,identity,sources:p.sources});
-  const d=await store.load();assert.ok(d);
-  stage='HA-FRESHNESS';
-  const age=Date.now()-Date.parse(d.at);assert.ok(age>=0&&age<=15*60*1000);
-  stage='HA-MODEL-COVERAGE-GOVERNANCE';
+  const store=await checkAsync('HA-SNAPSHOT-STORE',()=>createPrivateStore({publicRoot:root,privateRoot:cfg.privateRoot,identity,sources:p.sources}));
+  const d=await checkAsync('HA-SNAPSHOT-LOAD',()=>store.load());
+  check('HA-SNAPSHOT-PRESENT',()=>assert.ok(d));
+  const age=Date.now()-Date.parse(d.at);
+  check('HA-FRESHNESS',()=>assert.ok(age>=0&&age<=15*60*1000));
   checkHA(d,{id:p.projectId,repository:p.repository,branch:p.branch,adapter:'home-assistant',sources:p.sources.map(path=>({path}))});
   console.log('PASS D59 T10 HA local snapshot: identity, freshness, coverage, model, governance, aggregation');
- }catch{console.log('FAIL D59 T10 '+stage);process.exitCode=1}
+ }catch(e){console.log('FAIL D59 T10 '+(e instanceof HAFieldError?e.code:'HA-UNEXPECTED'));process.exitCode=1}
 }else{
  const path='decisions.md',p={id:'synthetic'},ds=[{path,role:'decisions',namespace:'default',section:'Record decisioni'}];
  const header='| ID | Titolo | Tipo | Stato | Data | Autorità | Contenuto |';
@@ -80,5 +96,27 @@ if(process.argv.length>2){
  const hd={sha,at,documentsAt:at,schemaVersion:1,kind:'private-documents',identity:{projectId:id,repository:hp.repository,branch:hp.branch},docs,sourceResults:Object.fromEntries(Object.keys(docs).map(path=>[path,{status:'acquired',revision:sha}])),availability:{issues:'not_acquired',prs:'not_acquired'}};
  checkHA(hd,hp);
  assert.throws(()=>checkHA({...hd,docs:{...docs,'register.md':docs['register.md']+'\n\n| M02 | A02 | Orphan | X01 | alta | - | - | - | - | - | completata | - | - |'}},hp));
+ const faults=[
+  ['HA-TASK-COVERAGE',m=>{[...m.records.values()].find(r=>r.type==='task').displayId='M99'}],
+  ['HA-AGGREGATE-TOTAL',m=>{m.semantic.structure.total.total++}],
+  ['HA-AGGREGATE-REFERENCES',m=>{const r=[...m.records.values()].find(r=>r.type!=='task');r.referenceOnly=true;m.semantic.structure.total.ids[0]=r.id}],
+  ['HA-AGGREGATE-ID-UNIQUE',m=>{m.semantic.structure.total.ids.push(m.semantic.structure.total.ids[0])}],
+  ['HA-REGISTER-ROW-UNINTERPRETED',m=>{m.diagnostics.push({code:'uninterpreted_register_row'})}],
+  ['HA-DEPENDENCY-CYCLE',m=>{m.diagnostics.push({code:'dependency_cycle'})}],
+  ['HA-STRUCTURE-DIAGNOSTICS',m=>{m.semantic.structure.diagnostics.push({code:'synthetic'})}],
+  ['HA-GOVERNANCE-DECISIONS',m=>{m.semantic.governance.decisions=[]}],
+  ['HA-GOVERNANCE-MANDATES',m=>{m.semantic.governance.mandates=[]}],
+  ['HA-GOVERNANCE-FACULTIES',m=>{m.semantic.governance.faculties=[]}],
+  ['HA-GOVERNANCE-EFFECT',m=>{m.semantic.governance.mandates[0].effect='synthetic'}],
+  ['HA-DIMENSIONS',m=>{delete m.semantic.records.get(m.semantic.structure.total.ids[0]).dimensions.advancement.value}],
+  ['HA-INVENTORY-ACQUISITION',m=>{m.sourceInventory[0].acquisition='missing'}],
+  ['HA-INVENTORY-REVISION',m=>{m.sourceInventory[0].revision='b'.repeat(40)}]
+ ];
+ for(const [code,mutate] of faults){
+  const m=ha(hd,hp);mutate(m);
+  assert.throws(()=>checkHAModel(hd,m),e=>e instanceof HAFieldError&&e.code===code&&e.message===code);
+ }
+ assert.throws(()=>check('HA-SYNTHETIC',()=>{throw Error('private synthetic marker')}),e=>e.message==='HA-SYNTHETIC'&&e.code==='HA-SYNTHETIC'&&!e.cause);
+ console.log('PASS D59 P06 HA granular diagnostic codes and redaction');
  console.log('PASS D59 P06 local HA verifier with synthetic data; real HA not asserted');
 }
