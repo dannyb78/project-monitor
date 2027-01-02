@@ -44,6 +44,7 @@ export async function remoteRequest({method,url,headers={},env={},fetcher=global
   const identity={projectId:p.projectId,repository:p.repository,branch:p.branch};
   const reader=createPrivateReader({...identity,sources:p.sources,token:cfg.token,fetcher:budget});
   const snapshot=await createPrivateAcquirer({...identity,sources:p.sources,reader})();
+  if(Object.values(snapshot.docs).reduce((n,s)=>n+Buffer.byteLength(s,'utf8'),0)>2*1024*1024||snapshot.issues?.length>500||snapshot.prs?.length>500)throw Error('Resource limit');
   const meta={id:p.projectId,repository:p.repository,branch:p.branch,sources:p.sources.map(path=>({path})),adapter:'home-assistant'};
   const model=interpret(snapshot,meta);
   if(model.semantic?.projectId!==meta.id||model.semantic?.revision!==snapshot.sha||model.semantic?.structure?.projectId!==meta.id||model.semantic?.structure?.revision!==snapshot.sha||!model.records.has(model.defaultSelection)||!model.activitySummary.total||model.edges.some(e=>!model.records.has(e[0])||!model.records.has(e[1]))||model.diagnostics.some(x=>x.code==='dependency_cycle'))throw Error('Validation');
