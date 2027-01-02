@@ -5,7 +5,7 @@ import * as pmds from '../adapters/pmds.mjs';
 import * as cv from '../adapters/chords-viewer.mjs';
 const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const json=p=>JSON.parse(read(p));
-const cases=[['chords-viewer',cv,3],['project-monitor',pmds,6]];
+const cases=[['chords-viewer',cv,5],['project-monitor',pmds,6]];
 const mem=new Map(),calls=[];
 let now=Date.parse('2026-12-29T12:00:00Z'),fail=false;
 class Clock extends Date{static now(){return now}}

@@ -1,3 +1,5 @@
+import {semanticModel} from '../core/semantic-model.mjs';
+import {governanceProfile} from '../core/governance-profile.mjs';
 import {sourceInventory,propertyClaim} from '../core/source-inventory.mjs';
 // One configurable adapter for every public PMDS project. The parser and
 // acquisition modules remain independent of DOM and presentation.
@@ -48,7 +50,7 @@ export function interpret(d,project){
  const checkpoint=result.checkpoint.map(c=>({date:c.date,next:c.next,fields:c.fields,source:c.source}));
  const checkpointVersion=checkpoint.map(c=>c.fields['versione applicativa']).find(Boolean);
  const issues=d.issues.slice().sort((a,b)=>b.number-a.number),prs=d.prs.slice().sort((a,b)=>b.number-a.number);
- return {sourceInventory:sourceInventory(d,project),mode:'pmds',records,children,edges,nodes,groups,groupLabels,milestones:milestoneRoots.length?milestoneRoots:[[defaultSelection]],defaultGroup,defaultSelection,
+ return {semantic:semanticModel(records,{profile:'pmds',revision:d.sha,projectId:project.id,governance:governanceProfile(d,project,'pmds',result.sources)}),sourceInventory:sourceInventory(d,project),mode:'pmds',records,children,edges,nodes,groups,groupLabels,milestones:milestoneRoots.length?milestoneRoots:[[defaultSelection]],defaultGroup,defaultSelection,
   evidence,blockers,issues,prs,priorities:{},warnings:result.diagnostics.map(x=>[x.code,x.path,x.line,x.record].filter(Boolean).join(' · ')),diagnostics:result.diagnostics,
   release:checkpointVersion??'Non rilevata',releaseLabel:checkpointVersion?'Versione applicativa documentata':'Release documentata',
   phase:active.length?active.map(label).join(', '):'Nessuna in corso documentata',checkpoint,sourceList:result.sources,aggregations,aggregation:result.aggregation};

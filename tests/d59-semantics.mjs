@@ -1,0 +1,90 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {semanticModel,dimensions} from '../core/semantic-model.mjs';
+import {governanceProfile,acquireCvDocuments} from '../core/governance-profile.mjs';
+import {interpret as cv} from '../adapters/chords-viewer.mjs';
+import {interpret as ha} from '../adapters/home-assistant.mjs';
+import {interpret as pm} from '../adapters/pmds.mjs';
+const sha='a'.repeat(40),at='2027-01-02T00:00:00Z';
+const read=p=>JSON.parse(fs.readFileSync(new URL('../'+p,import.meta.url)));
+const source={path:'road.md',line:9,revision:sha};
+const activity={id:'p:default:A',type:'task',status:'completed',raw:{status:'completed',assigned_to:'P01'},source,dimensions:{acceptance:{value:'rejected',raw:'rejected'},authorization:{value:'revoked',raw:'revoked'},delivery:{value:'integrated',raw:'integrated'},operativity:{value:'blocked',raw:'blocked'}}};
+const decision={id:'p:default:D1',type:'decision',status:'approved',raw:{status:'approved',authority:'Owner',date:'2027-01-01',content:'Synthetic decision'},source,dimensions:{}};
+const records=new Map([[activity.id,activity],[decision.id,decision]]);
+const semantic=semanticModel(records,{profile:'pmds',revision:sha,projectId:'p'});
+const d=semantic.records.get(activity.id).dimensions;
+assert.deepEqual(Object.keys(d),dimensions);
+assert.deepEqual(dimensions.map(k=>d[k].value),['completed','revoked','blocked',null,'rejected','integrated']);
+assert.equal(d.verification.reason,'not_documented');
+assert.equal(semantic.records.get(decision.id).dimensions.authorization.value,null);
+assert.equal(semantic.governance.decisions[0].state.value,'approved');
+assert.equal(semantic.governance.faculties[0].lifecycle,'revoked_declared');
+assert.equal(semantic.governance.faculties[0].effect,'not_determined');
+assert.equal(semantic.governance.mandates.length,0);
+assert.deepEqual(activity.dimensions.authorization,{value:'revoked',raw:'revoked'});
+const stale=semanticModel(records,{profile:'pmds',revision:'b'.repeat(40),projectId:'p'});
+assert.equal(stale.records.get(activity.id).dimensions.authorization.value,null);
+const scoped=semanticModel(records,{profile:'pmds-v02',revision:sha,projectId:'p',pronouncements:[
+ {id:'P1',subject:{resolved:true,key:activity.id},source,dimension:'verification',scope:'candidate',revision:{value:'r1'},outcome:'passed',authority:'Owner',date:'2027-01-01'},
+ {id:'P2',subject:{resolved:true,key:activity.id},source,dimension:'authorization',scope:'publish',revision:{value:'r2'},outcome:'granted',authority:'Owner',date:'2027-01-01'},
+ {id:'foreign',subject:{resolved:true,key:'other:default:A'},source,dimension:'authorization',scope:'publish',revision:{value:'r2'},outcome:'granted'}
+]});
+assert.equal(scoped.scopedPronouncements.length,2);
+assert.equal(scoped.scopedPronouncements[0].outcome.value,'passed');
+assert.equal(scoped.scopedPronouncements[1].subjectRevision,'r2');
+assert.equal(scoped.records.get(activity.id).dimensions.authorization.value,'revoked');
+console.log('PASS D59 T03 independent dimensions, raw, revision and scoped pronouncements');
+
+const cvp=read('projects/chords-viewer.json'),cvd=structuredClone(read(cvp.snapshot));
+const g='docs/25_governo.md',dec='docs/05_decisions.md';
+cvd.docs[g]='## Ruoli e facoltà\nRead-only by default.\n## Mandati e checkpoint vigenti\n| Ruolo | Stato | Prossimo atto |\n|---|---|---|\n| A02 | D90 progetto | P01–P06 autorizzati; avvio dopo verifica |\n| A03 | D91 conclusa | Nessun nuovo mandato acquisito |\n## Mandati e checkpoint storici\n| Ruolo | Stato | Prossimo atto |\n|---|---|---|\n| A99 | old | P07 autorizzati |';
+cvd.docs[dec]='# Decisioni\n## D90 · Esempio\nDecisione da valutare.\n## D91 · Esempio\nApprovazione storica.';
+cvd.sourceResults=Object.fromEntries(Object.keys(cvd.docs).map(p=>[p,{status:'acquired',revision:cvd.sha}]));
+cvd.docs[cvp.sources[1].path]=cvd.docs[cvp.sources[1].path].replace('## Backlog vigente','| v8.4 Test · implementazione autorizzata | x |\n\n## Backlog vigente');
+const cm=cv(cvd,cvp);
+assert.equal(cm.semantic.records.get('v8.4').dimensions.authorization.value,'granted');
+assert.equal(cm.semantic.records.get('v8.4').dimensions.advancement.value,null);
+assert.equal(cm.semantic.governance.mandates.length,2);
+assert.equal(cm.semantic.governance.mandates[0].scopeId,'P01–P06');
+assert.equal(cm.semantic.governance.mandates[0].lifecycle,'authorized_scope_declared');
+assert.equal(cm.semantic.governance.mandates[1].lifecycle,'closed_checkpoint_no_new_mandate');
+assert.ok(cm.semantic.governance.mandates.every(m=>m.effect==='not_determined'));
+assert.equal(cm.semantic.governance.decisions[0].state.value,null);
+assert.ok(cm.semantic.governance.decisions[0].declarations[0].raw.includes('Decisione da valutare.'));
+assert.equal(cm.semantic.governance.decisions[0].source.revision,cvd.sha);
+const invalid=structuredClone(cvd);invalid.sourceResults[g].revision=sha;
+assert.equal(cv(invalid,cvp).semantic.governance.mandates.length,0);
+assert.ok(cv(invalid,cvp).semantic.governance.diagnostics.some(x=>x.code==='GOVERNANCE_SOURCE_UNVERIFIED'));
+const acq=await acquireCvDocuments({sha,project:cvp,read:async path=>{if(path===g)throw Object.assign(Error('404'),{status:404});return 'synthetic'}});
+assert.deepEqual(acq.sourceResults[g],{revision:sha,status:'missing'});
+assert.equal(acq.sourceResults[dec].status,'acquired');
+await assert.rejects(acquireCvDocuments({sha,project:cvp,read:async path=>{if(path===g)throw Object.assign(Error('403'),{status:403});return 'synthetic'}}),/403/);
+console.log('PASS D59 T04 CV current scope, closed checkpoint, historical isolation, optional source acquisition and revision');
+
+const header='| ID | ID originali | Intervento | Responsabile | Priorità | Beneficio | Rischio | Impegno | Tipo | Nuovo HW | Stato | Dipendenze | Accettazione / note |';
+const hp={id:'private-synthetic',repository:'example/private',sources:[{path:'knowledge/09_roadmap_master.md'},{path:'register.md'}]};
+const hpath=hp.sources[0].path;
+const hd={sha,at,docs:{'register.md':['## Fase 1 — Prova',header,'| M01 | A01 | Test | X01 | alta | - | - | - | - | - | completata | - | test passato, non accettata |'].join('\n'),[hpath]:'### Facoltà vigenti e ricostruibilità — D46\n**Permanenti per ruolo, non autorizzazioni di scrittura:** lettura.\n## Decisioni consolidate (registro Master)\n| ID | Decisione |\n|---|---|\n| DEC-001 | Fonte sintetica |\n## Baseline autorizzativa D47 — decisione\nDalla decisione sono confermate le facoltà permanenti: consultazione.\nSola analisi.\n### Accettazione conclusiva D47\nDaniele approva la chiusura del mandato.'},availability:{issues:'not_acquired',prs:'not_acquired'}};
+const hm=ha(hd,hp);
+const h=hm.semantic.records.get('private-synthetic:intervention:M01').dimensions;
+assert.equal(h.advancement.value,'completed');assert.equal(h.acceptance.value,null);assert.equal(h.verification.value,null);assert.equal(h.authorization.value,null);
+assert.equal(h.acceptance.raw,'test passato, non accettata');
+assert.equal(hm.semantic.governance.decisions[0].state.value,null);
+assert.ok(hm.semantic.governance.faculties.some(x=>x.lifecycle==='permanent_rule_declared'));
+assert.ok(hm.semantic.governance.mandates.some(x=>x.lifecycle==='closure_declared'));
+assert.equal(governanceProfile(hd,{...hp,sources:[]},'ha').decisions.length,0);
+assert.equal(cm.semantic.governance.decisions.some(x=>x.id.startsWith('private-synthetic:')),false);
+const pmp=read('projects/project-monitor.json'),pmd=read(pmp.snapshot),pmm=pm(pmd,pmp);
+assert.ok(pmm.semantic.governance.decisions.length>0);
+assert.equal(pmm.semantic.records.size,pmm.records.size);
+assert.ok([...pmm.semantic.records.values()].every(r=>Object.keys(r.dimensions).length===6));
+console.log('PASS D59 T03/T04 HA and PMDS local profile, no cross-project disclosure');
+import {readStatic} from '../local/static.mjs';
+import {fileURLToPath} from 'node:url';
+const root=fileURLToPath(new URL('../',import.meta.url));
+for(const path of ['/core/semantic-model.mjs','/core/governance-profile.mjs','/core/source-inventory.mjs']){
+ assert.ok(await readStatic(root,path),path);
+}
+assert.equal(await readStatic(root,'/docs/25_governo.md'),null);
+assert.equal(await readStatic(root,'/local/private-store.mjs'),null);
+console.log('PASS D59 local service serves only explicit public engine assets');

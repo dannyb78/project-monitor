@@ -1,3 +1,6 @@
+import {semanticModel} from '../core/semantic-model.mjs';
+import {governanceProfile,acquireCvDocuments} from '../core/governance-profile.mjs';
+export {acquireCvDocuments as acquireDocuments};
 export function cvRowCoverage(text,path,revision,knownIds){
  const lines=text.split(/\r?\n/),known=new Set(knownIds),diagnostics=[];
  for(let i=0;i<lines.length;i++){
@@ -233,5 +236,5 @@ const groups={M03:m03Ids,M02:historicalIds};
  const diagnostics=[...extracted.diagnostics,...taskDiagnostics,...phaseDiagnostics,...(releaseClaim.reason?[{code:'CV_RELEASE_'+(releaseClaim.reason==='conflict'?'CONFLICT':'UNINTERPRETED'),path:paths[0],line:releaseClaim.sources[0]?.line??null,revision:d.sha}]:[]),...cvRowCoverage(rp,paths[1],d.sha,records.keys()),...cvRowCoverage(mp,paths[2],d.sha,records.keys())];
 
  warnings.push(...diagnostics.map(x=>x.code+' · '+x.id));
- return {diagnostics,sourceInventory:sourceInventory(d,project),nodes,edges,milestones,records,children,evidence,blockers,issues,prs,priorities,warnings,groups,defaultGroup,defaultSelection:defaultGroup,release:releaseClaim.value??'Non rilevata',propertyProvenance:{release:releaseClaim,phase:phaseClaim},phase};
+ return {semantic:semanticModel(records,{profile:'cv',revision:d.sha,projectId:project.id,governance:governanceProfile(d,project,'cv')}),diagnostics,sourceInventory:sourceInventory(d,project),nodes,edges,milestones,records,children,evidence,blockers,issues,prs,priorities,warnings,groups,defaultGroup,defaultSelection:defaultGroup,release:releaseClaim.value??'Non rilevata',propertyProvenance:{release:releaseClaim,phase:phaseClaim},phase};
 }

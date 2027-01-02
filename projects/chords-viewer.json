@@ -5,6 +5,7 @@
   "repository": "dannyb78/accordi",
   "branch": "main",
   "adapter": "chords-viewer",
+  "cvGovernance": true,
   "snapshot": "projects/chords-viewer.snapshot.json",
   "sources": [
     {

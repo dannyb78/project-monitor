@@ -5,6 +5,13 @@ function validateSnapshot(d,p){
   const f=d.freshness;
   if(!f||typeof f.config!=='string'||!['headAt','documentsAt','issuesAt','prsAt'].every(k=>typeof f[k]==='string'&&Number.isFinite(Date.parse(f[k]))&&Date.parse(f[k])<=Date.parse(d.at))||Date.parse(f.documentsAt)>Date.parse(f.headAt))throw Error('Freschezza snapshot non valida');
  }
+ if(p.adapter==='chords-viewer'&&d.sourceResults){
+  const paths=new Set([...p.sources.map(s=>s.path),...(p.cvGovernance===true?['docs/25_governo.md','docs/05_decisions.md']:[])]);
+  for(const [path,r] of Object.entries(d.sourceResults)){
+   if(!paths.has(path)||r?.revision!==d.sha||!['acquired','missing'].includes(r.status)||(r.status==='acquired')!==Object.hasOwn(d.docs,path))throw Error('Revisione fonte CV incoerente');
+  }
+  for(const [path,content] of Object.entries(d.docs))if(!paths.has(path)||typeof content!=='string'||!content.trim()||d.sourceResults[path]?.status!=='acquired')throw Error('Fonte CV non valida');
+ }
  if(p.pmds02){
   const c=p.pmds02,expected={projectId:p.id,repository:p.repository,branch:p.branch,adapter:p.adapter,
     readerVersion:'D39-candidate-2',contractVersion:'0.2',profileId:'markdown-git',profileVersion:'1'};
@@ -29,6 +36,15 @@ function validateModel(m){
  const id=m.mode==='pmds-v02'?/^[A-Za-z0-9][A-Za-z0-9_.-]*:[A-Za-z0-9][A-Za-z0-9_.-]*(?:\/[A-Za-z0-9][A-Za-z0-9_.-]*)*:[A-Za-z0-9][A-Za-z0-9_.-]*$/:m.mode==='pmds'?/^[A-Za-z0-9][A-Za-z0-9_.-]*:[A-Za-z0-9][A-Za-z0-9_.-]*:[A-Za-z0-9][A-Za-z0-9_.-]*$/:/^[#A-Za-z0-9_.-]+$/;
  const groupId=/^[#A-Za-z0-9_.:-]+$/;
  if(!(m.records instanceof Map)||!m.records.has(m.defaultSelection)||!m.groups[m.defaultGroup])throw Error('Modello adattatore non valido');
+ if(m.semantic!==undefined){
+  const semantic=m.semantic,fields=['advancement','authorization','operativity','verification','acceptance','delivery'];
+  if(semantic.version!==1||! /^[a-f0-9]{40}$/.test(semantic.revision)||!(semantic.records instanceof Map)||semantic.records.size!==m.records.size||typeof semantic.projectId!=='string')throw Error('Modello semantico D59 non valido');
+  for(const [key,r] of semantic.records){
+   if(!m.records.has(key)||r.id!==key||!r.dimensions||!fields.every(f=>{const c=r.dimensions[f];return c&&Object.hasOwn(c,'value')&&typeof c.classification==='string'&&Array.isArray(c.sources)&&c.sources.every(s=>s.revision===semantic.revision&&typeof s.path==='string'&&Number.isInteger(s.line)&&s.line>0)}))throw Error('Dimensione semantica D59 non valida');
+  }
+  if(!['decisions','mandates','faculties','diagnostics'].every(f=>Array.isArray(semantic.governance?.[f]))||!Array.isArray(semantic.scopedPronouncements)||semantic.scopedPronouncements.some(p=>!semantic.records.has(p.subject)))throw Error('Governo D59 non valido');
+ }
+
  for(const [k,v] of m.records){if(!id.test(k)||v.id!==k||typeof v.name!=='string'||typeof v.state!=='string'||!/^https:\/\/github\.com\/[A-Za-z0-9_./#-]+$/.test(v.url))throw Error('Record non valido: '+k)}
  for(const [parent,kids] of Object.entries(m.children)){if(!m.records.has(parent)||kids.some(x=>!m.records.has(x)))throw Error('Gerarchia non valida')}
  const visit=(x,seen=new Set())=>{if(seen.has(x))throw Error('Ciclo gerarchico');for(const kid of m.children[x]||[])visit(kid,new Set([...seen,x]))};for(const k of Object.keys(m.children))visit(k);

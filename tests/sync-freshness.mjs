@@ -5,7 +5,7 @@ import * as pmds from '../adapters/pmds.mjs';
 import * as cv from '../adapters/chords-viewer.mjs';
 const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const json=p=>JSON.parse(read(p));
-const cases=[['chords-viewer',cv,3],['project-monitor',pmds,6]];
+const cases=[['chords-viewer',cv,5],['project-monitor',pmds,6]];
 for(const [id,adapter,docCount] of cases){
  const p=json('projects/'+id+'.json'),fixture=json(p.snapshot),calls=[],cache=new Map();
  let now=Date.parse('2026-12-29T12:00:00Z'),head=fixture.sha,fail=null,change=false,headCount=0,extraIssue=false;

@@ -1,3 +1,5 @@
+import {semanticModel} from '../core/semantic-model.mjs';
+import {governanceProfile} from '../core/governance-profile.mjs';
 import {sourceInventory,propertyClaim} from '../core/source-inventory.mjs';
 import {aggregateHomeAssistant} from './home-assistant-aggregation.mjs';
 import {isRegister,parseHomeAssistantRegister} from './home-assistant-register.mjs';
@@ -32,5 +34,5 @@ export function interpret(d,project){
  const activitySummary=aggregateHomeAssistant(p.records);
  const phaseSummaries=Object.fromEntries(p.phases.map(f=>[key('phase',f.id),aggregateHomeAssistant(p.records.filter(r=>r.phaseId===f.id))]));
  const diagnostics=[...p.warnings,...o.warnings,...dep.warnings].map(w=>({...w,path,revision:d.sha}));
- return {sourceInventory:sourceInventory(d,project),mode:'pmds',records,children,edges,nodes,groups,groupLabels,milestones:roots.map(k=>[k,records.get(k).name,records.get(k).state]),defaultGroup:'overview',defaultSelection:roots[0],evidence,blockers,issues:d.availability?.issues==='acquired'?d.issues:[],prs:d.availability?.prs==='acquired'?d.prs:[],availability:d.availability,priorities:{},warnings:diagnostics.map(x=>(x.code==='unmapped_state'?'Stato non interpretato':x.code)+' · '+(x.id??x.groupId??'')),diagnostics,release:'Non rilevata',releaseLabel:'Release documentata',phase:'Non determinabile',checkpoint:[],sourceList:Object.keys(d.docs).map(path=>({path,role:'Documento acquisito',namespace:'HA'})),aggregations:{},activitySummary,phaseSummaries,dependencyNotes:dep.notes};
+ return {semantic:semanticModel(records,{profile:'ha',revision:d.sha,projectId:project.id,governance:governanceProfile(d,project,'ha')}),sourceInventory:sourceInventory(d,project),mode:'pmds',records,children,edges,nodes,groups,groupLabels,milestones:roots.map(k=>[k,records.get(k).name,records.get(k).state]),defaultGroup:'overview',defaultSelection:roots[0],evidence,blockers,issues:d.availability?.issues==='acquired'?d.issues:[],prs:d.availability?.prs==='acquired'?d.prs:[],availability:d.availability,priorities:{},warnings:diagnostics.map(x=>(x.code==='unmapped_state'?'Stato non interpretato':x.code)+' · '+(x.id??x.groupId??'')),diagnostics,release:'Non rilevata',releaseLabel:'Release documentata',phase:'Non determinabile',checkpoint:[],sourceList:Object.keys(d.docs).map(path=>({path,role:'Documento acquisito',namespace:'HA'})),aggregations:{},activitySummary,phaseSummaries,dependencyNotes:dep.notes};
 }
