@@ -1,4 +1,5 @@
 import {remoteRequest} from '../remote/handler.mjs';
+export const config={maxDuration:60};
 // Requires Vercel Authentication on every deployment and domain.
 export default async function handler(req,res){
  const r=await remoteRequest({method:req.method,url:req.url,headers:req.headers,env:process.env});
