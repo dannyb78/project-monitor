@@ -12,7 +12,7 @@ const ctx=vm.createContext({console,Map,Set,Date:Clock,navigator:{locks:{request
  calls.push([url,opts.method]);if(fail)return{ok:false,status:503};let data;
  if(url.includes('/commits/main'))data={sha:changeHead&&++heads%2===1?'a'.repeat(40):d.sha,commit:{message:d.message}};
  else if(url.includes('/issues?'))data=[...d.issues,{number:999,title:'PR esclusa',pull_request:{}}];
- else if(url.includes('/pulls?'))data=d.prs;else {data=d.docs[url.split((changeHead?'a'.repeat(40):d.sha)+'/')[1]];if(!data)return {ok:false,status:404}};
+ else if(url.includes('/pulls?'))data=d.prs;else data=d.docs[url.split((changeHead?'a'.repeat(40):d.sha)+'/')[1]];
  return{ok:true,json:async()=>data,text:async()=>data};
 },p,d,adapter});
 const run=s=>vm.runInContext(s,ctx);

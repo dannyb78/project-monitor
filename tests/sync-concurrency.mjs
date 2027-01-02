@@ -5,7 +5,7 @@ import * as pmds from '../adapters/pmds.mjs';
 import * as cv from '../adapters/chords-viewer.mjs';
 const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const json=p=>JSON.parse(read(p));
-const cases=[['chords-viewer',cv,5],['project-monitor',pmds,6]];
+const cases=[['chords-viewer',cv,3],['project-monitor',pmds,6]];
 const mem=new Map(),calls=[];
 let now=Date.parse('2026-12-29T12:00:00Z'),held=false,block=null,fail=false,quota=false;
 const locks={request:async(n,o,fn)=>{
@@ -84,15 +84,15 @@ for(const [id,adapter,raw] of cases){
 // A quota learned by one tab must prevent the next project acquiring.
 mem.clear();now+=3600000;let from=calls.length;pause();
 const a=open(...cases[0]),b=open(...cases[1]);await settle();counts(from,1,0);
- release();await settle();counts(from,4,5);
- await b.tick();counts(from,8,11);assert.notEqual(a.key,b.key);
+ release();await settle();counts(from,4,3);
+ await b.tick();counts(from,8,9);assert.notEqual(a.key,b.key);
  now+=300000;from=calls.length;quota=true;await a.tick();counts(from,1,0);quota=false;
  await b.tick();counts(from,1,0);
  assert(JSON.parse(mem.get('project-monitor:v1:github-retry-at')).until>now);
 // Fallback lease: contention, tab abandonment, loss of ownership, and disabled storage.
 mem.clear();now+=3600000;from=calls.length;
 const f=open(cases[0][0],cv,{native:false}),g=open(cases[0][0],cv,{native:false});
-await sleep(140);counts(from,4,5);await g.tick();counts(from,4,5);
+await sleep(140);counts(from,4,3);await g.tick();counts(from,4,3);
 assert.equal(g.run('JSON.stringify(mounted)'),mem.get(g.key));
 const key='project-monitor:v1:sync-lock';
 now+=300000;mem.set(key,JSON.stringify({token:'abandoned',until:now+1000}));from=calls.length;await f.tick();counts(from,0,0);

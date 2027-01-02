@@ -27,14 +27,21 @@ export const cvGovernancePaths=cvSources;
 export async function acquireCvDocuments({sha,project,read}){
  const docs=Object.create(null),sourceResults=Object.create(null);
  const required=project.sources.map(s=>s.path);
- const optional=project.cvGovernance===true?cvSources:[];
- for(const path of [...new Set([...required,...optional])]){
+ async function load(path,optional=false){
+  if(Object.hasOwn(sourceResults,path))return;
   try{
    const content=await read(path);
    if(typeof content!=='string'||!content.trim()||content.length>2_000_000)throw Error('CV_SOURCE_INVALID');
    docs[path]=content;sourceResults[path]={revision:sha,status:'acquired'};
-  }catch(e){if(!required.includes(path)&&e.status===404){sourceResults[path]={revision:sha,status:'missing'}}else throw e}
+  }catch(e){if(optional&&e.status===404){sourceResults[path]={revision:sha,status:'missing'}}else throw e}
  }
+ for(const path of required)await load(path);
+ // The historical three-source profile predates the current governance
+ // checkpoint. Only the explicit current profile activates these optional
+ // reads; absence is visible as not_acquired, not an empty or valid source.
+ const statusPath=project.sources.find(s=>s.id==='status')?.path;
+ const currentProfile=statusPath&&/^## Checkpoint corrente\s*$/m.test(docs[statusPath]??'');
+ if(project.cvGovernance===true&&currentProfile)for(const path of cvSources)await load(path,true);
  return {docs,sourceResults};
 }
 export function governanceProfile(d,project,profile,declaredSources=[]){

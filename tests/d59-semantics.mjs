@@ -55,10 +55,12 @@ assert.equal(cm.semantic.governance.decisions[0].source.revision,cvd.sha);
 const invalid=structuredClone(cvd);invalid.sourceResults[g].revision=sha;
 assert.equal(cv(invalid,cvp).semantic.governance.mandates.length,0);
 assert.ok(cv(invalid,cvp).semantic.governance.diagnostics.some(x=>x.code==='GOVERNANCE_SOURCE_UNVERIFIED'));
-const acq=await acquireCvDocuments({sha,project:cvp,read:async path=>{if(path===g)throw Object.assign(Error('404'),{status:404});return 'synthetic'}});
+const acq=await acquireCvDocuments({sha,project:cvp,read:async path=>{if(path===g)throw Object.assign(Error('404'),{status:404});return path===cvp.sources[0].path?'## Checkpoint corrente\nSynthetic':'synthetic'}});
 assert.deepEqual(acq.sourceResults[g],{revision:sha,status:'missing'});
 assert.equal(acq.sourceResults[dec].status,'acquired');
-await assert.rejects(acquireCvDocuments({sha,project:cvp,read:async path=>{if(path===g)throw Object.assign(Error('403'),{status:403});return 'synthetic'}}),/403/);
+await assert.rejects(acquireCvDocuments({sha,project:cvp,read:async path=>{if(path===g)throw Object.assign(Error('403'),{status:403});return path===cvp.sources[0].path?'## Checkpoint corrente\nSynthetic':'synthetic'}}),/403/);
+const legacyAcq=await acquireCvDocuments({sha,project:cvp,read:async path=>{assert.ok(cvp.sources.some(s=>s.path===path));return '## Baseline\nSynthetic'}});
+assert.equal(Object.keys(legacyAcq.sourceResults).length,3);
 console.log('PASS D59 T04 CV current scope, closed checkpoint, historical isolation, optional source acquisition and revision');
 
 const header='| ID | ID originali | Intervento | Responsabile | Priorità | Beneficio | Rischio | Impegno | Tipo | Nuovo HW | Stato | Dipendenze | Accettazione / note |';
