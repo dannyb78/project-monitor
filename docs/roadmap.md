@@ -60,7 +60,7 @@ Il percorso METODO comprende standard storico v0.5, metodo generale, piloti e sp
 | PM01.09 | Nucleo minimo metodo e standard | task | completed | METODO | PM01.08 | PM01 | very_high | accepted_with_reservations | [D48](piani/pm00-d48.md) |
 | PM00.10 | Adozione effettiva dello standard | task | completed | METODO | PM01.09 | PM00 | very_high | accepted_with_reservations | [D51](piani/pm00.10-d51.md) |
 | PM00.09 | Validazione sul campo del metodo e della rappresentazione | task | completed | METODO | PM02.06, PM02.08 | PM00 | high | accepted_with_reservations | [D55](piani/pm00.09-d55.md) |
-| PM02.07 | Adeguamento del motore allo standard adottato | task | planned | v0.9 | PM00.09, PM02.06 | PM02 | high | not_submitted | [D59](piani/pm02.07-d59.md) |
+| PM02.07 | Adeguamento del motore allo standard adottato | task | completed | v0.9 | PM00.09, PM02.06 | PM02 | high | accepted_with_reservations | [D59](piani/pm02.07-d59.md) |
 | PM00.11 | Sperimentazione reale e miglioramento | task | planned | METODO | PM03.05 | PM00 | high | not_submitted | [D48](piani/pm00-d48.md) |
 | PM02.06 | Integrazione privata affidabile e acquisizione Issue/PR | task | completed | v0.9 | PM00.10 | PM02 | high | accepted_with_reservations | [D52](piani/pm02.06-d52.md) |
 | PM02.08 | Distribuzione stabile del connettore privato | task | completed | v0.9 | PM02.06 | PM02 | very_high | accepted_with_reservations | [D57](piani/pm02.08-d57.md) |
@@ -150,3 +150,6 @@ Sequenza prevalente per le nuove attività: completamento PM00.08; benchmark cir
 
 
 - D59 (Daniele, 2027-01-01): approvato mandato unitario PM02.07 P01–P06, R02.01–R02.09, T01–T11 e facoltà/esclusioni. Unico fronte D52, presa in carico PM02 pendente. Nessun merge applicativo, distribuzione, modifica PMDS, UI, scrittura esterna o D58. [Mandato](piani/pm02.07-d59.md).
+
+
+- D59 chiusura (Daniele, 2027-01-02): PM02.07 completata e accettata nel perimetro tecnico verificato con limiti dichiarati (accepted_with_reservations). P01–P06, R02.01–R02.09, T01–T11 positivi; collaudo operativo HA/E06 attestato da Daniele, riserva operativa sciolta, configurazione stabile da adeguare in distribuzione. PR #15 squash 5eb9612940af8ee28ff501cb41d6668e5f14d27d, head 39e83950a26395e48f71fcc56ad4a305aacd6b96, CI 53306185438 e 53306185441 success; 29/29 blob identici, branch eliminato, D60 preservata. Vercel quattro tentativi CANCELED, nessuna pubblicazione. Limiti di rappresentabilità/vigenza, copertura e sicurezza non certificata preservati; UI a PM03.05. Nessuna distribuzione, D58 implementativa o PM03.05 attivata; nessun fronte specialistico attivo. D52 e PMDS invariati. [Checkpoint](https://github.com/dannyb78/project-monitor/blob/39e83950a26395e48f71fcc56ad4a305aacd6b96/docs/piani/pm02.07-d59-checkpoint.md).
